@@ -1,0 +1,1242 @@
+{
+ "strip_emoji": [
+  [
+   "hi \ud83d\udd25\ud83d\udd25 lol",
+   "hi lol"
+  ],
+  [
+   "\ud83d\udc80",
+   ""
+  ],
+  [
+   "no emoji here",
+   "no emoji here"
+  ],
+  [
+   "thumbs \ud83d\udc4d\ud83c\udffd up",
+   "thumbs up"
+  ],
+  [
+   "family \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66 time",
+   "family time"
+  ],
+  [
+   "flag \ud83c\uddfa\ud83c\uddf8 usa",
+   "flag usa"
+  ],
+  [
+   "heart \u2764\ufe0f and \u2764 plain",
+   "heart and plain"
+  ],
+  [
+   "keycap 1\ufe0f\u20e3 and digit 1",
+   "keycap and digit 1"
+  ],
+  [
+   "weird \ud83d\udc68\u200d\ud83d\udd25 non rgi",
+   "weird non rgi"
+  ],
+  [
+   "tm \u2122 copyright \u00a9 text",
+   "tm copyright text"
+  ],
+  [
+   "zwj\u200dalone",
+   "zwj\u200dalone"
+  ],
+  [
+   "variation\ufe0f selector",
+   "variation selector"
+  ],
+  [
+   "  spaced   \ud83d\ude00   out  ",
+   "spaced out"
+  ],
+  [
+   "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f england",
+   "england"
+  ],
+  [
+   "mix\ud83d\ude00ed\ud83c\udf89in",
+   "mixedin"
+  ],
+  [
+   "pirate \ud83c\udff4\u200d\u2620\ufe0f flag",
+   "pirate flag"
+  ],
+  [
+   "skin \ud83c\udffd alone",
+   "skin alone"
+  ],
+  [
+   "ninja cat \ud83d\udc31\u200d\ud83d\udc64",
+   "ninja cat"
+  ],
+  [
+   "arrows \u2194\ufe0f \u2b06 #\ufe0f\u20e3",
+   "arrows"
+  ],
+  [
+   "caf\u00e9 na\u00efve \u4f60\u597d",
+   "caf\u00e9 na\u00efve \u4f60\u597d"
+  ]
+ ],
+ "normalize": [
+  [
+   "gg wp",
+   "G G W P"
+  ],
+  [
+   "GG everyone",
+   "G G everyone"
+  ],
+  [
+   "Assassin33 says hi",
+   "Assassin thirty-three says hi"
+  ],
+  [
+   "2024 was a year",
+   "two thousand twenty-four was a year"
+  ],
+  [
+   "I came 3rd",
+   "I came third"
+  ],
+  [
+   "21st century",
+   "twenty-first century"
+  ],
+  [
+   "100th",
+   "one hundredth"
+  ],
+  [
+   "21th typo",
+   "twenty-first typo"
+  ],
+  [
+   "GTA V is great",
+   "GTA five is great"
+  ],
+  [
+   "Final Fantasy VII remake",
+   "Final Fantasy seven remake"
+  ],
+  [
+   "World War II",
+   "World War two"
+  ],
+  [
+   "I am V",
+   "I am V"
+  ],
+  [
+   "rocky iv lower",
+   "rocky iv lower"
+  ],
+  [
+   "Henry VIII and Louis XIV",
+   "Henry eight and Louis fourteen"
+  ],
+  [
+   "ps5 and PS4",
+   "P S five and P S four"
+  ],
+  [
+   "tts api gui",
+   "T T S A P I G U I"
+  ],
+  [
+   "fail stops arms",
+   "fail stops arms"
+  ],
+  [
+   "0",
+   "zero"
+  ],
+  [
+   "007",
+   "seven"
+  ],
+  [
+   "1000000",
+   "one million"
+  ],
+  [
+   "1234567890123",
+   "one trillion two hundred thirty-four billion five hundred sixty-seven million eight hundred ninety thousand one hundred twenty-three"
+  ],
+  [
+   "999999999999999",
+   "nine hundred ninety-nine trillion nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine"
+  ],
+  [
+   "1000000000000000",
+   "one zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero"
+  ],
+  [
+   "12345678901234567890123456789012345",
+   "12345678901234567890123456789012345"
+  ],
+  [
+   "3.14 pie",
+   "three point one four pie"
+  ],
+  [
+   "-5 degrees",
+   "- five degrees"
+  ],
+  [
+   "a1b2c3",
+   "a one b two c three"
+  ],
+  [
+   "brb afk omw",
+   "B R B A F K O M W"
+  ],
+  [
+   "the 2nd and 3rd",
+   "the second and third"
+  ],
+  [
+   "x2 combo",
+   "x two combo"
+  ],
+  [
+   "Mega Man X",
+   "Mega Man ten"
+  ],
+  [
+   "Chapter XXXIX",
+   "Chapter thirty-nine"
+  ],
+  [
+   "Chapter XL",
+   "Chapter XL"
+  ],
+  [
+   "A I",
+   "A I"
+  ],
+  [
+   "ai",
+   "A I"
+  ],
+  [
+   "1st 2nd 3rd 4th 11th 12th 13th 22nd 101st 112th",
+   "first second third fourth eleventh twelfth thirteenth twenty-second one hundred first one hundred twelfth"
+  ],
+  [
+   "   spaced    out   ",
+   "spaced out"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "no change here",
+   "no change here"
+  ],
+  [
+   "20 30 40 50 60 70 80 90 99 100 101 110 119 120",
+   "twenty thirty forty fifty sixty seventy eighty ninety ninety-nine one hundred one hundred one one hundred ten one hundred nineteen one hundred twenty"
+  ],
+  [
+   "1001 1100 10000 100000 1000001",
+   "one thousand one one thousand one hundred ten thousand one hundred thousand one million one"
+  ],
+  [
+   "vs VS Vs",
+   "V S V S V S"
+  ],
+  [
+   "etc.",
+   "E T C."
+  ],
+  [
+   "https://x",
+   "H T T P S://x"
+  ],
+  [
+   "usb-c",
+   "U S B-c"
+  ],
+  [
+   "\u0663 arabic digit",
+   "three arabic digit"
+  ]
+ ],
+ "autocorrect": [
+  [
+   "teh cat",
+   "the cat"
+  ],
+  [
+   "TEH CAT",
+   "THE CAT"
+  ],
+  [
+   "Teh cat",
+   "The cat"
+  ],
+  [
+   "i dont know",
+   "i don't know"
+  ],
+  [
+   "DONT",
+   "DON'T"
+  ],
+  [
+   "Dont do it",
+   "Don't do it"
+  ],
+  [
+   "definately recieve",
+   "definitely receive"
+  ],
+  [
+   "gonna go",
+   "going to go"
+  ],
+  [
+   "Gonna go",
+   "Going To go"
+  ],
+  [
+   "GONNA GO",
+   "GOING TO GO"
+  ],
+  [
+   "*teh* tag",
+   "*teh* tag"
+  ],
+  [
+   "ill be there",
+   "I'll be there"
+  ],
+  [
+   "id like that",
+   "I'd like that"
+  ],
+  [
+   "lets go",
+   "let's go"
+  ],
+  [
+   "prolly not",
+   "probably not"
+  ],
+  [
+   "nothing wrong here",
+   "nothing wrong here"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "teh  double  space",
+   "the  double  space"
+  ],
+  [
+   "teh,",
+   "the,"
+  ],
+  [
+   "(teh)",
+   "(the)"
+  ],
+  [
+   "tehx",
+   "tehx"
+  ],
+  [
+   "alot of ppl",
+   "a lot of ppl"
+  ],
+  [
+   "wierd untill tommorow",
+   "wierd until tomorrow"
+  ],
+  [
+   "Ill",
+   "I'll"
+  ],
+  [
+   "ID",
+   "I'D"
+  ],
+  [
+   "u r",
+   "u r"
+  ],
+  [
+   "thier seperate occured",
+   "their separate occurred"
+  ]
+ ],
+ "pronunciation": [
+  {
+   "text": "check github and youtube",
+   "extra": [],
+   "builtins": true,
+   "out": "check git hub and you tube"
+  },
+  {
+   "text": "GitHub NPM kubectl",
+   "extra": [],
+   "builtins": true,
+   "out": "git hub N P M cube control"
+  },
+  {
+   "text": "check github",
+   "extra": [],
+   "builtins": false,
+   "out": "check github"
+  },
+  {
+   "text": "dagoth ur in dark souls",
+   "extra": [
+    [
+     "dagoth",
+     "dah goth"
+    ],
+    [
+     "dark souls",
+     "dahk soles"
+    ]
+   ],
+   "builtins": false,
+   "out": "dah goth ur in dahk soles"
+  },
+  {
+   "text": "github rocks",
+   "extra": [
+    [
+     "github",
+     "gitt hubb"
+    ]
+   ],
+   "builtins": true,
+   "out": "gitt hubb rocks"
+  },
+  {
+   "text": "Dagoth DAGOTH dagothur",
+   "extra": [
+    [
+     "Dagoth",
+     "dah goth"
+    ]
+   ],
+   "builtins": false,
+   "out": "dah goth dah goth dagothur"
+  },
+  {
+   "text": "kekw pog monkas i18n",
+   "extra": [],
+   "builtins": true,
+   "out": "kek W pog monk ess internationalization"
+  },
+  {
+   "text": "",
+   "extra": [],
+   "builtins": true,
+   "out": ""
+  },
+  {
+   "text": "blank entries",
+   "extra": [
+    [
+     "",
+     "x"
+    ],
+    [
+     "  ",
+     "y"
+    ],
+    [
+     "blank",
+     ""
+    ]
+   ],
+   "builtins": false,
+   "out": "blank entries"
+  },
+  {
+   "text": "twitch vim kappa nginx sql",
+   "extra": [],
+   "builtins": true,
+   "out": "twich vim kappa engine X sequel"
+  }
+ ],
+ "repetitive": [
+  [
+   "meow meow meow meow meow",
+   true
+  ],
+  [
+   "lol lol lol",
+   false
+  ],
+  [
+   "a a a a",
+   true
+  ],
+  [
+   "A a A a",
+   true
+  ],
+  [
+   "hi! hi, hi. hi?",
+   true
+  ],
+  [
+   "one two three four",
+   false
+  ],
+  [
+   "go go go no go go go go",
+   true
+  ],
+  [
+   "!!! !!! !!! !!!",
+   false
+  ],
+  [
+   "x x x",
+   false
+  ],
+  [
+   "",
+   false
+  ],
+  [
+   "spam Spam SPAM spam",
+   true
+  ],
+  [
+   "ha ha ha !!! ha ha",
+   false
+  ]
+ ],
+ "url": [
+  [
+   "check http://example.com now",
+   true
+  ],
+  [
+   "https://x.y/z",
+   true
+  ],
+  [
+   "www.example.com",
+   true
+  ],
+  [
+   "youtube.com/watch",
+   true
+  ],
+  [
+   "bit.ly/abc",
+   true
+  ],
+  [
+   "no link here",
+   false
+  ],
+  [
+   "example.com",
+   false
+  ],
+  [
+   "a.b",
+   false
+  ],
+  [
+   "ftp.host.com/x",
+   true
+  ],
+  [
+   "FTP://HOST",
+   true
+  ],
+  [
+   "email me@site.com",
+   false
+  ],
+  [
+   "version 1.2/3",
+   true
+  ],
+  [
+   "end.",
+   false
+  ],
+  [
+   "what.the/heck",
+   true
+  ],
+  [
+   "http:/broken",
+   false
+  ],
+  [
+   "mailto:someone",
+   false
+  ],
+  [
+   "steam://run/123",
+   true
+  ]
+ ],
+ "dedup": [
+  [
+   "Hi!",
+   "hi"
+  ],
+  [
+   "hi!!",
+   "hi"
+  ],
+  [
+   "HI ",
+   "hi"
+  ],
+  [
+   "what's up?",
+   "whats up"
+  ],
+  [
+   "  multiple   spaces  ",
+   "multiple spaces"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "!!!",
+   ""
+  ],
+  [
+   "caf\u00e9 time",
+   "caf\u00e9 time"
+  ],
+  [
+   "under_score",
+   "under_score"
+  ]
+ ],
+ "native_emotes": [
+  [
+   "Kappa hello Kappa",
+   "25:0-4,12-16",
+   "hello"
+  ],
+  [
+   "hello Kappa world PogChamp",
+   "25:6-10/88:18-25",
+   "hello world"
+  ],
+  [
+   "Kappa",
+   "25:0-4",
+   ""
+  ],
+  [
+   "no emotes",
+   "",
+   "no emotes"
+  ],
+  [
+   "bad tag here",
+   "garbage",
+   "bad tag here"
+  ],
+  [
+   "partial range",
+   "1:8-100",
+   "partial"
+  ],
+  [
+   "bad numbers",
+   "1:a-b,2-3",
+   "banumbers"
+  ],
+  [
+   "  spaced Kappa  out ",
+   "25:9-13",
+   "spaced out"
+  ]
+ ],
+ "strip_tags": [
+  [
+   "hello *fart* world",
+   "hello  world"
+  ],
+  [
+   "*voice:bob* hi */voice*",
+   " hi "
+  ],
+  [
+   "**bold** stays",
+   "**bold** stays"
+  ],
+  [
+   "***triple*** stays",
+   "***triple*** stays"
+  ],
+  [
+   "a * b * c",
+   "a  c"
+  ],
+  [
+   "*multi word tag*",
+   ""
+  ],
+  [
+   "no tags",
+   "no tags"
+  ],
+  [
+   "*unclosed",
+   "*unclosed"
+  ],
+  [
+   "*a**b*",
+   "*a**b*"
+  ],
+  [
+   "line\n*x\ny*",
+   "line\n*x\ny*"
+  ],
+  [
+   "*radio,echo* test *pause:1.5*",
+   " test "
+  ]
+ ],
+ "mood": [
+  [
+   "HEY EVERYONE LOOK AT THIS",
+   "*megaphone,fast* "
+  ],
+  [
+   "I AM HERE TOO",
+   "*megaphone,fast* "
+  ],
+  [
+   "GG WP",
+   ""
+  ],
+  [
+   "hello there friends ok",
+   ""
+  ],
+  [
+   "yeah... right...",
+   "*whisper,slow* "
+  ],
+  [
+   "well...",
+   ""
+  ],
+  [
+   "*voice:bob* HEY EVERYONE LOOK HERE",
+   ""
+  ],
+  [
+   "A B C D",
+   ""
+  ],
+  [
+   "THIS IS mostly CAPS OK YES",
+   "*megaphone,fast* "
+  ],
+  [
+   "wait... what... HOW ARE YOU DOING",
+   "*whisper,slow* "
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "ONE TWO three four five",
+   ""
+  ]
+ ],
+ "pipelines": [
+  {
+   "name": "defaults",
+   "messages": [
+    {
+     "nick": "alice",
+     "text": "hi everyone"
+    },
+    {
+     "nick": "alice",
+     "text": "how's the stream"
+    },
+    {
+     "nick": "bob",
+     "text": "hello http://spam.example/x"
+    },
+    {
+     "nick": "bob",
+     "text": "Kappa hello Kappa",
+     "emotes_tag": "25:0-4,12-16"
+    },
+    {
+     "nick": "bob",
+     "text": "hello"
+    },
+    {
+     "nick": "carol",
+     "text": "meow meow meow meow meow"
+    },
+    {
+     "nick": "carol",
+     "text": "this is fucking great shit"
+    },
+    {
+     "nick": "carol",
+     "text": "dances around",
+     "is_action": true
+    },
+    {
+     "nick": "dave",
+     "text": "waves",
+     "is_action": true
+    },
+    {
+     "nick": "dave",
+     "text": "supercalifragilisticexpialidocious is long"
+    },
+    {
+     "nick": "dave",
+     "text": "\ud83d\udd25\ud83d\udd25\ud83d\udd25"
+    },
+    {
+     "nick": "erin",
+     "text": "fire \ud83d\udd25 emoji"
+    },
+    {
+     "nick": "erin",
+     "text": "Hi Everyone!!"
+    },
+    {
+     "nick": "frank",
+     "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+    },
+    {
+     "nick": "frank",
+     "text": "w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34"
+    },
+    {
+     "nick": "gina",
+     "text": "first after stinger",
+     "intro": true
+    },
+    {
+     "nick": "hank",
+     "text": "bows",
+     "is_action": true,
+     "intro": true
+    },
+    {
+     "nick": "ivy",
+     "text": "*voice:deckard cain* stay awhile and listen *fart*"
+    },
+    {
+     "nick": "ivy",
+     "text": "*averyveryverylongtagnamehere* ok"
+    },
+    {
+     "nick": "ivy",
+     "text": "shit *shit* SHIT, (damn)!"
+    }
+   ],
+   "results": [
+    {
+     "skip": null,
+     "speak_text": "alice says hi everyone"
+    },
+    {
+     "skip": null,
+     "speak_text": "how's the stream"
+    },
+    {
+     "skip": "url",
+     "speak_text": ""
+    },
+    {
+     "skip": null,
+     "speak_text": "bob says hello"
+    },
+    {
+     "skip": "duplicate",
+     "speak_text": ""
+    },
+    {
+     "skip": "repetitive",
+     "speak_text": ""
+    },
+    {
+     "skip": null,
+     "speak_text": "carol says this is great"
+    },
+    {
+     "skip": null,
+     "speak_text": "dances around"
+    },
+    {
+     "skip": null,
+     "speak_text": "dave waves"
+    },
+    {
+     "skip": null,
+     "speak_text": "is long"
+    },
+    {
+     "skip": "empty_body",
+     "speak_text": ""
+    },
+    {
+     "skip": null,
+     "speak_text": "erin says fire emoji"
+    },
+    {
+     "skip": "duplicate",
+     "speak_text": ""
+    },
+    {
+     "skip": "word_limit",
+     "speak_text": ""
+    },
+    {
+     "skip": null,
+     "speak_text": "frank says w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34"
+    },
+    {
+     "skip": null,
+     "speak_text": "says first after stinger"
+    },
+    {
+     "skip": null,
+     "speak_text": "bows"
+    },
+    {
+     "skip": null,
+     "speak_text": "ivy says *voice:deckard cain* stay awhile and listen *fart*"
+    },
+    {
+     "skip": null,
+     "speak_text": "*averyveryverylongtagnamehere* ok"
+    },
+    {
+     "skip": null,
+     "speak_text": "*shit*"
+    }
+   ]
+  },
+  {
+   "name": "emotes_and_lists",
+   "blocked": [
+    "Banana",
+    "widepeepo"
+   ],
+   "replacements": [
+    [
+     "cool",
+     "lame"
+    ],
+    [
+     "gg",
+     "good game"
+    ],
+    [
+     "voice",
+     "X"
+    ],
+    [
+     "a.b",
+     "dot"
+    ],
+    [
+     "",
+     "empty"
+    ],
+    [
+     "back",
+     "sl\\\\ash"
+    ],
+    [
+     "bad",
+     "\\9"
+    ],
+    [
+     "tab",
+     "a\\tb"
+    ]
+   ],
+   "name_replacements": [
+    [
+     "UnwaryMouse",
+     "Mouse"
+    ]
+   ],
+   "emotes": {
+    "ffz": [
+     "LULW",
+     "ZreknarF"
+    ],
+    "bttv": [
+     "catJAM"
+    ],
+    "7tv": [
+     "EZ"
+    ]
+   },
+   "messages": [
+    {
+     "nick": "unwarymouse",
+     "text": "that was cool, I like it"
+    },
+    {
+     "nick": "unwarymouse",
+     "text": "COOL Cool cooler"
+    },
+    {
+     "nick": "zed",
+     "text": "LULW that catJAM was EZ banana BANANA! lulw"
+    },
+    {
+     "nick": "zed",
+     "text": "gg all, *voice:bob* voice test"
+    },
+    {
+     "nick": "zed",
+     "text": "a.b axb back bad tab"
+    },
+    {
+     "nick": "zed",
+     "text": "LULW"
+    },
+    {
+     "nick": "zed",
+     "text": "(catJAM) 'EZ' widepeepo."
+    }
+   ],
+   "results": [
+    {
+     "skip": null,
+     "speak_text": "Mouse says that was lame, I like it"
+    },
+    {
+     "skip": null,
+     "speak_text": "lame lame cooler"
+    },
+    {
+     "skip": null,
+     "speak_text": "zed says that was lulw"
+    },
+    {
+     "skip": null,
+     "speak_text": "good game all, *voice:bob* X test"
+    },
+    {
+     "skip": null,
+     "speak_text": "dot axb sl\\ash bad a\tb"
+    },
+    {
+     "skip": "empty_body",
+     "speak_text": ""
+    },
+    {
+     "skip": "empty_body",
+     "speak_text": ""
+    }
+   ]
+  },
+  {
+   "name": "text_transforms",
+   "bools": {
+    "chat_normalize_text": true,
+    "chat_use_pronunciation": true,
+    "chat_autocorrect_text": true,
+    "chat_filter_swears": false,
+    "chat_skip_duplicates": false
+   },
+   "ints": {
+    "chat_word_char_limit": 0,
+    "chat_word_limit": 12
+   },
+   "replacements": [
+    [
+     "ps5",
+     "playstation 5"
+    ]
+   ],
+   "name_replacements": [
+    [
+     "Assassin33",
+     "Nerd"
+    ]
+   ],
+   "pronunciations": [
+    [
+     "dagoth",
+     "dah goth"
+    ]
+   ],
+   "messages": [
+    {
+     "nick": "Assassin33",
+     "text": "teh ps5 has 2 controllers gg"
+    },
+    {
+     "nick": "Player42",
+     "text": "check github at 3rd place *pause:5* dagoth"
+    },
+    {
+     "nick": "Player42",
+     "text": "GTA V and Rocky IV"
+    },
+    {
+     "nick": "Player42",
+     "text": "dont recieve *voice:dagothur2* 99 problems"
+    },
+    {
+     "nick": "Player42",
+     "text": "one two three four five six seven eight nine ten eleven twelve thirteen"
+    },
+    {
+     "nick": "Player42",
+     "text": "fuck this *radio,echo* tag heavy *a* *b* *c* line ok"
+    },
+    {
+     "nick": "Player42",
+     "text": "same"
+    },
+    {
+     "nick": "Player42",
+     "text": "same"
+    }
+   ],
+   "results": [
+    {
+     "skip": null,
+     "speak_text": "Nerd says the playstation five has two controllers G G"
+    },
+    {
+     "skip": null,
+     "speak_text": "Player forty-two says check git hub at third place *pause:5* dah goth"
+    },
+    {
+     "skip": null,
+     "speak_text": "GTA five and Rocky four"
+    },
+    {
+     "skip": null,
+     "speak_text": "don't receive *voice:dagothur2* ninety-nine problems"
+    },
+    {
+     "skip": "word_limit",
+     "speak_text": ""
+    },
+    {
+     "skip": null,
+     "speak_text": "fuck this *radio,echo* tag heavy *a* *b* *c* line ok"
+    },
+    {
+     "skip": null,
+     "speak_text": "same"
+    },
+    {
+     "skip": null,
+     "speak_text": "same"
+    }
+   ]
+  },
+  {
+   "name": "filters_off_and_first_time",
+   "bools": {
+    "chat_skip_urls": false,
+    "chat_skip_emoji": false,
+    "chat_filter_native": false,
+    "chat_filter_ffz": false,
+    "chat_filter_bttv": false,
+    "chat_filter_7tv": false,
+    "chat_filter_swears": false,
+    "chat_filter_repetitive": false
+   },
+   "ints": {
+    "chat_word_char_limit": 0,
+    "chat_min_message_count": 2
+   },
+   "emotes": {
+    "ffz": [
+     "LULW"
+    ],
+    "bttv": [],
+    "7tv": []
+   },
+   "messages": [
+    {
+     "nick": "newbie",
+     "text": "first message"
+    },
+    {
+     "nick": "newbie",
+     "text": "second http://x.y/z \ud83d\udd25 LULW"
+    },
+    {
+     "nick": "Newbie",
+     "text": "meow meow meow meow"
+    },
+    {
+     "nick": "other",
+     "text": "Kappa hi",
+     "emotes_tag": "25:0-4"
+    },
+    {
+     "nick": "other",
+     "text": "Kappa hi",
+     "emotes_tag": "25:0-4"
+    },
+    {
+     "nick": "other",
+     "text": "   "
+    }
+   ],
+   "results": [
+    {
+     "skip": "first_time",
+     "speak_text": ""
+    },
+    {
+     "skip": null,
+     "speak_text": "newbie says second http://x.y/z \ud83d\udd25 LULW"
+    },
+    {
+     "skip": null,
+     "speak_text": "Newbie says meow meow meow meow"
+    },
+    {
+     "skip": "first_time",
+     "speak_text": ""
+    },
+    {
+     "skip": null,
+     "speak_text": "other says Kappa hi"
+    },
+    {
+     "skip": "empty_body",
+     "speak_text": ""
+    }
+   ]
+  }
+ ]
+}

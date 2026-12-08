@@ -1,0 +1,3132 @@
+{
+ "voices": [
+  {
+   "kind": "onnx",
+   "id": "main.onnx",
+   "label": "[ONNX] main  (English)"
+  },
+  {
+   "kind": "onnx",
+   "id": "bob.onnx",
+   "label": "[ONNX] bob  (English)"
+  },
+  {
+   "kind": "onnx",
+   "id": "deckard cain.onnx",
+   "label": "[ONNX] deckard cain"
+  },
+  {
+   "kind": "sapi",
+   "id": "Microsoft Zira",
+   "label": "[SAPI] Microsoft Zira - English"
+  }
+ ],
+ "sound_files": [
+  "fart.ogg",
+  "gun.ogg",
+  "boom.ogg",
+  "airhorn.ogg",
+  "splatters.ogg"
+ ],
+ "music": {
+  "bgm": 48000,
+  "sneak theme": 12000
+ },
+ "music_gain": 0.3,
+ "scenarios": [
+  {
+   "name": "basics",
+   "cfg": {
+    "bools": {
+     "chat_soundbites_enabled": true
+    },
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ],
+     [
+      "Gun",
+      "gun.ogg",
+      1
+     ],
+     [
+      "boom",
+      "boom.ogg",
+      1
+     ],
+     [
+      "airhorn",
+      "airhorn.ogg",
+      1
+     ],
+     [
+      "splatters",
+      "splatters.ogg",
+      1
+     ],
+     [
+      "ghost",
+      "missing.ogg",
+      1
+     ]
+    ],
+    "aliases": [
+     [
+      "toot",
+      "fart"
+     ],
+     [
+      "pew",
+      "gun"
+     ]
+    ],
+    "presets": {
+     "hype": "voice:bob,fast,megaphone",
+     "rim_shot": "pause:0.3,airhorn"
+    }
+   },
+   "results": [
+    {
+     "nick": "alice",
+     "text": "alice says hello world",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "alice says hello world",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       null,
+       0.0
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "before *fart* after",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "before",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "after",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from alice -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "*fart*",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from alice -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "unknown *nope* sound and *ghost* file",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "unknown",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "sound and",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "file",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "alias *TOOT* and *pew*",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "alias",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "and",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "gun.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *TOOT* (alias -> fart) from alice -> fart.ogg",
+      "Soundbite *pew* (alias -> gun) from alice -> gun.ogg"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "*voice:bob* hi there */voice* back to main",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "hi there",
+       "onnx:bob.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "back to main",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from alice -> [ONNX] bob  (English)"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "*voice:Deckard Cain* stay awhile *voice:main* done",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "stay awhile",
+       "onnx:deckard cain.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "done",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from alice -> [ONNX] deckard cain",
+      "Voice change from alice -> [ONNX] main  (English)"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "*voice:nobody* who",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "who",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice *voice:nobody* from alice -- not found, ignored."
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "*voice:zira* sapi voice",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "sapi voice",
+       "sapi:Microsoft Zira",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from alice -> [SAPI] Microsoft Zira - English"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "*slow* careful */slow* normal *fast* quick */fast* end",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "careful",
+       "onnx:main.onnx",
+       70,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "normal",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "quick",
+       "onnx:main.onnx",
+       130,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "end",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "*volume:50* quiet */volume* loud *volume:999* capped",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "quiet",
+       "onnx:main.onnx",
+       100,
+       0.5,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "loud",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "capped",
+       "onnx:main.onnx",
+       100,
+       2.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "*pan:left* left *pan:right:0.4* right */pan* centre",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "left",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       -1.0
+      ],
+      [
+       "tts",
+       "right",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.4
+      ],
+      [
+       "tts",
+       "centre",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "*radio* over *echo* echo only */echo* dry",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "over",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [
+        "radio"
+       ],
+       0.0
+      ],
+      [
+       "tts",
+       "echo only",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [
+        "echo"
+       ],
+       0.0
+      ],
+      [
+       "tts",
+       "dry",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "*radio,echo* both */radio* echo left */effect* none",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "both",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [
+        "radio",
+        "echo"
+       ],
+       0.0
+      ],
+      [
+       "tts",
+       "echo left",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [
+        "echo"
+       ],
+       0.0
+      ],
+      [
+       "tts",
+       "none",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "*pitch:demon* growl */pitch* normal",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "growl",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [
+        "pitch_demon"
+       ],
+       0.0
+      ],
+      [
+       "tts",
+       "normal",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "*pause:1.5* after pause *pause:999* capped *pause:x* bad",
+     "returned": true,
+     "calls": [
+      [
+       "delay",
+       1.5
+      ],
+      [
+       "tts",
+       "after pause",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "delay",
+       8.5
+      ],
+      [
+       "tts",
+       "capped",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "bad",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Pause 1.5s from alice",
+      "Pause 8.5s from alice"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "   ",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "   ",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       null,
+       0.0
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "*fart* *gun* *boom*",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "audio",
+       "gun.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "audio",
+       "boom.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from alice -> fart.ogg",
+      "Soundbite *gun* from alice -> gun.ogg",
+      "Soundbite *boom* from alice -> boom.ogg"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "text **bold** stays *fart*",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "text **bold** stays",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from alice -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "*wait:2* lone wait",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "lone wait",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "alice",
+     "text": "*FART* case *Fart*",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "case",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *FART* from alice -> fart.ogg",
+      "Soundbite *Fart* from alice -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "alice",
+     "text": "*//* *unknown:thing* odd tags",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "odd tags",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    }
+   ]
+  },
+  {
+   "name": "compounds",
+   "cfg": {
+    "bools": {
+     "chat_soundbites_enabled": true
+    },
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ],
+     [
+      "Gun",
+      "gun.ogg",
+      1
+     ],
+     [
+      "boom",
+      "boom.ogg",
+      1
+     ],
+     [
+      "airhorn",
+      "airhorn.ogg",
+      1
+     ],
+     [
+      "splatters",
+      "splatters.ogg",
+      1
+     ],
+     [
+      "ghost",
+      "missing.ogg",
+      1
+     ]
+    ],
+    "aliases": [
+     [
+      "toot",
+      "fart"
+     ],
+     [
+      "pew",
+      "gun"
+     ]
+    ],
+    "presets": {
+     "hype": "voice:bob,fast,megaphone",
+     "rim_shot": "pause:0.3,airhorn"
+    }
+   },
+   "results": [
+    {
+     "nick": "bob",
+     "text": "*voice:bob,slow,volume:50,pan:left,radio* tied */voice* reverted",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "tied",
+       "onnx:bob.onnx",
+       70,
+       0.5,
+       [
+        "radio"
+       ],
+       -1.0
+      ],
+      [
+       "tts",
+       "reverted",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from bob -> [ONNX] bob  (English)"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*voice:bob,fast* tied fast *slow* standalone slow */voice* still slow",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "tied fast",
+       "onnx:bob.onnx",
+       130,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "standalone slow",
+       "onnx:bob.onnx",
+       70,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "still slow",
+       "onnx:main.onnx",
+       70,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from bob -> [ONNX] bob  (English)"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*slow,radio* modifiers alone stick *fart* then */slow,/radio* off",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "modifiers alone stick",
+       "onnx:main.onnx",
+       70,
+       1.0,
+       [
+        "radio"
+       ],
+       0.0
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "then",
+       "onnx:main.onnx",
+       70,
+       1.0,
+       [
+        "radio"
+       ],
+       0.0
+      ],
+      [
+       "tts",
+       "off",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from bob -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*slow,fart* one-shot speed then normal",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       70,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "one-shot speed then normal",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from bob -> fart.ogg  [@70%]"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*radio,echo,gun,volume:30,pan:right:0.5* modified gun then plain",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "gun.ogg",
+       0.3,
+       100,
+       [
+        "radio",
+        "echo"
+       ],
+       0.5
+      ],
+      [
+       "tts",
+       "modified gun then plain",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *gun* from bob -> gun.ogg  [radio+echo, pan R0.50]"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*fart,gun* two sounds",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "audio",
+       "gun.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "two sounds",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from bob -> fart.ogg",
+      "Soundbite *gun* from bob -> gun.ogg"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*gun,wait:0.3,splatters* drama",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [
+        "gun.ogg",
+        "splatters.ogg"
+       ],
+       [
+        0.0,
+        0.3
+       ],
+       1.0,
+       100,
+       null,
+       0.0,
+       null
+      ],
+      [
+       "tts",
+       "drama",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Mixed *gun,splatters* from bob"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*gun,wait:1,voice:bob* trailing speech",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [
+        "gun.ogg"
+       ],
+       [
+        0.0
+       ],
+       1.0,
+       100,
+       null,
+       0.0,
+       [
+        "trailing speech",
+        "onnx:bob.onnx",
+        100,
+        1.0,
+        null,
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from bob -> [ONNX] bob  (English)",
+      "Mixed *gun +TTS@1.00s* from bob"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*gun,wait:0.5* trailing in current voice",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [
+        "gun.ogg"
+       ],
+       [
+        0.0
+       ],
+       1.0,
+       100,
+       null,
+       0.0,
+       [
+        "trailing in current voice",
+        "onnx:main.onnx",
+        100,
+        1.0,
+        null,
+        0.0,
+        0.5
+       ]
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Mixed *gun +TTS@0.50s* from bob"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*wait:0.5* delayed text only",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "delayed text only",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "bob",
+     "text": "*gun,wait:99,boom* wait cap",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [
+        "gun.ogg",
+        "boom.ogg"
+       ],
+       [
+        0.0,
+        30.0
+       ],
+       1.0,
+       100,
+       null,
+       0.0,
+       null
+      ],
+      [
+       "tts",
+       "wait cap",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Mixed *gun,boom* from bob"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*gun,wait:0.2,boom,wait:0.2* sounds then trailing",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [
+        "gun.ogg",
+        "boom.ogg"
+       ],
+       [
+        0.0,
+        0.2
+       ],
+       1.0,
+       100,
+       null,
+       0.0,
+       [
+        "sounds then trailing",
+        "onnx:main.onnx",
+        100,
+        1.0,
+        null,
+        0.0,
+        0.4
+       ]
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Mixed *gun,boom +TTS@0.40s* from bob"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*nope,wait:1,alsonope* nothing resolves",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "nothing resolves",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "bob",
+     "text": "*nope,wait:1* only trailing text",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [],
+       [],
+       1.0,
+       100,
+       null,
+       0.0,
+       [
+        "only trailing text",
+        "onnx:main.onnx",
+        100,
+        1.0,
+        null,
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Mixed *+TTS@1.00s* from bob"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*gun,wait:1*",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "gun.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *gun* from bob -> gun.ogg"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*pause:0.5,fart,pause:2* compound pauses",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "delay",
+       0.5
+      ],
+      [
+       "delay",
+       2.0
+      ],
+      [
+       "tts",
+       "compound pauses",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from bob -> fart.ogg",
+      "Pause 0.5s from bob",
+      "Pause 2.0s from bob"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*voice:nobody,slow* missing voice compound",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "missing voice compound",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice *voice:nobody* from bob -- not found, ignored."
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*voice:bob,fart* voice plus sound",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "voice plus sound",
+       "onnx:bob.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from bob -> [ONNX] bob  (English)",
+      "Soundbite *fart* from bob -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*/voice,/slow,/volume,/pan,/effect* all closes",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "all closes",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "bob",
+     "text": "*Voice:bob,fart* case quirk",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "case quirk",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from bob -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*slow,fast* first speed wins *fart*",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "first speed wins",
+       "onnx:main.onnx",
+       70,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from bob -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*volume:20,volume:90,gun* first volume wins",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "gun.ogg",
+       0.2,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "first volume wins",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *gun* from bob -> gun.ogg"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*pitch:high,pitch:demon* stacked pitch",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "stacked pitch",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [
+        "pitch_high",
+        "pitch_demon"
+       ],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "bob",
+     "text": "*gun,wait:1,radio,voice:main,volume:40* fx on trailing",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [
+        "gun.ogg"
+       ],
+       [
+        0.0
+       ],
+       0.4,
+       100,
+       [
+        "radio"
+       ],
+       0.0,
+       [
+        "fx on trailing",
+        "onnx:main.onnx",
+        100,
+        0.4,
+        [
+         "radio"
+        ],
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from bob -> [ONNX] main  (English)",
+      "Mixed *gun +TTS@1.00s* from bob"
+     ]
+    },
+    {
+     "nick": "bob",
+     "text": "*fart,gun,wait:0.5* mix then text *boom*",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [
+        "fart.ogg",
+        "gun.ogg"
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       1.0,
+       100,
+       null,
+       0.0,
+       [
+        "mix then text",
+        "onnx:main.onnx",
+        100,
+        1.0,
+        null,
+        0.0,
+        0.5
+       ]
+      ],
+      [
+       "audio",
+       "boom.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Mixed *fart,gun +TTS@0.50s* from bob",
+      "Soundbite *boom* from bob -> boom.ogg"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "music",
+   "cfg": {
+    "bools": {
+     "chat_soundbites_enabled": true
+    },
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ],
+     [
+      "Gun",
+      "gun.ogg",
+      1
+     ],
+     [
+      "boom",
+      "boom.ogg",
+      1
+     ],
+     [
+      "airhorn",
+      "airhorn.ogg",
+      1
+     ],
+     [
+      "splatters",
+      "splatters.ogg",
+      1
+     ],
+     [
+      "ghost",
+      "missing.ogg",
+      1
+     ]
+    ],
+    "aliases": [
+     [
+      "toot",
+      "fart"
+     ],
+     [
+      "pew",
+      "gun"
+     ]
+    ],
+    "presets": {
+     "hype": "voice:bob,fast,megaphone",
+     "rim_shot": "pause:0.3,airhorn"
+    }
+   },
+   "results": [
+    {
+     "nick": "carol",
+     "text": "*music:bgm* sneaking */music* done",
+     "returned": true,
+     "calls": [
+      [
+       "music_set",
+       48000,
+       24000,
+       0.3
+      ],
+      [
+       "tts",
+       "sneaking",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ],
+      [
+       "tts",
+       "done",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Music *music:bgm* from carol -> queued (2.0s clip @ 30% gain)"
+     ]
+    },
+    {
+     "nick": "carol",
+     "text": "*music:nope* missing music",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "missing music",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Music *music:nope* from carol -- not found, ignored."
+     ]
+    },
+    {
+     "nick": "carol",
+     "text": "*music: Sneak Theme * spaced name",
+     "returned": true,
+     "calls": [
+      [
+       "music_set",
+       12000,
+       24000,
+       0.3
+      ],
+      [
+       "tts",
+       "spaced name",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Music *music:Sneak Theme* from carol -> queued (0.5s clip @ 30% gain)"
+     ]
+    },
+    {
+     "nick": "carol",
+     "text": "*mvolume:0.3* quiet bed *mvolume:5* capped *mvolume* default",
+     "returned": true,
+     "calls": [
+      [
+       "music_state",
+       {
+        "volume_override": 0.3
+       }
+      ],
+      [
+       "tts",
+       "quiet bed",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_state",
+       {
+        "volume_override": 1.0
+       }
+      ],
+      [
+       "tts",
+       "capped",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_state",
+       {
+        "volume_override": 0.5
+       }
+      ],
+      [
+       "tts",
+       "default",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "carol",
+     "text": "*mpan:left* *mspeed:fast* *mpitch:demon* *mdsp:radio* *mdsp* state changes",
+     "returned": true,
+     "calls": [
+      [
+       "music_state",
+       {
+        "pan": -1.0
+       }
+      ],
+      [
+       "music_state",
+       {
+        "speed_mult": 1.3
+       }
+      ],
+      [
+       "music_state",
+       {
+        "pitch_mult": 0.55
+       }
+      ],
+      [
+       "music_state",
+       {
+        "effects": [
+         "radio"
+        ]
+       }
+      ],
+      [
+       "music_state",
+       {
+        "effects": []
+       }
+      ],
+      [
+       "tts",
+       "state changes",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "carol",
+     "text": "*mpause:2* *mfadeout:3* *mfadein:1.5* timing",
+     "returned": true,
+     "calls": [
+      [
+       "music_state",
+       {
+        "start_pause": 2.0
+       }
+      ],
+      [
+       "music_state",
+       {
+        "start_fadeout": 3.0
+       }
+      ],
+      [
+       "music_state",
+       {
+        "pending_fadein": 1.5
+       }
+      ],
+      [
+       "tts",
+       "timing",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "carol",
+     "text": "*music:bgm,mvolume:0.4,mfadein:2,mpan:right* compound bed",
+     "returned": true,
+     "calls": [
+      [
+       "music_state",
+       {
+        "volume_override": 0.4,
+        "pan": 1.0,
+        "pending_fadein": 2.0
+       }
+      ],
+      [
+       "music_set",
+       48000,
+       24000,
+       0.3
+      ],
+      [
+       "tts",
+       "compound bed",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Music *music:bgm* from carol -> queued (2.0s clip @ 30% gain)"
+     ]
+    },
+    {
+     "nick": "carol",
+     "text": "*mpause:1,mpause:2,mfadeout:1,mdsp:echo,mdsp:radio* compound state",
+     "returned": true,
+     "calls": [
+      [
+       "music_state",
+       {
+        "effects": [
+         "echo",
+         "radio"
+        ],
+        "start_fadeout": 1.0,
+        "start_pause": 3.0
+       }
+      ],
+      [
+       "tts",
+       "compound state",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "carol",
+     "text": "*music:bgm,fart* music plus sound",
+     "returned": true,
+     "calls": [
+      [
+       "music_set",
+       48000,
+       24000,
+       0.3
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "music plus sound",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Music *music:bgm* from carol -> queued (2.0s clip @ 30% gain)",
+      "Soundbite *fart* from carol -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "carol",
+     "text": "*/music,fart* close in compound",
+     "returned": true,
+     "calls": [
+      [
+       "music_clear"
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "close in compound",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from carol -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "carol",
+     "text": "*mspeed:warp* *mpitch:x* *mdsp:nope* invalid values",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "invalid values",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    }
+   ]
+  },
+  {
+   "name": "limits_and_presets",
+   "cfg": {
+    "bools": {
+     "chat_soundbites_enabled": true
+    },
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ],
+     [
+      "Gun",
+      "gun.ogg",
+      1
+     ],
+     [
+      "boom",
+      "boom.ogg",
+      1
+     ],
+     [
+      "airhorn",
+      "airhorn.ogg",
+      1
+     ],
+     [
+      "splatters",
+      "splatters.ogg",
+      1
+     ],
+     [
+      "ghost",
+      "missing.ogg",
+      1
+     ]
+    ],
+    "aliases": [
+     [
+      "toot",
+      "fart"
+     ],
+     [
+      "pew",
+      "gun"
+     ]
+    ],
+    "presets": {
+     "hype": "voice:bob,fast,megaphone",
+     "rim_shot": "pause:0.3,airhorn"
+    },
+    "ints": {
+     "chat_soundbite_max_tags": 3,
+     "chat_soundbite_pause_max": 4,
+     "chat_soundbite_wait_max": 2,
+     "chat_soundbite_volume_max_pct": 120,
+     "chat_soundbite_mvolume_max_pct": 50
+    },
+    "default_speed": 115,
+    "default_volume": 0.8
+   },
+   "results": [
+    {
+     "nick": "dave",
+     "text": "*fart* *gun* *boom* *airhorn* tail *fart* text",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       0.8,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "audio",
+       "gun.ogg",
+       0.8,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "audio",
+       "boom.ogg",
+       0.8,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "tail  text",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from dave -> fart.ogg",
+      "Soundbite *gun* from dave -> gun.ogg",
+      "Soundbite *boom* from dave -> boom.ogg"
+     ]
+    },
+    {
+     "nick": "dave",
+     "text": "*preset:hype* LETS GO *preset:rim_shot*",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "LETS GO",
+       "onnx:bob.onnx",
+       130,
+       0.8,
+       [
+        "megaphone"
+       ],
+       0.0
+      ],
+      [
+       "audio",
+       "airhorn.ogg",
+       0.8,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "delay",
+       0.3
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from dave -> [ONNX] bob  (English)",
+      "Soundbite *airhorn* from dave -> airhorn.ogg",
+      "Pause 0.3s from dave"
+     ]
+    },
+    {
+     "nick": "dave",
+     "text": "*preset:nope* unknown preset",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "unknown preset",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "dave",
+     "text": "*pause:10* capped pause *volume:200* capped volume",
+     "returned": true,
+     "calls": [
+      [
+       "delay",
+       4.0
+      ],
+      [
+       "tts",
+       "capped pause",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "capped volume",
+       "onnx:main.onnx",
+       115,
+       1.2,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Pause 4.0s from dave"
+     ]
+    },
+    {
+     "nick": "dave",
+     "text": "*gun,wait:5,boom* capped wait",
+     "returned": true,
+     "calls": [
+      [
+       "mix",
+       [
+        "gun.ogg",
+        "boom.ogg"
+       ],
+       [
+        0.0,
+        2.0
+       ],
+       0.8,
+       100,
+       null,
+       0.0,
+       null
+      ],
+      [
+       "tts",
+       "capped wait",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Mixed *gun,boom* from dave"
+     ]
+    },
+    {
+     "nick": "dave",
+     "text": "*mvolume:1.5* capped music volume",
+     "returned": true,
+     "calls": [
+      [
+       "music_state",
+       {
+        "volume_override": 0.5
+       }
+      ],
+      [
+       "tts",
+       "capped music volume",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "dave",
+     "text": "*slow* default speed is custom */slow* back",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "default speed is custom",
+       "onnx:main.onnx",
+       70,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "tts",
+       "back",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "dave",
+     "text": "*fart* default volume applies",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       0.8,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "default volume applies",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from dave -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "dave",
+     "text": "*volume:60,fart* compound volume cap",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       0.6,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "compound volume cap",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from dave -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "dave",
+     "text": "*mvolume:0.9,music:bgm* compound music volume cap",
+     "returned": true,
+     "calls": [
+      [
+       "music_state",
+       {
+        "volume_override": 0.5
+       }
+      ],
+      [
+       "music_set",
+       48000,
+       24000,
+       0.3
+      ],
+      [
+       "tts",
+       "compound music volume cap",
+       "onnx:main.onnx",
+       115,
+       0.8,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Music *music:bgm* from dave -> queued (2.0s clip @ 30% gain)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cooldown",
+   "cfg": {
+    "bools": {
+     "chat_soundbites_enabled": true
+    },
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ],
+     [
+      "Gun",
+      "gun.ogg",
+      1
+     ],
+     [
+      "boom",
+      "boom.ogg",
+      1
+     ],
+     [
+      "airhorn",
+      "airhorn.ogg",
+      1
+     ],
+     [
+      "splatters",
+      "splatters.ogg",
+      1
+     ],
+     [
+      "ghost",
+      "missing.ogg",
+      1
+     ]
+    ],
+    "aliases": [
+     [
+      "toot",
+      "fart"
+     ],
+     [
+      "pew",
+      "gun"
+     ]
+    ],
+    "presets": {
+     "hype": "voice:bob,fast,megaphone",
+     "rim_shot": "pause:0.3,airhorn"
+    },
+    "ints": {
+     "chat_soundbite_cooldown": 600
+    }
+   },
+   "results": [
+    {
+     "nick": "erin",
+     "text": "first *fart* fires",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "first",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "fires",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from erin -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "erin",
+     "text": "second *fart* is suppressed *voice:bob* too",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "second  is suppressed  too",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       null,
+       0.0
+      ]
+     ],
+     "status": [
+      "Inline tags from erin suppressed: cooldown (600s left)."
+     ]
+    },
+    {
+     "nick": "erin",
+     "text": "*fart*",
+     "returned": false,
+     "calls": [],
+     "status": [
+      "Inline tags from erin suppressed: cooldown (600s left)."
+     ]
+    },
+    {
+     "nick": "frank",
+     "text": "other chatter *gun* still fires",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "other chatter",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "gun.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "still fires",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *gun* from frank -> gun.ogg"
+     ]
+    },
+    {
+     "nick": "erin",
+     "text": "plain text is unaffected",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "plain text is unaffected",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       null,
+       0.0
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "gina",
+     "text": "*voice:bob* cursor only does not start a cooldown",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "cursor only does not start a cooldown",
+       "onnx:bob.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from gina -> [ONNX] bob  (English)"
+     ]
+    },
+    {
+     "nick": "gina",
+     "text": "*voice:bob* so this still works *fart*",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "so this still works",
+       "onnx:bob.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from gina -> [ONNX] bob  (English)",
+      "Soundbite *fart* from gina -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "gina",
+     "text": "*slow* now blocked",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "now blocked",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       null,
+       0.0
+      ]
+     ],
+     "status": [
+      "Inline tags from gina suppressed: cooldown (600s left)."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "disabled",
+   "cfg": {
+    "bools": {
+     "chat_soundbites_enabled": false
+    },
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ],
+     [
+      "Gun",
+      "gun.ogg",
+      1
+     ],
+     [
+      "boom",
+      "boom.ogg",
+      1
+     ],
+     [
+      "airhorn",
+      "airhorn.ogg",
+      1
+     ],
+     [
+      "splatters",
+      "splatters.ogg",
+      1
+     ],
+     [
+      "ghost",
+      "missing.ogg",
+      1
+     ]
+    ],
+    "aliases": [
+     [
+      "toot",
+      "fart"
+     ],
+     [
+      "pew",
+      "gun"
+     ]
+    ],
+    "presets": {
+     "hype": "voice:bob,fast,megaphone",
+     "rim_shot": "pause:0.3,airhorn"
+    }
+   },
+   "results": [
+    {
+     "nick": "hank",
+     "text": "tags *fart* are stripped *voice:bob* when off",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "tags  are stripped  when off",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       null,
+       0.0
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "hank",
+     "text": "*fart*",
+     "returned": false,
+     "calls": [],
+     "status": []
+    },
+    {
+     "nick": "hank",
+     "text": "*preset:hype* not expanded",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "not expanded",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       null,
+       0.0
+      ]
+     ],
+     "status": []
+    }
+   ]
+  },
+  {
+   "name": "mood_and_pool",
+   "cfg": {
+    "bools": {
+     "chat_soundbites_enabled": true,
+     "chat_infer_voice_mood": true
+    },
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ],
+     [
+      "Gun",
+      "gun.ogg",
+      1
+     ],
+     [
+      "boom",
+      "boom.ogg",
+      1
+     ],
+     [
+      "airhorn",
+      "airhorn.ogg",
+      1
+     ],
+     [
+      "splatters",
+      "splatters.ogg",
+      1
+     ],
+     [
+      "ghost",
+      "missing.ogg",
+      1
+     ]
+    ],
+    "aliases": [
+     [
+      "toot",
+      "fart"
+     ],
+     [
+      "pew",
+      "gun"
+     ]
+    ],
+    "presets": {
+     "hype": "voice:bob,fast,megaphone",
+     "rim_shot": "pause:0.3,airhorn"
+    },
+    "voice_pool": [
+     [
+      "onnx:bob.onnx",
+      "bobby"
+     ],
+     [
+      "onnx:missing.onnx",
+      "ghostvoice"
+     ]
+    ]
+   },
+   "results": [
+    {
+     "nick": "ivy",
+     "text": "HEY EVERYONE LOOK AT THIS",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "HEY EVERYONE LOOK AT THIS",
+       "onnx:main.onnx",
+       130,
+       1.0,
+       [
+        "megaphone"
+       ],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "ivy",
+     "text": "well... maybe... not",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "well... maybe... not",
+       "onnx:main.onnx",
+       70,
+       1.0,
+       [
+        "whisper"
+       ],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": []
+    },
+    {
+     "nick": "ivy",
+     "text": "*fart* SHOUTING WITH A TAG HERE",
+     "returned": true,
+     "calls": [
+      [
+       "audio",
+       "fart.ogg",
+       1.0,
+       100,
+       null,
+       0.0
+      ],
+      [
+       "tts",
+       "SHOUTING WITH A TAG HERE",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Soundbite *fart* from ivy -> fart.ogg"
+     ]
+    },
+    {
+     "nick": "ivy",
+     "text": "*voice:bobby* pool shorthand",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "pool shorthand",
+       "onnx:bob.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from ivy -> [ONNX] bob  (English)"
+     ]
+    },
+    {
+     "nick": "ivy",
+     "text": "*voice:bob* substring of shorthand",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "substring of shorthand",
+       "onnx:bob.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from ivy -> [ONNX] bob  (English)"
+     ]
+    },
+    {
+     "nick": "ivy",
+     "text": "*voice:deckard cain* not in pool",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "not in pool",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice *voice:deckard cain* from ivy -- not found, ignored."
+     ]
+    },
+    {
+     "nick": "ivy",
+     "text": "*voice:ghostvoice* pool entry without a voice",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "pool entry without a voice",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice *voice:ghostvoice* from ivy -- not found, ignored."
+     ]
+    },
+    {
+     "nick": "ivy",
+     "text": "*voice:main* keyword bypasses the pool",
+     "returned": true,
+     "calls": [
+      [
+       "tts",
+       "keyword bypasses the pool",
+       "onnx:main.onnx",
+       100,
+       1.0,
+       [],
+       0.0
+      ],
+      [
+       "music_clear"
+      ]
+     ],
+     "status": [
+      "Voice change from ivy -> [ONNX] main  (English)"
+     ]
+    }
+   ]
+  }
+ ]
+}

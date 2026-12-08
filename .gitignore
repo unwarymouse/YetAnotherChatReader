@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+publish/
+.vs/
+*.user
+
+# Piper voice models are large binaries; keep the small .json/.MODEL_CARD files
+*.onnx
+
+# Native dependencies built locally by tools/build-espeak.ps1
+third_party/
+
+# Per-machine runtime state
+settings.json
+edge_voices.json
+dist/
+
+# Voices are downloaded by each user; only the readme is tracked
+voices/*
+!voices/README.txt
+
+# Local tooling, notes and asset backups
+.claude/
+HANDOFF.md
+*.7z

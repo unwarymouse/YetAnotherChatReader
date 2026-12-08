@@ -1,0 +1,875 @@
+{
+ "voices": [
+  {
+   "kind": "onnx",
+   "id": "en_US-lessac-medium.onnx",
+   "label": "[ONNX] en_US-lessac-medium  (English)"
+  },
+  {
+   "kind": "onnx",
+   "id": "morgan freeman.onnx",
+   "label": "[ONNX] morgan freeman"
+  },
+  {
+   "kind": "sapi",
+   "id": "Microsoft Zira",
+   "label": "[SAPI] Microsoft Zira - English (United States)"
+  }
+ ],
+ "sound_files": [
+  "fart.ogg",
+  "gun.ogg"
+ ],
+ "parse": [
+  [
+   "",
+   [
+    "",
+    null,
+    null
+   ]
+  ],
+  [
+   "lessac",
+   [
+    "lessac",
+    null,
+    null
+   ]
+  ],
+  [
+   "lessac 150",
+   [
+    "lessac",
+    150,
+    null
+   ]
+  ],
+  [
+   "lessac 150 80",
+   [
+    "lessac",
+    150,
+    80
+   ]
+  ],
+  [
+   "morgan freeman",
+   [
+    "morgan freeman",
+    null,
+    null
+   ]
+  ],
+  [
+   "morgan freeman 1.5",
+   [
+    "morgan freeman",
+    150,
+    null
+   ]
+  ],
+  [
+   "morgan freeman 1.5 0.85",
+   [
+    "morgan freeman",
+    150,
+    85
+   ]
+  ],
+  [
+   "150",
+   [
+    "",
+    150,
+    null
+   ]
+  ],
+  [
+   "1.5",
+   [
+    "",
+    150,
+    null
+   ]
+  ],
+  [
+   "lessac 150 x",
+   [
+    "lessac 150 x",
+    null,
+    null
+   ]
+  ],
+  [
+   "lessac x 150",
+   [
+    "lessac x",
+    150,
+    null
+   ]
+  ],
+  [
+   "lessac 9999 -5",
+   [
+    "lessac",
+    9999,
+    -5
+   ]
+  ],
+  [
+   "  spaced   name   120  ",
+   [
+    "spaced name",
+    120,
+    null
+   ]
+  ],
+  [
+   "lessac 1.0 1.0",
+   [
+    "lessac",
+    100,
+    100
+   ]
+  ],
+  [
+   "v 1e2",
+   [
+    "v 1e2",
+    null,
+    null
+   ]
+  ],
+  [
+   "v 1_0",
+   [
+    "v",
+    10,
+    null
+   ]
+  ],
+  [
+   "v +5",
+   [
+    "v",
+    5,
+    null
+   ]
+  ],
+  [
+   "v .5",
+   [
+    "v",
+    50,
+    null
+   ]
+  ],
+  [
+   "v 5.",
+   [
+    "v",
+    500,
+    null
+   ]
+  ],
+  [
+   "v 1.2.3",
+   [
+    "v 1.2.3",
+    null,
+    null
+   ]
+  ],
+  [
+   "a b c 100 200 300",
+   [
+    "a b c 100",
+    200,
+    300
+   ]
+  ],
+  [
+   "100 200",
+   [
+    "",
+    100,
+    200
+   ]
+  ],
+  [
+   "zira 0",
+   [
+    "zira",
+    0,
+    null
+   ]
+  ],
+  [
+   "v 0.004",
+   [
+    "v",
+    0,
+    null
+   ]
+  ],
+  [
+   "v 2.5 0.125",
+   [
+    "v",
+    250,
+    12
+   ]
+  ]
+ ],
+ "templates": [
+  [
+   "{nick} has entered the chat",
+   "unwarymouse",
+   "unwarymouse has entered the chat"
+  ],
+  [
+   "{Nick} / {NICK} / {nick}",
+   "mIxEd_Case99",
+   "Mixed_case99 / MIXED_CASE99 / mIxEd_Case99"
+  ],
+  [
+   "no placeholders",
+   "bob",
+   "no placeholders"
+  ],
+  [
+   "",
+   "bob",
+   ""
+  ],
+  [
+   "{nick} *fart* {Nick}",
+   "",
+   " *fart* "
+  ],
+  [
+   "{NICK}!",
+   "\u00e9clair",
+   "\u00c9CLAIR!"
+  ]
+ ],
+ "scenarios": [
+  {
+   "name": "free_form",
+   "cfg": {
+    "bools": {
+     "chat_voice_command_enabled": true,
+     "chat_soundbites_enabled": true
+    },
+    "ints": {
+     "chat_soundbite_cooldown": 600
+    },
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ],
+     [
+      "Gun",
+      "gun.ogg",
+      1
+     ],
+     [
+      "ghost",
+      "missing.ogg",
+      1
+     ]
+    ],
+    "aliases": [
+     [
+      "toot",
+      "fart"
+     ]
+    ]
+   },
+   "results": [
+    {
+     "nick": "alice",
+     "text": "hello there",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {}
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice",
+     "handled": true,
+     "status": [
+      "!setvoice from alice: no voice specified."
+     ],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {}
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice lessac",
+     "handled": true,
+     "status": [
+      "!setvoice: alice -> [ONNX] en_US-lessac-medium  (English)"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 100,
+       "volume": 100
+      }
+     }
+    },
+    {
+     "nick": "alice",
+     "text": "!SETVOICE Morgan Freeman 150",
+     "handled": true,
+     "status": [
+      "!setvoice: alice -> [ONNX] morgan freeman (speed=150, vol=100)"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 150,
+       "volume": 100
+      }
+     }
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice zira 1.5 0.5",
+     "handled": true,
+     "status": [
+      "!setvoice: alice -> [SAPI] Microsoft Zira - English (United States) (speed=150, vol=50)"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "sapi:Microsoft Zira",
+       "speed": 150,
+       "volume": 50
+      }
+     }
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice lessac",
+     "handled": true,
+     "status": [
+      "!setvoice: alice -> [ONNX] en_US-lessac-medium  (English) (speed=150, vol=50)"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 150,
+       "volume": 50
+      }
+     }
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice nobody",
+     "handled": true,
+     "status": [
+      "!setvoice from alice: no voice matching 'nobody'."
+     ],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 150,
+       "volume": 50
+      }
+     }
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice lessac 9999 0",
+     "handled": true,
+     "status": [
+      "!setvoice: alice -> [ONNX] en_US-lessac-medium  (English) (speed=200, vol=1)"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "Bob",
+     "text": "  !setvoice   morgan   ",
+     "handled": true,
+     "status": [
+      "!setvoice: Bob -> [ONNX] morgan freeman"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      },
+      "bob": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 100,
+       "volume": 100
+      }
+     }
+    },
+    {
+     "nick": "bob",
+     "text": "!resetvoice",
+     "handled": true,
+     "status": [
+      "!resetvoice: bob reset to default voice."
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "bob",
+     "text": "!resetvoice",
+     "handled": true,
+     "status": [
+      "!resetvoice from bob: no custom voice to remove."
+     ],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "bob",
+     "text": "!resetvoice extra words",
+     "handled": true,
+     "status": [
+      "!resetvoice from bob: no custom voice to remove."
+     ],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "carol",
+     "text": "!fart",
+     "handled": true,
+     "status": [
+      "Soundbite !fart from carol -> fart.ogg"
+     ],
+     "plays": [
+      "fart.ogg"
+     ],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "carol",
+     "text": "!fart",
+     "handled": true,
+     "status": [
+      "!fart from carol on cooldown (600s left)."
+     ],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "dave",
+     "text": "!TOOT",
+     "handled": true,
+     "status": [
+      "Soundbite !toot (alias -> fart) from dave -> fart.ogg"
+     ],
+     "plays": [
+      "fart.ogg"
+     ],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "erin",
+     "text": "!gun now",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "erin",
+     "text": "!ghost",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "erin",
+     "text": "!nope",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "erin",
+     "text": "!",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "erin",
+     "text": "! fart",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "erin",
+     "text": "!!fart",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    },
+    {
+     "nick": "frank",
+     "text": "!Gun",
+     "handled": true,
+     "status": [
+      "Soundbite !gun from frank -> gun.ogg"
+     ],
+     "plays": [
+      "gun.ogg"
+     ],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:en_US-lessac-medium.onnx",
+       "speed": 200,
+       "volume": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "pool",
+   "cfg": {
+    "bools": {
+     "chat_voice_command_enabled": true
+    },
+    "voice_pool": [
+     [
+      "onnx:morgan freeman.onnx",
+      "Morgan"
+     ],
+     [
+      "onnx:gone.onnx",
+      "Ghost Voice"
+     ]
+    ],
+    "custom_voices": {
+     "zed": {
+      "voice_name": "sapi:Microsoft Zira",
+      "speed": 120,
+      "volume": 70
+     }
+    }
+   },
+   "results": [
+    {
+     "nick": "alice",
+     "text": "!setvoice morgan",
+     "handled": true,
+     "status": [
+      "!setvoice: alice -> [ONNX] morgan freeman"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 100,
+       "volume": 100
+      },
+      "zed": {
+       "voice_name": "sapi:Microsoft Zira",
+       "speed": 120,
+       "volume": 70
+      }
+     }
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice MORG 80",
+     "handled": true,
+     "status": [
+      "!setvoice: alice -> [ONNX] morgan freeman (speed=80, vol=100)"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 80,
+       "volume": 100
+      },
+      "zed": {
+       "voice_name": "sapi:Microsoft Zira",
+       "speed": 120,
+       "volume": 70
+      }
+     }
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice lessac",
+     "handled": true,
+     "status": [
+      "!setvoice from alice: 'lessac' is not in the setVoice pool."
+     ],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 80,
+       "volume": 100
+      },
+      "zed": {
+       "voice_name": "sapi:Microsoft Zira",
+       "speed": 120,
+       "volume": 70
+      }
+     }
+    },
+    {
+     "nick": "alice",
+     "text": "!setvoice ghost voice",
+     "handled": true,
+     "status": [
+      "!setvoice from alice: pool entry 'ghost voice' resolves to missing voice 'onnx:gone.onnx'."
+     ],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 80,
+       "volume": 100
+      },
+      "zed": {
+       "voice_name": "sapi:Microsoft Zira",
+       "speed": 120,
+       "volume": 70
+      }
+     }
+    },
+    {
+     "nick": "zed",
+     "text": "!setvoice morgan",
+     "handled": true,
+     "status": [
+      "!setvoice: zed -> [ONNX] morgan freeman (speed=120, vol=70)"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 80,
+       "volume": 100
+      },
+      "zed": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 120,
+       "volume": 70
+      }
+     }
+    },
+    {
+     "nick": "zed",
+     "text": "!setvoice morgan 1.0 1.0",
+     "handled": true,
+     "status": [
+      "!setvoice: zed -> [ONNX] morgan freeman"
+     ],
+     "plays": [],
+     "refreshes": 1,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 80,
+       "volume": 100
+      },
+      "zed": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 100,
+       "volume": 100
+      }
+     }
+    },
+    {
+     "nick": "zed",
+     "text": "!fart",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {
+      "alice": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 80,
+       "volume": 100
+      },
+      "zed": {
+       "voice_name": "onnx:morgan freeman.onnx",
+       "speed": 100,
+       "volume": 100
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "disabled",
+   "cfg": {
+    "soundbites": [
+     [
+      "fart",
+      "fart.ogg",
+      1
+     ]
+    ]
+   },
+   "results": [
+    {
+     "nick": "alice",
+     "text": "!setvoice lessac",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {}
+    },
+    {
+     "nick": "alice",
+     "text": "!resetvoice",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {}
+    },
+    {
+     "nick": "alice",
+     "text": "!fart",
+     "handled": false,
+     "status": [],
+     "plays": [],
+     "refreshes": 0,
+     "custom_voices": {}
+    }
+   ]
+  }
+ ]
+}

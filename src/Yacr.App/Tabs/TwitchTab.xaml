@@ -1,0 +1,120 @@
+<UserControl x:Class="Yacr.App.Tabs.TwitchTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <GroupBox Grid.Row="0">
+            <GroupBox.Header>
+                <Button x:Name="ConnectionsButton" Content="Connections" Padding="10,2" Click="OnConnections"
+                        ToolTip="Add or remove chat connections (Twitch, YouTube). Only the ones you add are shown here." />
+            </GroupBox.Header>
+            <StackPanel Grid.IsSharedSizeScope="True">
+                <TextBlock x:Name="NoConnectionsHint" Opacity="0.65" Visibility="Collapsed" TextWrapping="Wrap"
+                           Text="No chat connections yet. Click Connections to add Twitch or YouTube." />
+
+                <Grid x:Name="TwitchRow">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Twitch:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox Grid.Column="1" x:Name="ChannelBox" KeyDown="OnChannelKeyDown"
+                             ToolTip="Twitch channel name, e.g. shroud  (no '#' needed). No login is needed." />
+                    <Button Grid.Column="2" x:Name="ConnectButton" Content="Connect"
+                            Margin="6,0,0,0" Click="OnConnect" />
+                    <Button Grid.Column="3" x:Name="DisconnectButton" Content="Disconnect"
+                            IsEnabled="False" Margin="6,0,0,0" Click="OnDisconnect" />
+                    <CheckBox Grid.Column="4" x:Name="TwitchReadCheck" Content="Read aloud"
+                              VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnReadAloudChanged" Unchecked="OnReadAloudChanged"
+                              ToolTip="Read Twitch chat aloud. Untick to keep Twitch quiet (for example during a busy raid) while YouTube is still read. Messages are still logged and chat commands still work." />
+                </Grid>
+
+                <Grid x:Name="YouTubeRow">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="YouTube:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox Grid.Column="1" x:Name="YouTubeBox" KeyDown="OnYouTubeKeyDown"
+                             ToolTip="YouTube channel handle, e.g. @LofiGirl, or a channel or video link. No login is needed. A channel can be connected before it goes live: the app waits for the stream and follows the channel from one stream to the next. A video link reads that one stream." />
+                    <Button Grid.Column="2" x:Name="YouTubeConnectButton" Content="Connect"
+                            Margin="6,0,0,0" Click="OnYouTubeConnect" />
+                    <Button Grid.Column="3" x:Name="YouTubeDisconnectButton" Content="Disconnect"
+                            IsEnabled="False" Margin="6,0,0,0" Click="OnYouTubeDisconnect" />
+                    <CheckBox Grid.Column="4" x:Name="YouTubeReadCheck" Content="Read aloud"
+                              VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnReadAloudChanged" Unchecked="OnReadAloudChanged"
+                              ToolTip="Read YouTube chat aloud. Untick to keep YouTube quiet while Twitch is still read. Messages are still logged and chat commands still work." />
+                </Grid>
+            </StackPanel>
+        </GroupBox>
+
+        <DockPanel Grid.Row="1" Margin="0,8,0,8">
+            <Button DockPanel.Dock="Right" Content="Chat Settings" Margin="10,0,0,0" Click="OnChatSettings" />
+            <CheckBox x:Name="EnableTtsCheck" DockPanel.Dock="Right" Content="Enable TTS for chat"
+                      VerticalAlignment="Center" Checked="OnEnableTtsChanged" Unchecked="OnEnableTtsChanged" />
+            <CheckBox x:Name="AutoReconnectCheck" DockPanel.Dock="Right" Content="Auto reconnect"
+                      VerticalAlignment="Center" Margin="12,0,14,0"
+                      Checked="OnAutoReconnectChanged" Unchecked="OnAutoReconnectChanged"
+                      ToolTip="Stay connected, on Twitch and on YouTube. If a connection drops, rejoin automatically (waiting 2, 5, 10, 20, then 30 seconds between tries). If the app is closed while connected, rejoin when it starts again. Disconnect always leaves for good." />
+            <StackPanel VerticalAlignment="Center">
+                <DockPanel x:Name="TwitchStatusRow">
+                    <TextBlock DockPanel.Dock="Left" Text="Twitch:" Width="64" Opacity="0.65" />
+                    <TextBlock x:Name="StatusLabel" Text="Not connected." Opacity="0.65"
+                               TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <DockPanel x:Name="YouTubeStatusRow">
+                    <TextBlock DockPanel.Dock="Left" Text="YouTube:" Width="64" Opacity="0.65" />
+                    <TextBlock x:Name="YouTubeStatusLabel" Text="Not connected." Opacity="0.65"
+                               TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+            </StackPanel>
+        </DockPanel>
+
+        <TextBox Grid.Row="2" x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                 ContextMenu="{x:Null}" PreviewMouseRightButtonDown="OnLogRightClick"
+                 ToolTip="Chat messages appear here once connected. YouTube messages are marked [YT]. Right-click a line for chatter actions; select a single word and right-click for word actions." />
+
+        <Grid Grid.Row="3" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="52" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="52" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Speed:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <Slider Grid.Column="1" x:Name="SpeedSlider" Minimum="50" Maximum="200" Value="100"
+                    TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                    ValueChanged="OnSpeedChanged" ToolTip="Left = slower, right = faster" />
+            <TextBlock Grid.Column="2" x:Name="SpeedLabel" Text="1.00x" VerticalAlignment="Center" TextAlignment="Right" />
+            <TextBlock Grid.Column="4" Text="Volume:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <Slider Grid.Column="5" x:Name="VolumeSlider" Minimum="1" Maximum="200" Value="100"
+                    TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                    ValueChanged="OnVolumeChanged" />
+            <TextBlock Grid.Column="6" x:Name="VolumeLabel" Text="100%" VerticalAlignment="Center" TextAlignment="Right" />
+            <Button Grid.Column="8" Content="Skip" Margin="0,0,6,0" Click="OnSkip"
+                    ToolTip="Skip the currently-playing speech and move on to the next queued item. Same action as the skip hotkey (configure the key in Chat Settings -> Other)." />
+            <Button Grid.Column="9" Content="Clear log" Click="OnClearLog" />
+        </Grid>
+    </Grid>
+</UserControl>

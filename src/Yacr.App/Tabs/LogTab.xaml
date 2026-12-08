@@ -1,0 +1,14 @@
+<UserControl x:Class="Yacr.App.Tabs.LogTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" Opacity="0.7" Margin="0,0,0,6"
+                   Text="Log output captured from this session (errors, warnings and status messages)." />
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+            <Button Content="Clear" Click="OnClear" MinWidth="80" />
+        </StackPanel>
+        <TextBox x:Name="LogView" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+                 FontFamily="Consolas, Courier New" VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto" />
+    </DockPanel>
+</UserControl>

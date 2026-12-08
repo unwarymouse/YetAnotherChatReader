@@ -1,0 +1,1678 @@
+{
+ "edge_tts_version": "7.3.1",
+ "constants": {
+  "wss_url": "wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4",
+  "voice_list": "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/voices/list?trustedclienttoken=6A5AA1D4EAFF4E9FB37E23D68491D6F4",
+  "sec_ms_gec_version": "2-143.0.3650.75",
+  "wss_headers": {
+   "Pragma": "no-cache",
+   "Cache-Control": "no-cache",
+   "Origin": "chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold",
+   "Sec-WebSocket-Version": "13",
+   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-US,en;q=0.9"
+  },
+  "voice_headers": {
+   "Authority": "speech.platform.bing.com",
+   "Sec-CH-UA": "\" Not;A Brand\";v=\"99\", \"Microsoft Edge\";v=\"143\", \"Chromium\";v=\"143\"",
+   "Sec-CH-UA-Mobile": "?0",
+   "Accept": "*/*",
+   "Sec-Fetch-Site": "none",
+   "Sec-Fetch-Mode": "cors",
+   "Sec-Fetch-Dest": "empty",
+   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+   "Accept-Encoding": "gzip, deflate, br, zstd",
+   "Accept-Language": "en-US,en;q=0.9"
+  }
+ },
+ "tokens": [
+  [
+   "0.0",
+   "52BC7A17B50DFEC9-28C4394775C8751CD2F6859C030C06DB1489ACAB3B3A7651831FC26895177ED6"
+  ],
+  [
+   "1.0",
+   "52BC7A17B50DFEC9-28C4394775C8751CD2F6859C030C06DB1489ACAB3B3A7651831FC26895177ED6"
+  ],
+  [
+   "299.0",
+   "52BC7A17B50DFEC9-28C4394775C8751CD2F6859C030C06DB1489ACAB3B3A7651831FC26895177ED6"
+  ],
+  [
+   "300.0",
+   "F7535A20A262E331-28675BF85C7106BBF20035A78FCB0B6890813EAD5C3B983EF3424931B720BABB"
+  ],
+  [
+   "301.0",
+   "F7535A20A262E331-28675BF85C7106BBF20035A78FCB0B6890813EAD5C3B983EF3424931B720BABB"
+  ],
+  [
+   "1700000000.0",
+   "2CD23A2CA0B2595A-F3C846C370E05F9CC83ACC5F995C5F5D87A4D0F14CE8936A0F902E64099E38A2"
+  ],
+  [
+   "1700000299.999",
+   "0919602B5750900A-EC9DD394F23CB5635CF62A0E8E24136DCD32B26D10C543B10082E482D7516397"
+  ],
+  [
+   "1764100000.5",
+   "005202A2C6B3CBE3-1975F4BB4B2FFD193E319C7A3EFB09A584E4B57CAC7A6F306805C00D1196B80D"
+  ],
+  [
+   "1764115200.0",
+   "12AE827A92DF3761-6A679F3EBB4691B8FA440DC1DEBF33B4371A23A2A505ACEEDCF6E71E948B67E9"
+  ],
+  [
+   "1800000000.0",
+   "99E54519B490BE5C-E162DB0977FBDCB9B86DD8148BF1BCDC3C0303176CE39852A42B415935C20654"
+  ],
+  [
+   "2000000000.25",
+   "2D62557F1142BC5D-FD9C30C68FF194A5EE6B45FEFC5E2BA1D1239F88A90569AB55CFFFAA7799F40E"
+  ],
+  [
+   "4102444800.0",
+   "DD230DB44FEE2FD7-DA0D4FA797866E36C992FABB81DD2F9DB37EB74D675D63228277003DCD3F9F8C"
+  ],
+  [
+   "1884808278.5823717",
+   "1AADA6E8951ACAE6-7F7EAEC01B0B501306D3FF496EB417780ECEC70105ECA17DA4F571E44B1F82E6"
+  ],
+  [
+   "1619009291.9346085",
+   "70E0DD2445108AA5-690F6EED238E05B16D512FFCDB3480C7F693AB9A435179CB232204F0DF2C7176"
+  ],
+  [
+   "2002711653.5915337",
+   "71B1A104CFC4880F-7A5568FA2368981FE9110D09B5FB1E6924D43776F625408F7409751A4D7780A1"
+  ],
+  [
+   "1648614849.9955983",
+   "BAC65F6CA5B9A6AD-8BC7DC374791D8F1C28E01D32BA7C3AA689324E9B9351B266AA7E49656E6A40C"
+  ],
+  [
+   "1774806791.505621",
+   "8C508FD31BFD413D-89DAF9FF0C2AD0F14B25DFBF0BD80B42E34105F15D591ED56C447E92A9E79A6E"
+  ],
+  [
+   "1983628215.9011996",
+   "A9BB8AA0231184D8-6522D8229FB03CA5845FEBAC0408B30A66FE9B94D6890D5842222885E69AB29C"
+  ],
+  [
+   "1979357595.5621471",
+   "E461697D3602312A-6C003AA1F10CD880C5E1636D19C9B367CD4D621BBCFA9A83EB9C975AA4B2070E"
+  ],
+  [
+   "1776754758.227304",
+   "722B90602191C62D-7D0E36258EE63B63303D06F9715CD42A6AD744F85A5980864BFE81D6AFF644AF"
+  ],
+  [
+   "1844877427.8688753",
+   "CBD1597189D83CB8-3A13C08FACE1374E73A8385B0E871CB1E05508E85F1D6AD350EF0CAF9412DA6D"
+  ],
+  [
+   "1747834614.8603635",
+   "7C0736BE33E65253-03239054B7E9E933A35A487E104F389E2B48A60082EB8C1D1B23AB6B28B71AD3"
+  ],
+  [
+   "2072989178.277748",
+   "6422161AEBB3DD83-4C44B30182B133E514F756475CA1CD94ED1C88C0EF23CB14FC5DDD934867D2DC"
+  ],
+  [
+   "1921556183.6340322",
+   "0CB8B7779EA657BF-CB5983726F3A6A5AE55B869FC0949B5F7A2C4E5F8FFCE69087CB1FF0EF73EDFA"
+  ],
+  [
+   "2173341473.499655",
+   "50F3213AFE277C10-3B5ADD1B576D22455667E6482382595D248BD9483CDD7D77C58FCD570CD4B26B"
+  ],
+  [
+   "2112115121.21052",
+   "F1843B51AEE6087A-4532C14E8CCDA5FD430F72EE5D038A88B65775ACCB9F2DDEED86CE0445E4A4D7"
+  ],
+  [
+   "1836252656.6948617",
+   "F369E300CFA1CF03-56EFAFE700081F51E88634AA8F7692132848CAF9E6D90F6025AA9219B384DFD9"
+  ],
+  [
+   "1821035234.5879083",
+   "7BF169FA85FD3E87-197426AB084F79BE3CA6B907FEA812CDD342060745CECD3050B971E70A266017"
+  ],
+  [
+   "1822795153.5774777",
+   "B5B8EF5D3B86DDE7-2F2FDFDD8918C3726D56DE173E87DA1D10BA442556BEC77984DDF7D5ED447494"
+  ],
+  [
+   "1896018286.7952738",
+   "CA4B17E5EFB13544-9A30CBA6AACBCE9DAF4E2A8072AAEC3F17C44760143377046544D2335C812DDC"
+  ],
+  [
+   "1644980951.7237113",
+   "C75DD8285F0169A5-43A585C2F837E52F7ADFA6E563FD7C22CFCB28DB72C8495A7A3EF0DD06BC096E"
+  ],
+  [
+   "2035796238.0487418",
+   "F023E7DDBDF33489-66F5B3DC42125BA6F03D9815759634409F453BCD3E76BA88AC6D9D88804B7D19"
+  ],
+  [
+   "2027184413.8487256",
+   "4F88E0E4EC5CAD15-51D0F562D63DEABD4470CD0D3CDC0DCE3E34326D1257F0803FFDE15743345359"
+  ],
+  [
+   "2074894248.4213798",
+   "34094F1B45D69229-62CCB425D753BC33BAE06415AFDFFBBB9BE11228DB476AB90A72336F14E0EC7D"
+  ],
+  [
+   "1811036209.6297925",
+   "6E61C2E44274CB99-0F1114556208DA56896E84E1B99E6CD3E66A38F741CFA3C39B9252DB4F37206A"
+  ],
+  [
+   "1961397507.7659066",
+   "A4F77A7DA366378B-84E0DDD6D234125CCF818CCFF8DE38157914B6C6423735EB787EC095F7FB15DD"
+  ],
+  [
+   "1838899163.5567293",
+   "0A302F2E4B58AEBE-9DE54B957AC6EFF5A2E1A0C418BDC70504B86C5B8BD17885FC3E982C3B247C60"
+  ],
+  [
+   "1915486008.0737936",
+   "7631DB376ABF7F3A-17EBF1EABDACA1824CD164FBF9F1DC62E48BF44169DB2228ECEEC7DF0B341337"
+  ],
+  [
+   "1756151051.9822376",
+   "ED883CFA742D0D5A-EDF624F2511E37DFDB2C1A2660A8BF585DFF9977FC79D611BB0591DFC82938F6"
+  ],
+  [
+   "1849883623.2548604",
+   "51D4FDD4D89F020E-045CB08E1B2AA786DE3E0E74A9477C10ADCADA31B5D83FD288E1775CFADE4110"
+  ],
+  [
+   "1616878377.692662",
+   "263EA9D239EF8E8D-22F7E8BA77BFDBDCAB974301996B2D8F8FB0755569046DDC33703A25FA965DA0"
+  ],
+  [
+   "1875383228.088912",
+   "C142022F4FEC3E66-786ADFCBE49CD6E04C732B722CF17F0E8AC7EDAF47A3263C4B6E612528DAD262"
+  ],
+  [
+   "1708763357.1008255",
+   "CA04F28F503B56A0-849AC7E66BA6DC659379F00AC102AD2CB68C11DCE05A61B3A0CB10542D8A0F91"
+  ],
+  [
+   "1681280840.3886042",
+   "AEDF9D1DDACFA0AC-D3AF9A5BADB773A0F3EA03B293A183A1DA377ED6515D564EFBAE689C0DD2B805"
+  ],
+  [
+   "2162578283.0534377",
+   "7055263AD3F92489-DFBED8558B848B8077FCF925DDD5DE44AF5B3215F1556CE89E441369AB3A9207"
+  ],
+  [
+   "1805082589.9505455",
+   "64F275E687C1A3FA-6DC150E23760FB1C702AF501A49A3F95BB1BB1AE1C039CC40D9BC27C484CAFB4"
+  ],
+  [
+   "2132886556.5021288",
+   "9BD4E39BF998B4B2-6CA27895C4F257F583D6D14BF2EB4950C6D1425514B6F5C287468D869A233C24"
+  ],
+  [
+   "2068028832.067806",
+   "DBFC4D0431134A56-1FF625ADDA3BF7671DE0FEC9ACED83F17DAFDF3984BDC0AAD5C546317EA7EC11"
+  ],
+  [
+   "1972322568.7705317",
+   "7DC3A03422D4D32E-0CEE9C3064A6DC0F1B697B4FBA34967A00CD6255A09EB37BDB1B8287413CF5E2"
+  ],
+  [
+   "1802911979.2704036",
+   "563EEC931A1AFB6C-13D3C41B366DB2BE90F5E1D9F128C2263AD809FB6DC57A4568013C813AF001E6"
+  ],
+  [
+   "1963156521.7026486",
+   "28BED67B6334101C-E2C7C28D28EC53F00A7ECE6EB614E316A7C510B0BC9486336912104934141717"
+  ],
+  [
+   "2195346866.131672",
+   "7B5D7023F969A8BB-CD72145FEF959C7DCAF7EDAE4690D0268F87BDBC2C70A078957F73BCCB27B99B"
+  ]
+ ],
+ "hashes": [
+  [
+   "31323334353637",
+   [
+    "CF8264F204E37578",
+    "4B4B1B27BCB09F84AE904B387373DA006A64E1B4EFCC1BAF1D6F289D44E6DAC8"
+   ]
+  ],
+  [
+   "3132333435363738",
+   [
+    "FF68734F9C22A4D6",
+    "F7CC197E8281C6E3B1AE9BC5214DFF71C9E86469BCFAA2DABD23507CDA13FC63"
+   ]
+  ],
+  [
+   "6162636465666768696a6b6c6d6e6f70",
+   [
+    "0586A46918E15168",
+    "5E4BD43B1F503FFD14FF7C912F74EC458201D317FAFF40DA1AC5BE402E8085CD"
+   ]
+  ],
+  [
+   "e7dc2fdf00fd45",
+   [
+    "9AED33E959B420DF",
+    "92F63E6EF96DB6CF0D1376A2D062E45D747E4A6794F857DE6CA0465EA734D24C"
+   ]
+  ],
+  [
+   "14662ad78eff3bf3",
+   [
+    "6C6C55E7E8B687E9",
+    "BE6B6695EA8D6AE992C8EA8E9F6756C5BD368273BCA4B497DE20DCE2176C0FEF"
+   ]
+  ],
+  [
+   "dba5cb348896815aaa",
+   [
+    "DAB5A055861311AC",
+    "C9123F1037FE2BAFCD4FBDF598D5069646A4A6471142EE601423939FC7031D70"
+   ]
+  ],
+  [
+   "81556cb06c6dc5930ce7",
+   [
+    "4E936299E98DE0A6",
+    "1E4FE5E51CBBF4C5DCB002CCD61674A94ED0D66367D7FC50E9AFCEF471432698"
+   ]
+  ],
+  [
+   "4ee4b7dddc8c3404cb15a5",
+   [
+    "18A562EF50FBE9BE",
+    "DB037047927B7D5E1C6EBF013808D2222E050CA8804C87060A3CCC906CFB80F4"
+   ]
+  ],
+  [
+   "46ca49e6712e34458a131c13",
+   [
+    "ABFC353E7739D80E",
+    "183A8295879E2061E197F21691B8D08336A0BCE1BDA4C4469E33F53F688AFD28"
+   ]
+  ],
+  [
+   "eb071f42855d645022fce186a3891d0eb49f09e0",
+   [
+    "EA4C1240727ACD19",
+    "2897B742A303C3B3103E2F7212BA5A3778AB08FF11F1C1A4F581A309488A92F5"
+   ]
+  ],
+  [
+   "b091258131b4c9f15134a529f7600700990de952d6267ef15eeb997d4199c5ed8f63b1547c9a93526d90e0da4ea17ad27f",
+   [
+    "FD83B3C1427EB13D",
+    "1BB89A47A243C72148C7DAA48ED6F444E21A4D4E44A1B07CD4639372DC52B4C4"
+   ]
+  ],
+  [
+   "7115aca9eda955cb521b29df1500f5573be92098ecd7df515a3e2c4ee96004fe27b4fa52c9edd0e0b4f7153b60629be52633",
+   [
+    "00396208BF5C6AEE",
+    "13DA8FEC9FA500683E2AF0AAA742B33AE91E1696734CA5D2F811A487D8A6A6BC"
+   ]
+  ],
+  [
+   "43139706eca4586e87d89cd5649510a7ce2cb2163592faf4ba3dc40e5f1b6a628df5522627342af31dbb8fababf850fcafdf45",
+   [
+    "B775BC6AE364ED00",
+    "738030BDF5720961AAF4FCCBB13115BA2CD53A3F0095952BDC80D9F960E9C17E"
+   ]
+  ],
+  [
+   "e10e57d53a1c15fe0a46bca9dcb0f1b886e59c332936fbb0a37d7c1588fe74fbfcdd2ce86d010f8eef2e9ab622ec60449c65ebdeae05",
+   [
+    "7D2146E9DBEB3E01",
+    "C6BA14D3CCA2147C933B38B3292147D74B73FDE0257F774187A0525C16297E49"
+   ]
+  ],
+  [
+   "faad8be6314ec8914a06ea574bf117906e43dbbe2cca25b33601c3ce171264718283139aeeb3fe75861f76de8c257f56dc6b9416f888c1",
+   [
+    "85434ABADD3E03F4",
+    "62E04092F5C765F225EC6522EA8A5FEA82F99AC0D58A8BE974781E91E40500C4"
+   ]
+  ],
+  [
+   "2b558fa192b33811417500014f6f19e9038400857d5490b9929566533afda09eff6de6b2f4616db0f18dd51875c51190b07b1aaa2e787097",
+   [
+    "CAF0A856A054F222",
+    "6CA4973A7C5B3F784B13E68151D2977B8C5CCD29044105247B7BC2741964DD4C"
+   ]
+  ],
+  [
+   "089e630b087d042125e3de45e8b371db38a6bae260ac997bccebb4a3f48582a54750b1ea6a0d1eae05e4099796566aec173d17a4881a8026c7",
+   [
+    "E5AC53CCDB871A32",
+    "1994A450E2FEB17154B38ECAE1C25F72B90AC16BDAE208F211230AE299D94547"
+   ]
+  ],
+  [
+   "30f4d47d9c0814a07b9044d00321030bb3f08fef90db8dc2556401e595c0e8ba195d4e422b6a17443ef8c3011b0d6d08376c2c4061063231f882",
+   [
+    "D5B825CC9A02A615",
+    "DD58FC2BE60E327DC34D23766779BA552D81F29E09B48F89D5E7A1145A335261"
+   ]
+  ],
+  [
+   "3e6c668a5a52d67cf9d3ba7e4f2021535af73baa94dd47cf2c62a8788900966aac8ac0ee54b94af75be2d4d0bd36e61f2566a0ffde2b6b1a0971023c5560",
+   [
+    "EC20F98ABEA13D18",
+    "B772F3C4E80B638183AAFEBB8D5E79971F0546F8968BC1412529EF3645C26195"
+   ]
+  ],
+  [
+   "46e26dd2162132b76f98214bfea1b1bc89785ca663365bc72d2dedf6efdf2a7eecb55a82b7e7fdacee9850a93e7d93f3f7769a0abb6af6647d6f782a1c35e9",
+   [
+    "512DA63AE370CB3A",
+    "F7A5F21E875E7E7323F5D820D544ED8BB286B62C4EB3139FD8C25FB442745FE3"
+   ]
+  ],
+  [
+   "0b8feca80f3839d9702f5dc060c042062733211b73fd64102cc92e5ed266e017e78fcfb0723675c2ea4e801b5ced1aa7345e665be86ce7b57857ccead66a15ed",
+   [
+    "32C756FAD7122615",
+    "4AC96A43CFF11EA3284FB8EA5A2C792629660693A517AAECE3B6CF0869271E50"
+   ]
+  ],
+  [
+   "58b10a9ecf1d98c013118dbfb628eea266509f647f38b17533cf40740e60dab1616bba68f315d616b58bcccd5c413cdf6f05ac49d5d67b5c3e156be06e722d8885",
+   [
+    "8A03ED45E522B0BE",
+    "7238C7B2F9E8E7CDE00E56EB58DE484FF1B04A67B5BFEA31D572589BC58B39A5"
+   ]
+  ],
+  [
+   "a596275da8de2b6fb1089872c6f479e9e31382b0e0b2843be25cc4aae36ddff88c9d0a6e9faead708742c77741ee13ab4d58dabf5b90ade95e6bf399652f1fc66c53817e39ae",
+   [
+    "A8609673E0D0EB17",
+    "EC7713779A09D863A1211C730D973DB83209A26647EBBB52C7DACC78E869F6BE"
+   ]
+  ],
+  [
+   "5cc566fc86b2c2989cff95f8674c3c19adfeebac44b7eeb14bc4f7281e0b3b937f604e6f9d9e950f1d20e9739453c873af21f35a13286600f06bd3696ec2eef422594362083967",
+   [
+    "000AA86CD773E7E9",
+    "60E066C9971E35A1176F165968029131E0A1A651480C9E397D327B3D8E899D2C"
+   ]
+  ],
+  [
+   "c035adac97a2ed7db8ae2113c2e86091ad41a6a710d71d6cb4983b773e665c0301268fd7484559f058c35516c8c827e8d3430b79a01bb8c1a70273b0e4b4b8a3ac3cc33afcfabdf5",
+   [
+    "FC588FF0B16C928C",
+    "28B2A3B7EBA607FE3A219670118CCC6299B40AE4FC1B5CAF6301324D5755C43E"
+   ]
+  ],
+  [
+   "2395b344c05640c0d0d6af7e9a5ae6877b21db3805bcb44000aeaafb90851e45531c181de35d710b1272d8f8675ffb6d527d0b7a0437714ee35523caceda9551982f66e63f0b39a07608a8775e27d31b0c4a9adc32d4e6a9992dd0e8c2ed085311e3c8b5f7b6ac025b2760e447e22db6c08b389bbc127b",
+   [
+    "77A87D3807FCDF39",
+    "B87F4457DE9EB317F44A52717BCA87BD358BD12CE606FA353B268475ABC8AF15"
+   ]
+  ],
+  [
+   "c44598b14955c6508138ead161226f4e15c0d8f2e3b91b271f0a7271c585482774a5f1b42d9ee2d638ae4b06feed135d6a80a7ad923f8aa56dcd5f5b14d2d0276c058521e615bcdccc2c31f72f887b019cf30408197057a660e0fa0c68ce74ec9b0775a66e590238089c61cc4bd1c36989f377251c7ac93a",
+   [
+    "71D502365E83CACB",
+    "CC3B2E85943B910DD9705F9538764077B9BC58BDAE8844ABDE175FB23866DFFC"
+   ]
+  ],
+  [
+   "6d1c002c41e9fe9cb6bf98ce1ae0b8a04d03497ae0e5ffae4b79c0b91ba84c7a63c46721a07f5d05fcd16bce509d834c8ef9d8b583586edb27014e34e2b10e0efd0859a0367db068bc9a20380f54a99504c98b4e42b2d1e021883347bc3c88a374e25506cedf99f9c5ffbd405c78c3d1ec8b787ff41a3f6d8d",
+   [
+    "7BA0869E9A403962",
+    "AC44BE4EC2EF67A4F34D0208872B4CDBB0CE0AF00DE6B26037C060C7CAD36AC1"
+   ]
+  ],
+  [
+   "df6b207a031dc36f688bbdf164d7a366e0e06097bed88c4df2ca89b2363d36da8d9950465b40fc7aa2925c891766e7e593ed103dc9dbcbab521e2593934c4f39fdb0aafc35d5611e154a37ceefe0c206680febd4e9bb76ed40844155d384f23b1c15c3ad63b2971879b312957cff3f016de2b0a707924cfb937c2c518a6afe",
+   [
+    "9C0C6FDB69961244",
+    "A8383E5A1F37248BEF4B8B643725BC4B89EA79BE1841B4FAA6D81A492F8EEE2D"
+   ]
+  ],
+  [
+   "7b9d4d0684ad9051e2088458d8956cc3a10b20f973d1add34aacac977af64e9944f49e32feb847a7fbd7dbf644d3a3b1ef390edaea98ae82cda1b1fb544ac63802885ce96fa18e7e76f1b72dddb9f31ac0de2c466fb14414d8b681caed5130e74df6274f9dd377aef930f489903aed8d7a891e7a1264340e67334a74a15fee65",
+   [
+    "89C8A5E93FA841EC",
+    "25CF98AE0CE3B884379FCFA235CFF8DB25E7EF1289CEBA295CFFAF1CC211B9D3"
+   ]
+  ],
+  [
+   "7a67e240f64f19fc57a625cd82bc940f7bc5d02a2061d059f4f9c2f077f35de9b3d48cfa75be55de2b1bfa62414fd84f6775f4df36c4a1527f569cb3bf50573c9424443f7abf0e79719b092f2960adcfaaefaef452bfbe1e93522f1e5334c8706fcef5f48c745cdd161363e99b2832fab572d1a1b2e11589358f62d98384d86b15",
+   [
+    "4AE79BE6479592CB",
+    "F18C9606F00D21FE41B697354B1F5F9A7E495DF4857C186FA07B681C7534C885"
+   ]
+  ],
+  [
+   "b0aef00d88e12d917bfa18e459d0427d24c6b54ca53b5115d7257bc8051f5d70a56aa4c8fb850e1b9e778cc347750e4f5b606d109b18b96bdede041d70a2d132562ccc36d7e7355ac595f5e2a3edadabc5c85084adb116fa69d80102a767db1c9547d99b699c9a9c15a8ea96983cccca3b474845e4c0855d37bc3e06522e0d698254bcd9e0d4dda0ec9a8a934970d2bcbe0a3c8324fe97f8c430eb72fe336b87a7f55d2c865da1a1a47400e2850f0311d21efe99af47b7e8073a5a862dd8d94d2cd09965c630e15f",
+   [
+    "0ABEDEB5536B9D0D",
+    "B72F939749E3CC764EDFB44CDE34EDCF7870DC1A6ECBDBE346988B152463F03C"
+   ]
+  ],
+  [
+   "c3a7dbad7a82f6b50e6f21e23e583e8d22dc7995de1b0422e10a356928e6935b1330bd71d72d8bfbbdb2c6c277e88010fb95a0c5aef455410fe8793c4537d2289795bb24f2104649da0f4cb624407969b182c196ba7db16aac3d3fd225e16e36cb09f8bbf5b5625c1c9172ad69c171653b5c0d9ed07d5b06b18170adf113797a80aa3d7d35f44efe4b9b8b24fc6e51af1ade333790dfba4c0279c88f1634d9eee89051177df77caf92de070991e71b037fe46c805933f7ca73b7b0f8132283aacc9edbb4243d3255e6929ca1eadc9f0883ac5087c6b8624322c073df6840ecfc05a59b96ff2749d8c366eeb366de024fa65a70d87033ea02ae04d7e55afe1a6d7ff02cd564528728eb5fd76bf6d7812c96eaec001c28383704e22a7e0218e494eef1765e5655e56211e136918f088384f00fc37e1ca982ced29db7a3f6b2540deada442c680363bd607f0c868694fb29e8c8c24765e10de4abafd58e54dffc32495efcdd5d8d2ba4d5ba01f60b1e3a16b773daafa561d19619b55068613e59d8f9edae64ee95dcd4b4ddbcbaac1da7fc8d9b4ed857647c076a2a915eb27da0148cb3190ef075ac8b2e6fbf3490b447444a7a75c3f8420c8f9ee9474449cbb06748b182c56bf16ea5e7a2d93a9e7e864dd80d5b1438b24db9ea19b92c1d6c4fc8371ca04cc7eaf18e43bdae12097b38cc79725caa",
+   [
+    "2BEFF6F2EB137133",
+    "53489A8A127FFCD8A713602A64E9A34A6E189956647A9A2FEA319CFAD3F11878"
+   ]
+  ]
+ ],
+ "voice_names": [
+  [
+   "en-US-AvaNeural",
+   "Microsoft Server Speech Text to Speech Voice (en-US, AvaNeural)"
+  ],
+  [
+   "en-US-AvaMultilingualNeural",
+   "Microsoft Server Speech Text to Speech Voice (en-US, AvaMultilingualNeural)"
+  ],
+  [
+   "zh-CN-liaoning-XiaobeiNeural",
+   "Microsoft Server Speech Text to Speech Voice (zh-CN-liaoning, XiaobeiNeural)"
+  ],
+  [
+   "zh-CN-shaanxi-XiaoniNeural",
+   "Microsoft Server Speech Text to Speech Voice (zh-CN-shaanxi, XiaoniNeural)"
+  ],
+  [
+   "fil-PH-AngeloNeural",
+   "Microsoft Server Speech Text to Speech Voice (fil-PH, AngeloNeural)"
+  ],
+  [
+   "iu-Cans-CA-SiqiniqNeural",
+   null
+  ],
+  [
+   "sr-RS-NicholasNeural",
+   "Microsoft Server Speech Text to Speech Voice (sr-RS, NicholasNeural)"
+  ],
+  [
+   "en-US-Ava",
+   null
+  ],
+  [
+   "not a voice",
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "Microsoft Server Speech Text to Speech Voice (en-US, AvaNeural)",
+   "Microsoft Server Speech Text to Speech Voice (en-US, AvaNeural)"
+  ],
+  [
+   "EN-US-AvaNeural",
+   null
+  ],
+  [
+   "en-us-AvaNeural",
+   null
+  ]
+ ],
+ "clean": [
+  [
+   "",
+   ""
+  ],
+  [
+   "hello world",
+   "hello world"
+  ],
+  [
+   "  padded  ",
+   "  padded  "
+  ],
+  [
+   "a < b && c > d",
+   "a &lt; b &amp;&amp; c &gt; d"
+  ],
+  [
+   "tabs\tand\nnewlines\r\nstay",
+   "tabs\tand\nnewlines\r\nstay"
+  ],
+  [
+   "bell\u0007 esc\u001b vt\u000b ff\f nul\u0000",
+   "bell  esc  vt  ff  nul "
+  ],
+  [
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji",
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji"
+  ],
+  [
+   "quote ' and \" stay",
+   "quote ' and \" stay"
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+   "word word word word word word word word word word word word ",
+   "word word word word word word word word word word word word "
+  ],
+  [
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c",
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c"
+  ],
+  [
+   "one two three four five six seven eight nine ten",
+   "one two three four five six seven eight nine ten"
+  ],
+  [
+   "line one\nline two\nline three",
+   "line one\nline two\nline three"
+  ],
+  [
+   "amp & amp & amp & amp & amp & amp",
+   "amp &amp; amp &amp; amp &amp; amp &amp; amp &amp; amp"
+  ],
+  [
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+  ],
+  [
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9",
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9"
+  ],
+  [
+   "  \n  ",
+   "  \n  "
+  ],
+  [
+   "trailing space at the limit      next",
+   "trailing space at the limit      next"
+  ]
+ ],
+ "split": [
+  [
+   "",
+   5,
+   []
+  ],
+  [
+   "",
+   8,
+   []
+  ],
+  [
+   "",
+   13,
+   []
+  ],
+  [
+   "",
+   16,
+   []
+  ],
+  [
+   "",
+   24,
+   []
+  ],
+  [
+   "",
+   40,
+   []
+  ],
+  [
+   "",
+   4096,
+   []
+  ],
+  [
+   "hello world",
+   5,
+   [
+    "hello world"
+   ]
+  ],
+  [
+   "hello world",
+   8,
+   [
+    "hello",
+    "world"
+   ]
+  ],
+  [
+   "hello world",
+   13,
+   [
+    "hello world"
+   ]
+  ],
+  [
+   "hello world",
+   16,
+   [
+    "hello world"
+   ]
+  ],
+  [
+   "hello world",
+   24,
+   [
+    "hello world"
+   ]
+  ],
+  [
+   "hello world",
+   40,
+   [
+    "hello world"
+   ]
+  ],
+  [
+   "hello world",
+   4096,
+   [
+    "hello world"
+   ]
+  ],
+  [
+   "  padded  ",
+   5,
+   [
+    "padded"
+   ]
+  ],
+  [
+   "  padded  ",
+   8,
+   [
+    "padded"
+   ]
+  ],
+  [
+   "  padded  ",
+   13,
+   [
+    "padded"
+   ]
+  ],
+  [
+   "  padded  ",
+   16,
+   [
+    "padded"
+   ]
+  ],
+  [
+   "  padded  ",
+   24,
+   [
+    "padded"
+   ]
+  ],
+  [
+   "  padded  ",
+   40,
+   [
+    "padded"
+   ]
+  ],
+  [
+   "  padded  ",
+   4096,
+   [
+    "padded"
+   ]
+  ],
+  [
+   "a < b && c > d",
+   5,
+   [
+    "a",
+    "&lt;",
+    "b",
+    "&amp;&amp; c &gt; d"
+   ]
+  ],
+  [
+   "a < b && c > d",
+   8,
+   [
+    "a &lt;",
+    "b",
+    "&amp;&amp; c &gt; d"
+   ]
+  ],
+  [
+   "a < b && c > d",
+   13,
+   [
+    "a &lt; b",
+    "&amp;&amp;",
+    "c &gt; d"
+   ]
+  ],
+  [
+   "a < b && c > d",
+   16,
+   [
+    "a &lt; b",
+    "&amp;&amp; c",
+    "&gt; d"
+   ]
+  ],
+  [
+   "a < b && c > d",
+   24,
+   [
+    "a &lt; b &amp;&amp; c",
+    "&gt; d"
+   ]
+  ],
+  [
+   "a < b && c > d",
+   40,
+   [
+    "a &lt; b &amp;&amp; c &gt; d"
+   ]
+  ],
+  [
+   "a < b && c > d",
+   4096,
+   [
+    "a &lt; b &amp;&amp; c &gt; d"
+   ]
+  ],
+  [
+   "tabs\tand\nnewlines\r\nstay",
+   5,
+   [
+    "tabs\tand\nnewlines\r\nstay"
+   ]
+  ],
+  [
+   "tabs\tand\nnewlines\r\nstay",
+   8,
+   [
+    "tabs\tand\nnewlines\r\nstay"
+   ]
+  ],
+  [
+   "tabs\tand\nnewlines\r\nstay",
+   13,
+   [
+    "tabs\tand",
+    "newlines",
+    "stay"
+   ]
+  ],
+  [
+   "tabs\tand\nnewlines\r\nstay",
+   16,
+   [
+    "tabs\tand",
+    "newlines\r\nstay"
+   ]
+  ],
+  [
+   "tabs\tand\nnewlines\r\nstay",
+   24,
+   [
+    "tabs\tand\nnewlines\r\nstay"
+   ]
+  ],
+  [
+   "tabs\tand\nnewlines\r\nstay",
+   40,
+   [
+    "tabs\tand\nnewlines\r\nstay"
+   ]
+  ],
+  [
+   "tabs\tand\nnewlines\r\nstay",
+   4096,
+   [
+    "tabs\tand\nnewlines\r\nstay"
+   ]
+  ],
+  [
+   "bell\u0007 esc\u001b vt\u000b ff\f nul\u0000",
+   5,
+   [
+    "bell",
+    "esc",
+    "vt",
+    "ff",
+    "nul"
+   ]
+  ],
+  [
+   "bell\u0007 esc\u001b vt\u000b ff\f nul\u0000",
+   8,
+   [
+    "bell",
+    "esc",
+    "vt  ff",
+    "nul"
+   ]
+  ],
+  [
+   "bell\u0007 esc\u001b vt\u000b ff\f nul\u0000",
+   13,
+   [
+    "bell  esc",
+    "vt  ff  nul"
+   ]
+  ],
+  [
+   "bell\u0007 esc\u001b vt\u000b ff\f nul\u0000",
+   16,
+   [
+    "bell  esc  vt",
+    "ff  nul"
+   ]
+  ],
+  [
+   "bell\u0007 esc\u001b vt\u000b ff\f nul\u0000",
+   24,
+   [
+    "bell  esc  vt  ff  nul"
+   ]
+  ],
+  [
+   "bell\u0007 esc\u001b vt\u000b ff\f nul\u0000",
+   40,
+   [
+    "bell  esc  vt  ff  nul"
+   ]
+  ],
+  [
+   "bell\u0007 esc\u001b vt\u000b ff\f nul\u0000",
+   4096,
+   [
+    "bell  esc  vt  ff  nul"
+   ]
+  ],
+  [
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji",
+   5,
+   [
+    "caf\u00e9 \u00fcber \ud83d\ude00 emoji"
+   ]
+  ],
+  [
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji",
+   8,
+   [
+    "caf\u00e9",
+    "\u00fcber",
+    "\ud83d\ude00",
+    "emoji"
+   ]
+  ],
+  [
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji",
+   13,
+   [
+    "caf\u00e9 \u00fcber",
+    "\ud83d\ude00 emoji"
+   ]
+  ],
+  [
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji",
+   16,
+   [
+    "caf\u00e9 \u00fcber",
+    "\ud83d\ude00 emoji"
+   ]
+  ],
+  [
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji",
+   24,
+   [
+    "caf\u00e9 \u00fcber \ud83d\ude00 emoji"
+   ]
+  ],
+  [
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji",
+   40,
+   [
+    "caf\u00e9 \u00fcber \ud83d\ude00 emoji"
+   ]
+  ],
+  [
+   "caf\u00e9 \u00fcber \ud83d\ude00 emoji",
+   4096,
+   [
+    "caf\u00e9 \u00fcber \ud83d\ude00 emoji"
+   ]
+  ],
+  [
+   "quote ' and \" stay",
+   5,
+   [
+    "quote ' and \" stay"
+   ]
+  ],
+  [
+   "quote ' and \" stay",
+   8,
+   [
+    "quote '",
+    "and \"",
+    "stay"
+   ]
+  ],
+  [
+   "quote ' and \" stay",
+   13,
+   [
+    "quote ' and",
+    "\" stay"
+   ]
+  ],
+  [
+   "quote ' and \" stay",
+   16,
+   [
+    "quote ' and \"",
+    "stay"
+   ]
+  ],
+  [
+   "quote ' and \" stay",
+   24,
+   [
+    "quote ' and \" stay"
+   ]
+  ],
+  [
+   "quote ' and \" stay",
+   40,
+   [
+    "quote ' and \" stay"
+   ]
+  ],
+  [
+   "quote ' and \" stay",
+   4096,
+   [
+    "quote ' and \" stay"
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   5,
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   8,
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   13,
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   16,
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   24,
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   40,
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  ],
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   4096,
+   [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   ]
+  ],
+  [
+   "word word word word word word word word word word word word ",
+   5,
+   [
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word"
+   ]
+  ],
+  [
+   "word word word word word word word word word word word word ",
+   8,
+   [
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word",
+    "word"
+   ]
+  ],
+  [
+   "word word word word word word word word word word word word ",
+   13,
+   [
+    "word word",
+    "word word",
+    "word word",
+    "word word",
+    "word word",
+    "word word"
+   ]
+  ],
+  [
+   "word word word word word word word word word word word word ",
+   16,
+   [
+    "word word word",
+    "word word word",
+    "word word word",
+    "word word word"
+   ]
+  ],
+  [
+   "word word word word word word word word word word word word ",
+   24,
+   [
+    "word word word word",
+    "word word word word",
+    "word word word word"
+   ]
+  ],
+  [
+   "word word word word word word word word word word word word ",
+   40,
+   [
+    "word word word word word word word word",
+    "word word word word"
+   ]
+  ],
+  [
+   "word word word word word word word word word word word word ",
+   4096,
+   [
+    "word word word word word word word word word word word word"
+   ]
+  ],
+  [
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c",
+   5,
+   [
+    "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c"
+   ]
+  ],
+  [
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c",
+   8,
+   [
+    "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c"
+   ]
+  ],
+  [
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c",
+   13,
+   [
+    "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c"
+   ]
+  ],
+  [
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c",
+   16,
+   [
+    "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c"
+   ]
+  ],
+  [
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c",
+   24,
+   [
+    "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c"
+   ]
+  ],
+  [
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c",
+   40,
+   [
+    "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c"
+   ]
+  ],
+  [
+   "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c",
+   4096,
+   [
+    "\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c\u4f60\u597d\u4e16\u754c"
+   ]
+  ],
+  [
+   "one two three four five six seven eight nine ten",
+   5,
+   [
+    "one",
+    "two",
+    "three four five six seven eight nine ten"
+   ]
+  ],
+  [
+   "one two three four five six seven eight nine ten",
+   8,
+   [
+    "one two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten"
+   ]
+  ],
+  [
+   "one two three four five six seven eight nine ten",
+   13,
+   [
+    "one two",
+    "three four",
+    "five six",
+    "seven eight",
+    "nine ten"
+   ]
+  ],
+  [
+   "one two three four five six seven eight nine ten",
+   16,
+   [
+    "one two three",
+    "four five six",
+    "seven eight",
+    "nine ten"
+   ]
+  ],
+  [
+   "one two three four five six seven eight nine ten",
+   24,
+   [
+    "one two three four five",
+    "six seven eight nine",
+    "ten"
+   ]
+  ],
+  [
+   "one two three four five six seven eight nine ten",
+   40,
+   [
+    "one two three four five six seven eight",
+    "nine ten"
+   ]
+  ],
+  [
+   "one two three four five six seven eight nine ten",
+   4096,
+   [
+    "one two three four five six seven eight nine ten"
+   ]
+  ],
+  [
+   "line one\nline two\nline three",
+   5,
+   [
+    "line",
+    "one",
+    "line",
+    "two",
+    "line",
+    "three"
+   ]
+  ],
+  [
+   "line one\nline two\nline three",
+   8,
+   [
+    "line",
+    "one",
+    "line",
+    "two",
+    "line",
+    "three"
+   ]
+  ],
+  [
+   "line one\nline two\nline three",
+   13,
+   [
+    "line one",
+    "line two",
+    "line three"
+   ]
+  ],
+  [
+   "line one\nline two\nline three",
+   16,
+   [
+    "line one",
+    "line two",
+    "line three"
+   ]
+  ],
+  [
+   "line one\nline two\nline three",
+   24,
+   [
+    "line one\nline two",
+    "line three"
+   ]
+  ],
+  [
+   "line one\nline two\nline three",
+   40,
+   [
+    "line one\nline two\nline three"
+   ]
+  ],
+  [
+   "line one\nline two\nline three",
+   4096,
+   [
+    "line one\nline two\nline three"
+   ]
+  ],
+  [
+   "amp & amp & amp & amp & amp & amp",
+   5,
+   [
+    "amp",
+    "&amp; amp &amp; amp &amp; amp &amp; amp &amp; amp"
+   ]
+  ],
+  [
+   "amp & amp & amp & amp & amp & amp",
+   8,
+   [
+    "amp",
+    "&amp;",
+    "amp",
+    "&amp;",
+    "amp",
+    "&amp;",
+    "amp",
+    "&amp;",
+    "amp",
+    "&amp;",
+    "amp"
+   ]
+  ],
+  [
+   "amp & amp & amp & amp & amp & amp",
+   13,
+   [
+    "amp &amp;",
+    "amp &amp;",
+    "amp &amp;",
+    "amp &amp;",
+    "amp &amp;",
+    "amp"
+   ]
+  ],
+  [
+   "amp & amp & amp & amp & amp & amp",
+   16,
+   [
+    "amp &amp; amp",
+    "&amp; amp",
+    "&amp; amp",
+    "&amp; amp",
+    "&amp; amp"
+   ]
+  ],
+  [
+   "amp & amp & amp & amp & amp & amp",
+   24,
+   [
+    "amp &amp; amp &amp; amp",
+    "&amp; amp &amp; amp",
+    "&amp; amp"
+   ]
+  ],
+  [
+   "amp & amp & amp & amp & amp & amp",
+   40,
+   [
+    "amp &amp; amp &amp; amp &amp; amp &amp;",
+    "amp &amp; amp"
+   ]
+  ],
+  [
+   "amp & amp & amp & amp & amp & amp",
+   4096,
+   [
+    "amp &amp; amp &amp; amp &amp; amp &amp; amp &amp; amp"
+   ]
+  ],
+  [
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   5,
+   [
+    "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+   ]
+  ],
+  [
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   8,
+   [
+    "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+   ]
+  ],
+  [
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   13,
+   [
+    "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+   ]
+  ],
+  [
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   16,
+   [
+    "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+   ]
+  ],
+  [
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   24,
+   [
+    "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+   ]
+  ],
+  [
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   40,
+   [
+    "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+   ]
+  ],
+  [
+   "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   4096,
+   [
+    "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+   ]
+  ],
+  [
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9",
+   5,
+   [
+    "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9"
+   ]
+  ],
+  [
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9",
+   8,
+   [
+    "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9"
+   ]
+  ],
+  [
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9",
+   13,
+   [
+    "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9"
+   ]
+  ],
+  [
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9",
+   16,
+   [
+    "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9"
+   ]
+  ],
+  [
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9",
+   24,
+   [
+    "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9"
+   ]
+  ],
+  [
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9",
+   40,
+   [
+    "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9"
+   ]
+  ],
+  [
+   "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9",
+   4096,
+   [
+    "a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9a\u00e9"
+   ]
+  ],
+  [
+   "  \n  ",
+   5,
+   []
+  ],
+  [
+   "  \n  ",
+   8,
+   []
+  ],
+  [
+   "  \n  ",
+   13,
+   []
+  ],
+  [
+   "  \n  ",
+   16,
+   []
+  ],
+  [
+   "  \n  ",
+   24,
+   []
+  ],
+  [
+   "  \n  ",
+   40,
+   []
+  ],
+  [
+   "  \n  ",
+   4096,
+   []
+  ],
+  [
+   "trailing space at the limit      next",
+   5,
+   [
+    "trailing space at the limit      next"
+   ]
+  ],
+  [
+   "trailing space at the limit      next",
+   8,
+   [
+    "trailing space at the limit      next"
+   ]
+  ],
+  [
+   "trailing space at the limit      next",
+   13,
+   [
+    "trailing",
+    "space at",
+    "the limit",
+    "next"
+   ]
+  ],
+  [
+   "trailing space at the limit      next",
+   16,
+   [
+    "trailing space",
+    "at the limit",
+    "next"
+   ]
+  ],
+  [
+   "trailing space at the limit      next",
+   24,
+   [
+    "trailing space at the",
+    "limit      next"
+   ]
+  ],
+  [
+   "trailing space at the limit      next",
+   40,
+   [
+    "trailing space at the limit      next"
+   ]
+  ],
+  [
+   "trailing space at the limit      next",
+   4096,
+   [
+    "trailing space at the limit      next"
+   ]
+  ]
+ ],
+ "rates": [
+  [
+   50,
+   "-50%"
+  ],
+  [
+   51,
+   "-49%"
+  ],
+  [
+   75,
+   "-25%"
+  ],
+  [
+   99,
+   "-1%"
+  ],
+  [
+   100,
+   "+0%"
+  ],
+  [
+   101,
+   "+1%"
+  ],
+  [
+   137,
+   "+37%"
+  ],
+  [
+   150,
+   "+50%"
+  ],
+  [
+   200,
+   "+100%"
+  ]
+ ],
+ "ssml": "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'><voice name='Microsoft Server Speech Text to Speech Voice (en-US, AvaNeural)'><prosody pitch='+0Hz' rate='+25%' volume='+0%'>hello &amp; goodbye</prosody></voice></speak>",
+ "ssml_message": "X-RequestId:0123abcd\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:Thu Nov 26 2026 02:03:04 GMT+0000 (Coordinated Universal Time)Z\r\nPath:ssml\r\n\r\n<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'><voice name='Microsoft Server Speech Text to Speech Voice (en-US, AvaNeural)'><prosody pitch='+0Hz' rate='+25%' volume='+0%'>hi</prosody></voice></speak>",
+ "text_frames": [
+  [
+   "X-RequestId:abc\r\nContent-Type:application/json; charset=utf-8\r\nPath:turn.start\r\n\r\n{\"context\": {}}",
+   {
+    "X-RequestId": "abc",
+    "Content-Type": "application/json; charset=utf-8",
+    "Path": "turn.start"
+   }
+  ],
+  [
+   "X-RequestId:abc\r\nPath:turn.end\r\n\r\n{}",
+   {
+    "X-RequestId": "abc",
+    "Path": "turn.end"
+   }
+  ],
+  [
+   "Path:audio.metadata\r\nContent-Type:application/json\r\n\r\n{\"Metadata\": []}",
+   {
+    "Path": "audio.metadata",
+    "Content-Type": "application/json"
+   }
+  ]
+ ],
+ "binary_frames": [
+  [
+   "0036582d5265717565737449643a6162630d0a436f6e74656e742d547970653a617564696f2f6d7065670d0a506174683a617564696f0d0a000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627",
+   {
+    "\u00006X-RequestId": "abc",
+    "Content-Type": "audio/mpeg",
+    "Path": "audio"
+   },
+   "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627"
+  ],
+  [
+   "001d582d5265717565737449643a6162630d0a506174683a617564696f0d0a",
+   {
+    "\u0000\u001dX-RequestId": "abc",
+    "Path": "audio"
+   },
+   ""
+  ],
+  [
+   "0044582d5265717565737449643a6162630d0a506174683a617564696f0d0a436f6e74656e742d547970653a617564696f2f6d7065670d0a582d53747265616d49643a390d0afff364c4fff364c4fff364c4fff364c4fff364c4",
+   {
+    "\u0000DX-RequestId": "abc",
+    "Path": "audio",
+    "Content-Type": "audio/mpeg",
+    "X-StreamId": "9"
+   },
+   "fff364c4fff364c4fff364c4fff364c4fff364c4"
+  ]
+ ]
+}

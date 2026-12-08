@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Yacr.App/Yacr.App.csproj" />
+    <Project Path="src/Yacr.Audio/Yacr.Audio.csproj" />
+    <Project Path="src/Yacr.Core/Yacr.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Yacr.Tests/Yacr.Tests.csproj" />
+  </Folder>
+</Solution>

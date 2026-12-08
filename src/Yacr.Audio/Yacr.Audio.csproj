@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Yacr.Core\Yacr.Core.csproj" />
+  </ItemGroup>
+  <!-- espeak-ng native files, built by tools/build-espeak.ps1 -->
+  <ItemGroup Condition="Exists('..\..\third_party\espeak-ng\espeak-ng.dll')">
+    <None Include="..\..\third_party\espeak-ng\espeak-ng.dll" Link="espeak-ng.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\..\third_party\espeak-ng\espeak-ng-data\**\*" Link="espeak-ng-data\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MathNet.Numerics" Version="5.0.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <PackageReference Include="NAudio" Version="3.3.0" />
+    <PackageReference Include="NVorbis" Version="0.10.5" />
+    <PackageReference Include="System.Speech" Version="11.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Yacr.Tests" />
+  </ItemGroup>
+</Project>

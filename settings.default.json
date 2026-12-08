@@ -1,0 +1,22 @@
+{
+  "chat_soundbites": [],
+  "chat_soundbites_enabled": true,
+  "chat_soundbite_aliases": [],
+  "test_use_chat_filters": true,
+  "show_edge_voices": false,
+  "show_sapi_voices": true,
+  "chat_music": {},
+  "chat_intro_stingers_enabled": false,
+  "chat_soundbite_cooldown": 30,
+  "chat_infer_voice_mood": true,
+  "chat_autocorrect_text": true,
+  "chat_use_pronunciation": true,
+  "chat_normalize_text": true,
+  "chat_speech_delay": 5,
+  "chat_min_message_count": 2,
+  "voice_name": "sapi:Microsoft Zira Desktop",
+  "speed": 100,
+  "volume": 100,
+  "chat_speed": 100,
+  "chat_volume": 100
+}

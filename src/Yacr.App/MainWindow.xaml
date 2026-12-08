@@ -1,0 +1,44 @@
+<Window x:Class="Yacr.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:tabs="clr-namespace:Yacr.App.Tabs"
+        Title="Yet Another Chat Reader" Icon="Assets/app.ico" Width="860" Height="760" MinWidth="640" MinHeight="560">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="Save" Click="OnSave" />
+                <MenuItem Header="Import settings" Click="OnImportSettings" />
+                <MenuItem Header="Export settings" Click="OnExportSettings" />
+                <Separator />
+                <MenuItem Header="Quit" Click="OnQuit" />
+            </MenuItem>
+            <MenuItem Header="_Settings">
+                <MenuItem Header="TTS" Click="OnTtsSettings" />
+                <MenuItem Header="Chat" Click="OnChatSettingsMenu" />
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="Quick Start" Click="OnHelpDocument" Tag="QUICKSTART.md" />
+                <MenuItem Header="Readme" Click="OnHelpDocument" Tag="README.md" />
+                <MenuItem Header="Inline Tags reference" Click="OnHelpDocument" Tag="InlineTags.md" />
+                <Separator />
+                <MenuItem Header="About" Click="OnAbout" />
+            </MenuItem>
+        </Menu>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" TextTrimming="CharacterEllipsis" />
+            </StatusBarItem>
+        </StatusBar>
+        <TabControl x:Name="Tabs">
+            <TabItem Header="TTS">
+                <tabs:TtsTab x:Name="TtsTabView" />
+            </TabItem>
+            <TabItem Header="Chat">
+                <tabs:TwitchTab x:Name="TwitchTabView" />
+            </TabItem>
+            <TabItem Header="Log">
+                <tabs:LogTab />
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
