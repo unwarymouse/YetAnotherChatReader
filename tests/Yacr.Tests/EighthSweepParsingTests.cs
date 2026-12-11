@@ -74,4 +74,16 @@ public class EighthSweepParsingTests
         Assert.Empty(s.LoadMutes(0));
         Assert.Equal(new CustomVoice("sapi:Zira�", 100, 70), s.LoadCustomVoices()["zed"]);
     }
+
+    // Plain settings (GetStr / GetInt on a string) had the same throw.
+    [Fact]
+    public void Plain_settings_with_a_lone_surrogate_read_without_throwing()
+    {
+        var path = Path.Combine(TestDirs.NewTempDir(), "settings.json");
+        File.WriteAllText(path, """{"voice_name": "Zira\ud83d", "volume": "\ud83d"}""");
+        var s = new SettingsStore(path);
+
+        Assert.Equal("Zira�", s.GetStr("voice_name"));
+        Assert.Equal(42, s.GetInt("volume", 42));
+    }
 }

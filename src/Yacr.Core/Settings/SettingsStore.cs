@@ -159,7 +159,7 @@ public sealed class SettingsStore
                 return double.TryParse(node.ToJsonString(), NumberStyles.Float,
                     CultureInfo.InvariantCulture, out value);
             case JsonValueKind.String:
-                return double.TryParse(node.GetValue<string>(), NumberStyles.Float,
+                return double.TryParse(Yacr.Core.Chat.JsonText.GetString(node), NumberStyles.Float,
                     CultureInfo.InvariantCulture, out value);
             case JsonValueKind.True:
                 value = 1;
@@ -199,7 +199,7 @@ public sealed class SettingsStore
         {
             if (!_data.TryGetPropertyValue(key, out var node) || node is null) return defaultValue;
             return node.GetValueKind() == JsonValueKind.String
-                ? node.GetValue<string>()
+                ? Yacr.Core.Chat.JsonText.GetString(node)
                 : node.ToJsonString();
         }
     }

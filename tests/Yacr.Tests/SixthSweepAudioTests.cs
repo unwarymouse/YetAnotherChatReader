@@ -190,7 +190,7 @@ public class SixthSweepAudioTests
     }
 
     [Fact]
-    public void Edge_voices_are_listed_even_when_the_voice_cache_cannot_be_saved()
+    public async Task Edge_voices_are_listed_even_when_the_voice_cache_cannot_be_saved()
     {
         string dir = TestDirs.NewTempDir();
         var settings = new SettingsStore(Path.Combine(dir, "settings.json"));
@@ -202,7 +202,7 @@ public class SixthSweepAudioTests
         engine.VoiceListChanged += () => Interlocked.Increment(ref changes);
 
         Assert.Empty(engine.Discover());
-        Assert.True(engine.PendingFetch.Wait(TimeSpan.FromSeconds(5)));
+        await engine.PendingFetch.WaitAsync(TimeSpan.FromSeconds(5));
 
         Assert.Equal(1, changes);
         Assert.Equal(new[] { "en-US-AvaNeural", "en-US-GuyNeural" }, engine.Discover().Select(v => v.Id));
