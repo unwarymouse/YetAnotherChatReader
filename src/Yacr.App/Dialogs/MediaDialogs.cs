@@ -105,6 +105,7 @@ public sealed class NameFileDialog : DialogBase
 
     protected override bool Validate()
     {
+        if (!Require(_name, "Name")) return false;
         if (_nameProblem?.Invoke(Values.Name) is not { } problem) return true;
         MessageBox.Show(this, problem, "Invalid name", MessageBoxButton.OK, MessageBoxImage.Warning);
         _name.Focus();
@@ -156,6 +157,7 @@ public sealed class AliasDialog : DialogBase
 
     protected override bool Validate()
     {
+        if (!Require(_alias, "Alias name")) return false;
         if (TagNames.Problem(Values.Alias, bare: true) is not { } problem) return true;
         MessageBox.Show(this, problem, "Invalid alias", MessageBoxButton.OK, MessageBoxImage.Warning);
         _alias.Focus();

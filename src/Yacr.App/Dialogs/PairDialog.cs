@@ -18,6 +18,7 @@ public sealed class PairDialog : DialogBase
         string replaceLabel = "Replacement word:",
         string replaceHint = "e.g. lame") : base(title)
     {
+        _findLabel = findLabel.TrimEnd(':');
         _find.Text = initialFind;
         _find.ToolTip = findHint;
         _replace.Text = initialReplace;
@@ -26,5 +27,10 @@ public sealed class PairDialog : DialogBase
         Loaded += (_, _) => _find.Focus();
     }
 
+    private readonly string _findLabel;
+
     public (string Find, string Replace) Values => (_find.Text.Trim(), _replace.Text.Trim());
+
+    // The replacement may be blank (say nothing); the word may not.
+    protected override bool Validate() => Require(_find, _findLabel);
 }

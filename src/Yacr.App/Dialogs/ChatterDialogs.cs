@@ -54,6 +54,8 @@ public sealed class VoicePoolEntryDialog : DialogBase
 
     public (string VoiceId, string Shorthand) Values =>
         ((_voice.SelectedItem as VoiceInfo)?.FullId ?? "", _shorthand.Text.Trim());
+
+    protected override bool Validate() => Require(_shorthand, "Shorthand");
 }
 
 /// <summary>One intro stinger: a chatter, and either a soundbite to play
@@ -124,4 +126,7 @@ public sealed class IntroStingerEntryDialog : DialogBase
         _nick.Text.Trim(),
         IsSoundbiteKind ? IntroStingersController.KindSoundbite : IntroStingersController.KindTts,
         IsSoundbiteKind ? SavedChoice.Selected(_soundbite) : _tts.Text.Trim());
+
+    protected override bool Validate() =>
+        Require(_nick, "Nick") && (IsSoundbiteKind || Require(_tts, "TTS template"));
 }

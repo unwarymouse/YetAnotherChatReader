@@ -21,4 +21,6 @@ public sealed class AddMuteDialog : DialogBase
     /// <summary>Seconds is null for "Indefinitely".</summary>
     public (string Nick, int? Seconds) Values =>
         (_nick.Text.Trim(), ChatLog.MuteDurations[Math.Max(0, _duration.SelectedIndex)].Seconds);
+
+    protected override bool Validate() => Require(_nick, "Nick");
 }
