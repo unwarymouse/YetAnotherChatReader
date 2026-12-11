@@ -125,7 +125,8 @@ public static class AudioEffects
         }
         if (clip.Channels == 2)
         {
-            var scaled = new float[clip.Samples.Length];
+            // Whole frames only: a dangling half frame is dropped, as Apply does.
+            var scaled = new float[clip.Samples.Length - clip.Samples.Length % 2];
             for (int i = 0; i + 1 < scaled.Length; i += 2)
             {
                 scaled[i] = clip.Samples[i] * left;

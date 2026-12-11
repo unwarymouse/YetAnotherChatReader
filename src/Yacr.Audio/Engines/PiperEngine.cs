@@ -39,7 +39,7 @@ public sealed class PiperEngine : ITtsEngine
         };
         var files = Directory.EnumerateFiles(_voicesDir, "*.onnx", options)
             .Where(p => p.EndsWith(".onnx", StringComparison.OrdinalIgnoreCase))
-            .OrderBy(p => p, StringComparer.OrdinalIgnoreCase);
+            .OrderBy(p => p, PythonPathOrder);
         foreach (var onnxPath in files)
         {
             var label = Path.GetFileNameWithoutExtension(onnxPath);
@@ -66,6 +66,21 @@ public sealed class PiperEngine : ITtsEngine
         }
         return clip.Samples.Length == 0 ? null : clip;
     }
+
+    /// <summary>The order of Python's <c>sorted()</c> on Windows paths:
+    /// component by component, each lower-cased and compared by code
+    /// unit, a shorter prefix first ("en\a" before "en-b").</summary>
+    private static readonly Comparer<string> PythonPathOrder = Comparer<string>.Create((a, b) =>
+    {
+        var left = a.ToLowerInvariant().Split('\\', '/');
+        var right = b.ToLowerInvariant().Split('\\', '/');
+        for (int i = 0; i < Math.Min(left.Length, right.Length); i++)
+        {
+            int c = string.CompareOrdinal(left[i], right[i]);
+            if (c != 0) return c;
+        }
+        return left.Length.CompareTo(right.Length);
+    });
 
     private PiperVoiceModel GetModel(VoiceInfo voice)
     {
