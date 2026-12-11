@@ -19,6 +19,9 @@
     <Resource Include="Assets\app.ico" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Yacr.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Yacr.Core\Yacr.Core.csproj" />
     <ProjectReference Include="..\Yacr.Audio\Yacr.Audio.csproj" />
   </ItemGroup>

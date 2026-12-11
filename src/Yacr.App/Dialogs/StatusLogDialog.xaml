@@ -7,7 +7,7 @@
             <Button DockPanel.Dock="Left" Content="Clear" Click="OnClear" MinWidth="80" />
             <Button DockPanel.Dock="Right" Content="Close" Click="OnClose" MinWidth="80" IsCancel="True" />
         </DockPanel>
-        <TextBox x:Name="LogView" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+        <TextBox x:Name="LogView" IsReadOnly="True" IsUndoEnabled="False" AcceptsReturn="True" TextWrapping="NoWrap"
                  FontFamily="Consolas, Courier New" VerticalScrollBarVisibility="Auto"
                  HorizontalScrollBarVisibility="Auto" />
     </DockPanel>

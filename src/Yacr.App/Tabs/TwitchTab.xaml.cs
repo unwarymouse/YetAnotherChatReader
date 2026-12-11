@@ -508,6 +508,13 @@ public partial class TwitchTab : UserControl
         _loading = true;                       // do not persist the test volume
         VolumeSlider.Value = 15;
         chat.SetChatSpeakEnabled(true);
+        // A speech delay or a first-time-chatter count would hold or skip
+        // the test lines (and read the held ones out later, mid-way through
+        // the connection checks): nothing below would be tested.
+        int savedDelay = chat.SpeechDelaySeconds;
+        int savedMinCount = _services.ChatFilter.MinMessageCount;
+        chat.SetSpeechDelaySeconds(0);
+        _services.ChatFilter.SetMinMessageCount(0);
         chat.HandleMessage(new IrcChatMessage("selftest_alice", "hello from the self test", false, ""));
         chat.HandleMessage(new IrcChatMessage("selftest_alice", "second line", false, ""));
         chat.HandleMessage(new IrcChatMessage("selftest_bob", "spam http://example.invalid/x", false, ""));
@@ -548,6 +555,8 @@ public partial class TwitchTab : UserControl
         report.AppendLine($"stinger: seen={stingers.IsSeen("selftest_carol")} idle={_services.Speaker.IsIdle}");
         stingers.Entries.RemoveAll(e => e.Nick == "selftest_carol");
         stingers.SetEnabled(savedStingers);
+        chat.SetSpeechDelaySeconds(savedDelay);
+        _services.ChatFilter.SetMinMessageCount(savedMinCount);
 
         bool savedAuto = _services.Twitch.AutoReconnect;
         bool savedWasConnected = _services.Settings.GetBool("twitch_was_connected", false);

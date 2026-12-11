@@ -51,6 +51,7 @@ public sealed class MarkdownRenderer
     private readonly HashSet<string> _usedSlugs = new(StringComparer.Ordinal);
     private readonly Action<string> _onLink;
     private int _tight;                  // > 0 inside list items and table cells
+    private int _linkDepth;              // > 0 inside a link's text
 
     private MarkdownRenderer(Action<string> onLink) => _onLink = onLink;
 
@@ -94,8 +95,23 @@ public sealed class MarkdownRenderer
             Margin = new Thickness(0, 8, 0, 8),
         }),
         MdTable table => TableOf(table),
+        HtmlBlock { Type: HtmlBlockType.Comment } => null,
+        // Raw HTML is not rendered: show it as typed, like inline HTML, so
+        // the text of e.g. a <details> block does not silently vanish.
+        HtmlBlock html => Typed(html),
         _ => null,
     };
+
+    private Paragraph Typed(HtmlBlock block)
+    {
+        var paragraph = new Paragraph { Margin = new Thickness(0, 0, 0, _tight > 0 ? 3 : 10) };
+        for (int i = 0; i < block.Lines.Count; i++)
+        {
+            if (i > 0) paragraph.Inlines.Add(new LineBreak());
+            paragraph.Inlines.Add(new Run(block.Lines.Lines[i].Slice.ToString()));
+        }
+        return paragraph;
+    }
 
     private Paragraph Heading(HeadingBlock heading)
     {
@@ -237,6 +253,10 @@ public sealed class MarkdownRenderer
                 return lineBreak.IsHard ? new LineBreak() : new Run(" ");
             case HtmlEntityInline entity:
                 return new Run(entity.Transcoded.ToString());
+            case AutolinkInline auto when _linkDepth > 0:
+                // WPF throws on a Hyperlink inside a Hyperlink (and the
+                // whole document would fail to open): the outer link wins.
+                return new Run(auto.Url);
             case AutolinkInline auto:
                 // <name@example.com> carries no scheme: without one the
                 // click would be taken for a relative file link.
@@ -247,10 +267,18 @@ public sealed class MarkdownRenderer
                 return new Run(tag);
             case LinkInline { IsImage: true } image:
                 return new Run(PlainText(image));
+            case LinkInline link when _linkDepth > 0:
+            {
+                var plain = new Span();
+                AddInlines(link, plain.Inlines);
+                return plain;
+            }
             case LinkInline link:
             {
                 var hyperlink = Link(link.Url ?? "", null);
+                _linkDepth++;
                 AddInlines(link, hyperlink.Inlines);
+                _linkDepth--;
                 return hyperlink;
             }
             case EmphasisInline emphasis:

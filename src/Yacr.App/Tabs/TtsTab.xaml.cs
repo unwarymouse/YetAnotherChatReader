@@ -389,11 +389,12 @@ public partial class TtsTab : UserControl
                 await Task.Delay(50);
             report.AppendLine(string.Create(CultureInfo.InvariantCulture,
                 $"chat-style tags: started={tagStarted} finished={Equals(TestButton.Content, "Test")} seconds={tagClock.Elapsed.TotalSeconds:F1}"));
-            UseChatFiltersCheck.IsChecked = savedChatStyle;
-            _services.Settings.SetBool("test_use_chat_filters", savedChatStyle);
             _services.Soundbites.SetEnabled(savedSoundbites);
 
-            // Stop: a long text must end promptly when the button is clicked again.
+            // Stop: a long text must end promptly when the button is clicked
+            // again. Read as typed: the chat word limit would drop it, and the
+            // second click would then start a test instead of stopping one.
+            UseChatFiltersCheck.IsChecked = false;
             SpeakText.Text = string.Join(" ", Enumerable.Repeat("This sentence keeps the voice busy.", 12));
             OnTest(this, new RoutedEventArgs());
             await Task.Delay(1500);
@@ -404,6 +405,8 @@ public partial class TtsTab : UserControl
                 await Task.Delay(20);
             report.AppendLine(string.Create(CultureInfo.InvariantCulture,
                 $"stop: wasPlaying={wasPlaying} stopped={Equals(TestButton.Content, "Test")} seconds={stopClock.Elapsed.TotalSeconds:F2}"));
+            UseChatFiltersCheck.IsChecked = savedChatStyle;
+            _services.Settings.SetBool("test_use_chat_filters", savedChatStyle);
         }
 
         // Filter narrows the dropdown.

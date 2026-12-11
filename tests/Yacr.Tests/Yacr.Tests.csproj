@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Yacr.Core\Yacr.Core.csproj" />
     <ProjectReference Include="..\..\src\Yacr.Audio\Yacr.Audio.csproj" />
+    <ProjectReference Include="..\..\src\Yacr.App\Yacr.App.csproj" />
   </ItemGroup>
 
   <ItemGroup>
