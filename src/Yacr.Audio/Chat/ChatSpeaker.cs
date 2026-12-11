@@ -649,8 +649,9 @@ public sealed class ChatSpeaker
 
     /// <summary>Play a chatter's announcement: a soundbite, or a spoken
     /// template (which may itself contain inline tags). Uses the main
-    /// voice and the chat sliders.</summary>
-    public void FireIntroStinger(string nick, string kind, string content, string logLabel = "Intro stinger")
+    /// voice and the chat sliders. Returns false when it was skipped and
+    /// nothing was queued.</summary>
+    public bool FireIntroStinger(string nick, string kind, string content, string logLabel = "Intro stinger")
     {
         double volume = DefaultVolume();
         if (kind == IntroStingersController.KindSoundbite)
@@ -658,24 +659,27 @@ public sealed class ChatSpeaker
             if (Soundbites.FindPath(content) is not { } path)
             {
                 ShowStatus($"{logLabel} for {nick}: soundbite {PyText.Repr(content)} missing -- skipped.", 4000);
-                return;
+                return false;
             }
             _queue.EnqueueAudio(path, volume);
             ShowStatus($"{logLabel}: {nick} -> soundbite {PyText.Repr(content)} ({Path.GetFileName(path)})", 3000);
+            return true;
         }
-        else if (kind == IntroStingersController.KindTts)
+        if (kind == IntroStingersController.KindTts)
         {
             string text = IntroStingersController.FormatTtsTemplate(content, nick);
-            if (string.IsNullOrWhiteSpace(text)) return;
+            if (string.IsNullOrWhiteSpace(text)) return false;
             if (CurrentMainVoice() is not { } voice)
             {
                 ShowStatus($"{logLabel} for {nick}: no default voice available -- skipped.", 4000);
-                return;
+                return false;
             }
             Soundbites.ClearCooldownFor(IntroStingerNick);
-            EnqueueChatSpeech(text, IntroStingerNick, (voice, DefaultSpeed(), volume));
+            bool queued = EnqueueChatSpeech(text, IntroStingerNick, (voice, DefaultSpeed(), volume));
             ShowStatus($"{logLabel}: {nick} -> TTS {PyText.Repr(text)}", 3000);
+            return queued;
         }
+        return false;
     }
 
     /// <summary>Play one soundbite file at the chat volume (the

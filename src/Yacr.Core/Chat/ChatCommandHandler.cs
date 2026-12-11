@@ -92,19 +92,22 @@ public sealed partial class ChatCommandHandler
     }
 
     /// <summary>A whole number as typed ("150"), or a multiplier with a
-    /// decimal point ("1.5" = 150); null when it is not a number.</summary>
+    /// decimal point ("1.5" = 150); null when it is not a number. A number
+    /// too big for an int is still a number (Python's int has no limit):
+    /// it saturates, and the caller's clamp brings it into range.</summary>
     private static int? ParseNumber(string token)
     {
         if (!token.Contains('.'))
         {
-            return IntegerRegex().IsMatch(token)
-                   && int.TryParse(token.Replace("_", ""), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int n)
-                ? n
-                : null;
+            if (!IntegerRegex().IsMatch(token)) return null;
+            string digits = token.Replace("_", "");
+            if (int.TryParse(digits, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int n)) return n;
+            return digits.StartsWith('-') ? int.MinValue : int.MaxValue;
         }
         if (!PyNumber.TryFloat(token, out double f) || double.IsNaN(f) || double.IsInfinity(f)) return null;
         double scaled = PyNumber.Round(f * 100);
-        return scaled is >= int.MinValue and <= int.MaxValue ? (int)scaled : null;
+        if (!double.IsFinite(scaled)) return null;           // Python's round() refuses infinity
+        return (int)Math.Clamp(scaled, int.MinValue, int.MaxValue);
     }
 
     /// <summary>Split "name [speed [volume]]". Numbers are peeled from the

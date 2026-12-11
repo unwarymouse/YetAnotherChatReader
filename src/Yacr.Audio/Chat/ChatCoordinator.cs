@@ -342,16 +342,19 @@ public sealed class ChatCoordinator
     }
 
     /// <summary>Fire the chatter's intro stinger if this is their first
-    /// message of the session. Returns the stinger kind that fired, or null.</summary>
+    /// message of the session. Returns the stinger kind that fired, or null
+    /// (also when it was skipped, e.g. no voice, so the message that
+    /// follows still names the chatter). A skipped stinger still counts
+    /// as seen.</summary>
     public string? MaybeFireIntroStinger(string nick)
     {
         if (_stingers is not { Enabled: true } stingers) return null;
         if (stingers.IsSeen(nick)) return null;
         if (_filter.IsMuted(nick)) return null;
         if (stingers.FindForNick(nick) is not { } stinger) return null;
-        _speaker.FireIntroStinger(nick, stinger.Kind, stinger.Content);
+        bool fired = _speaker.FireIntroStinger(nick, stinger.Kind, stinger.Content);
         stingers.MarkSeen(nick);
-        return stinger.Kind;
+        return fired ? stinger.Kind : null;
     }
 
     /// <summary>Nick used by the Test button's chat-style mode: never a
