@@ -165,8 +165,10 @@ public sealed class YouTubeChatClient : IChatConnection
 
                 // After a stop with the page still live, carry on: messages
                 // sent in the gap are new, not history.
-                bool resume = chatStopped && page.VideoId is not null && page.VideoId == lastVideoId;
-                lastVideoId = page.VideoId;
+                // A video link already names its video, for a page without a canonical link.
+                string? videoId = page.VideoId ?? (target.FollowsChannel ? null : target.Id);
+                bool resume = chatStopped && videoId is not null && videoId == lastVideoId;
+                lastVideoId = videoId;
                 int polls = await ReadChatAsync(page, resume, cancel).ConfigureAwait(false);
                 waitingAnnounced = false;
                 quickStops = polls >= QuickStopPolls ? 0 : quickStops + 1;
@@ -241,7 +243,9 @@ public sealed class YouTubeChatClient : IChatConnection
                 ? $"Connected to YouTube chat: {page.Title}"
                 : "Connected to YouTube chat.");
         }
-        RaiseConnected();
+        // Connected (which resets the reconnect backoff) waits until the
+        // chat has delivered a message or kept going: a chat that stops at
+        // once must not reset it on every attempt.
 
         int polls = 0;
         while (batch.Continuation is { } next)
@@ -254,6 +258,7 @@ public sealed class YouTubeChatClient : IChatConnection
 
             batch = await FetchAsync(next).ConfigureAwait(false);
             if (batch.Continuation != null) polls++;
+            if (polls >= QuickStopPolls) RaiseConnected();
             Emit(batch);
         }
         return polls;
@@ -276,8 +281,9 @@ public sealed class YouTubeChatClient : IChatConnection
         {
             if (_stop) return;
             if (message.ChannelId.Length > 0) RememberAuthor(message.ChannelId, message.Author);
-            if (Remember(message.Id))
-                Message?.Invoke(new IrcChatMessage(message.Author, message.Text, false, message.EmotesTag, message.Id));
+            if (!Remember(message.Id)) continue;
+            RaiseConnected();
+            Message?.Invoke(new IrcChatMessage(message.Author, message.Text, false, message.EmotesTag, message.Id));
         }
         foreach (var removal in batch.Removals ?? Array.Empty<YouTubeRemoval>())
         {

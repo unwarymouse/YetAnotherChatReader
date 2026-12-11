@@ -13,7 +13,8 @@ public enum YouTubeTargetKind
 /// ("@name" or "name"), a channel id or link, or a video link.</summary>
 public sealed partial record YouTubeTarget(YouTubeTargetKind Kind, string Id)
 {
-    [GeneratedRegex(@"(?:youtu\.be/|[?&]v=|/(?:live|shorts|embed)/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])")]
+    // The host is case-insensitive ("Youtu.be/..."); the id is not.
+    [GeneratedRegex(@"(?:(?i:youtu\.be)/|[?&]v=|/(?:live|shorts|embed)/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])")]
     private static partial Regex VideoRegex();
 
     [GeneratedRegex(@"/channel/(UC[A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])")]

@@ -15,10 +15,12 @@ public static class EmoteFetcher
     public const string BttvUrl = "https://api.betterttv.net/3/cached/emotes/global";
     public const string SevenTvUrl = "https://7tv.io/v3/emote-sets/global";
 
+    // JsonText: an escaped lone surrogate would make GetString() throw,
+    // which lost the service's whole emote set.
     private static string? StringProperty(JsonElement obj, string name) =>
         obj.ValueKind == JsonValueKind.Object && obj.TryGetProperty(name, out var v)
         && v.ValueKind == JsonValueKind.String
-            ? v.GetString()
+            ? Chat.JsonText.GetString(v)
             : null;
 
     public static HashSet<string> ParseFfz(string json)
