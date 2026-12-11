@@ -1,6 +1,7 @@
 using System.Net.Security;
 using System.Net.Sockets;
 using System.Text;
+using System.Text.RegularExpressions;
 using Yacr.Core.Chat;
 
 namespace Yacr.Core.Twitch;
@@ -8,7 +9,7 @@ namespace Yacr.Core.Twitch;
 /// <summary>Reads one Twitch channel's chat anonymously over IRC/TLS
 /// using a <c>justinfanNNNNN</c> nick, which Twitch accepts read-only
 /// with no login.</summary>
-public sealed class TwitchIrcClient : IChatConnection
+public sealed partial class TwitchIrcClient : IChatConnection
 {
     public const string Host = "irc.chat.twitch.tv";
     public const int Port = 6697;
@@ -35,6 +36,14 @@ public sealed class TwitchIrcClient : IChatConnection
 
     public string Channel { get; }
     public bool IsRunning => _thread is { IsAlive: true };
+
+    /// <summary>False when the channel name is not one Twitch could have.</summary>
+    public bool ShouldRetry { get; private set; } = true;
+
+    /// <summary>A Twitch login: letters, digits and underscores. A space
+    /// or comma would put a second channel (or a key) in the JOIN line.</summary>
+    [GeneratedRegex("^[a-z0-9_]{1,25}$")]
+    private static partial Regex ChannelRegex();
 
     public bool ServerRequestedReconnect { get; private set; }
 
@@ -72,6 +81,14 @@ public sealed class TwitchIrcClient : IChatConnection
     {
         try
         {
+            if (!ChannelRegex().IsMatch(Channel))
+            {
+                // Refused before any connection: trying again cannot fix it.
+                ShouldRetry = false;
+                Status?.Invoke($"Error: \"{Channel}\" is not a Twitch channel name " +
+                               "(letters, digits and underscores only).");
+                return;
+            }
             string nick = $"justinfan{Random.Shared.Next(10000, 100000)}";
             using var tcp = new TcpClient();
             _tcp = tcp;

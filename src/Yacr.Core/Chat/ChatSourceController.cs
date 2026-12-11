@@ -131,7 +131,17 @@ public abstract class ChatSourceController : IDisposable
             _channel = channel;
             _wantConnected = true;
             _attempt = 0;
-            StartClient();
+            try
+            {
+                StartClient();
+            }
+            catch
+            {
+                // Not left "connecting" with nothing running.
+                _wantConnected = false;
+                Settings.SetBool(_wasConnectedKey, false);
+                throw;
+            }
         }
         OnConnectStarted();
         return true;
@@ -148,7 +158,15 @@ public abstract class ChatSourceController : IDisposable
         client.Connected += () => OnClientConnected(client);
         client.Disconnected += () => OnClientDisconnected(client);
         _client = client;
-        client.Start();
+        try
+        {
+            client.Start();
+        }
+        catch
+        {
+            _client = null;
+            throw;
+        }
     }
 
     private bool IsLive(IChatConnection client)
@@ -196,10 +214,16 @@ public abstract class ChatSourceController : IDisposable
             return;
         }
 
-        if (token.IsCancellationRequested) return;   // Disconnect was clicked meanwhile
-        Reconnecting?.Invoke(attempt, delay);
-        StatusChanged?.Invoke($"Connection lost. Reconnecting to {Describe(_channel)} in " +
-                              $"{Math.Ceiling(delay.TotalSeconds):0} s (attempt {attempt})...");
+        // Under the lock, so a Disconnect clicked now waits for these and
+        // its "closed" comes after them: a late "Reconnecting..." must not
+        // replace "Disconnected." on screen.
+        lock (_gate)
+        {
+            if (token.IsCancellationRequested) return;   // Disconnect was clicked meanwhile
+            Reconnecting?.Invoke(attempt, delay);
+            StatusChanged?.Invoke($"Connection lost. Reconnecting to {Describe(_channel)} in " +
+                                  $"{Math.Ceiling(delay.TotalSeconds):0} s (attempt {attempt})...");
+        }
         _ = Task.Run(async () =>
         {
             try
@@ -210,13 +234,34 @@ public abstract class ChatSourceController : IDisposable
             {
                 return;
             }
+            Exception? failure = null;
+            string described = "";
             lock (_gate)
             {
                 if (token.IsCancellationRequested || !_wantConnected) return;
                 _retry?.Dispose();
                 _retry = null;
                 StatusChanged?.Invoke($"Reconnecting to {Describe(_channel)}...");
-                StartClient();
+                try
+                {
+                    StartClient();
+                }
+                catch (Exception ex)
+                {
+                    // Nothing is running or waiting now. Stop wanting the
+                    // connection here, under the lock, so a Connect that
+                    // follows is not undone by this closing.
+                    failure = ex;
+                    described = Describe(_channel);
+                    _wantConnected = false;
+                    if (!_disposing) Settings.SetBool(_wasConnectedKey, false);
+                }
+            }
+            if (failure != null)
+            {
+                // Closed, so the UI's Connect comes back instead of staying stuck.
+                StatusChanged?.Invoke($"Error: could not reconnect to {described}: {failure.Message}");
+                ConnectionClosed?.Invoke();
             }
         });
     }
