@@ -123,7 +123,14 @@ public sealed class MarkdownViewerDialog : Window
         if (file.EndsWith(".md", StringComparison.OrdinalIgnoreCase)
             && string.Equals(Path.GetDirectoryName(target), folder, StringComparison.OrdinalIgnoreCase)
             && File.Exists(target))
+        {
             Load(target, anchor);
+            return;
+        }
+        // Say so rather than ignore the click (e.g. a document that was
+        // not installed next to this one).
+        MessageBox.Show(this, $"This link can't be opened here:\n\n{url}\n\nOnly Help documents in\n{folder}\nare shown.",
+            Title, MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void OpenExternally() => Launch(_path);
@@ -132,7 +139,8 @@ public sealed class MarkdownViewerDialog : Window
     {
         try
         {
-            Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
+            // Only the launch matters: release the process handle at once.
+            Process.Start(new ProcessStartInfo(target) { UseShellExecute = true })?.Dispose();
         }
         catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or FileNotFoundException)
         {

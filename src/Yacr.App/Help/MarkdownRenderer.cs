@@ -238,7 +238,13 @@ public sealed class MarkdownRenderer
             case HtmlEntityInline entity:
                 return new Run(entity.Transcoded.ToString());
             case AutolinkInline auto:
-                return Link(auto.Url, new Run(auto.Url));
+                // <name@example.com> carries no scheme: without one the
+                // click would be taken for a relative file link.
+                return Link(auto.IsEmail ? "mailto:" + auto.Url : auto.Url, new Run(auto.Url));
+            case HtmlInline { Tag: var tag } when !tag.StartsWith("<!--", StringComparison.Ordinal):
+                // Raw HTML is not rendered; show it as typed so text such
+                // as "options for <nick>" does not silently lose a word.
+                return new Run(tag);
             case LinkInline { IsImage: true } image:
                 return new Run(PlainText(image));
             case LinkInline link:

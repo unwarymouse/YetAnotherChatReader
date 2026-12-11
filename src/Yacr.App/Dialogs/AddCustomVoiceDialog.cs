@@ -82,6 +82,8 @@ public sealed class AddCustomVoiceDialog : DialogBase
         (int)_speed.Value,
         (int)_volume.Value);
 
+    protected override bool Validate() => Require(_nick, "Chatter name");
+
     private void PopulateVoices(string preferredId)
     {
         string filter = _filter.Text.Trim().ToLowerInvariant();
