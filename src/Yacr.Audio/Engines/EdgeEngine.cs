@@ -164,9 +164,11 @@ public sealed class EdgeEngine : ITtsEngine
                 AppLog.Warn($"Could not save the Edge voice cache: {ex.Message}");
             }
         }
-        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or IOException
-                                       or UnauthorizedAccessException or InvalidDataException)
+        catch (Exception ex)
         {
+            // Any failure (also e.g. a reply in an unknown charset) counts
+            // as a failed fetch: otherwise the UI would wait on "Loading"
+            // and every discovery would fetch again at once.
             lock (_gate) _lastFailureUtc = DateTime.UtcNow;
             changed = Catalog.Count == 0;             // let the UI stop saying "Loading"
             string reason = ex is OperationCanceledException ? "the request timed out" : ex.Message;
