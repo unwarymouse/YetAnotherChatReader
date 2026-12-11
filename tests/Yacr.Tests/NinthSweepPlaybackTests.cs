@@ -238,4 +238,18 @@ public class NinthSweepPlaybackTests
 
         Assert.Equal(new[] { 0.5f * gain, 0f, -0.5f * gain }, scaled.Samples);
     }
+
+    [Theory]
+    [InlineData(0.5f)]
+    [InlineData(1f)]
+    [InlineData(0f)]
+    public void Scaling_at_or_below_full_volume_clamps_an_infinite_sample_to_full_scale(float gain)
+    {
+        var clip = new AudioClip(new[] { float.PositiveInfinity, 0.25f, float.NegativeInfinity }, 22050);
+
+        var scaled = SpeakWorker.Scale(clip, gain);
+
+        Assert.Equal(new[] { 1f * gain, 0.25f * gain, -1f * gain }, scaled.Samples);
+        Assert.All(scaled.Samples, s => Assert.True(float.IsFinite(s)));
+    }
 }

@@ -385,13 +385,19 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
     /// harshly; at or below 1 the samples are simply scaled.</summary>
     internal static AudioClip Scale(AudioClip clip, float gain)
     {
-        if (gain == 1f && !HasNaN(clip.Samples)) return clip;
+        if (gain == 1f && !HasNonFinite(clip.Samples)) return clip;
         var scaled = new float[clip.Samples.Length];
         if (gain <= 1f)
         {
-            // A NaN sample (a damaged float WAV) becomes silence, as in SoftLimit.
+            // A NaN sample (a damaged float WAV) becomes silence and an
+            // infinite one full scale, as in SoftLimit.
             for (int i = 0; i < scaled.Length; i++)
-                scaled[i] = float.IsNaN(clip.Samples[i]) ? 0f : clip.Samples[i] * gain;
+            {
+                float s = clip.Samples[i];
+                if (float.IsNaN(s)) s = 0f;
+                else if (float.IsInfinity(s)) s = s > 0 ? 1f : -1f;
+                scaled[i] = s * gain;
+            }
         }
         else
         {
@@ -400,10 +406,10 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
         return clip with { Samples = scaled };
     }
 
-    private static bool HasNaN(float[] samples)
+    private static bool HasNonFinite(float[] samples)
     {
         foreach (float s in samples)
-            if (float.IsNaN(s)) return true;
+            if (!float.IsFinite(s)) return true;
         return false;
     }
 
