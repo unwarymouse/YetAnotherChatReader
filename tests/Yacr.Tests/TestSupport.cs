@@ -38,11 +38,41 @@ internal sealed class FakeEngine : ITtsEngine
 
 internal static class TestDirs
 {
+    private static readonly System.Collections.Concurrent.ConcurrentBag<string> Created = new();
+
+    // Every run used to leave its temp folders behind (hundreds of yacr_*
+    // folders in %TEMP%). They are removed when the test process exits;
+    // the test host can be stopped before that finishes, so folders a
+    // run left behind more than a day ago are removed at the next start.
+    static TestDirs()
+    {
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => DeleteAll(Created);
+        try
+        {
+            var cutoff = DateTime.UtcNow.AddDays(-1);
+            DeleteAll(Directory.EnumerateDirectories(Path.GetTempPath(), "yacr_*")
+                .Where(d => System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(d), "^yacr_[0-9a-f]{32}$")
+                            && Directory.GetCreationTimeUtc(d) < cutoff)
+                .ToList());
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
     public static string NewTempDir()
     {
         var dir = Path.Combine(Path.GetTempPath(), "yacr_" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
+        Created.Add(dir);
         return dir;
+    }
+
+    private static void DeleteAll(IEnumerable<string> dirs)
+    {
+        foreach (var dir in dirs)
+        {
+            try { Directory.Delete(dir, recursive: true); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
     }
 
     public static bool WaitFor(Func<bool> condition, int timeoutMs = 5000)

@@ -13,12 +13,18 @@ third_party/
 
 # Per-machine runtime state
 settings.json
+settings.json.bad
+settings.json.tmp
 edge_voices.json
 dist/
 
-# Voices are downloaded by each user; only the readme is tracked
+# Voices, sound bites and music are each user's own; only the readmes are tracked
 voices/*
 !voices/README.txt
+soundbites/*
+!soundbites/README.txt
+music/*
+!music/README.txt
 
 # Local tooling, notes and asset backups
 .claude/

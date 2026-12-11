@@ -5,12 +5,7 @@ namespace Yacr.Tests;
 
 public class AppPathsTests
 {
-    private static string NewTempDir()
-    {
-        var dir = Path.Combine(Path.GetTempPath(), "yacr_" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(dir);
-        return dir;
-    }
+    private static string NewTempDir() => TestDirs.NewTempDir();
 
     [Fact]
     public void Find_walks_up_to_the_folder_containing_voices()
