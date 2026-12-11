@@ -36,6 +36,22 @@ public static partial class PyNumber
         return sb.ToString();
     }
 
+    [GeneratedRegex(@"^[+-]?[0-9](?:_?[0-9])*$")]
+    private static partial Regex IntRegex();
+
+    /// <summary><c>int(text)</c> for a str; false where Python raises
+    /// ValueError ("1.0", "1e3", "nan", "").</summary>
+    public static bool TryInt(string? text, out System.Numerics.BigInteger value)
+    {
+        value = default;
+        if (text is null) return false;
+        string s = ToAsciiDigits(text).Trim();
+        if (!IntRegex().IsMatch(s)) return false;
+        value = System.Numerics.BigInteger.Parse(s.Replace("_", ""), NumberStyles.AllowLeadingSign,
+            CultureInfo.InvariantCulture);
+        return true;
+    }
+
     /// <summary><c>float(text)</c>; false where Python raises ValueError.</summary>
     public static bool TryFloat(string? text, out double value)
     {

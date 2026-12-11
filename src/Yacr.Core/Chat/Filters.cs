@@ -1,4 +1,5 @@
 using System.Buffers;
+using System.Numerics;
 using System.Text;
 using System.Text.RegularExpressions;
 using Yacr.Core.Text;
@@ -17,10 +18,11 @@ public static partial class Filters
 
     // Python's \b, not .NET's: a link typed straight after an emoji's
     // variation selector or a ZWJ still starts at a word boundary, and
-    // one glued to a fancy-font letter does not.
+    // one glued to a fancy-font letter does not. Python's \s also takes
+    // U+001C..U+001F.
     private static readonly Regex Url = new(
         PyRegex.NotAfterWord +
-        @"([a-z][a-z0-9+\-.]*://[^\s]+|www\.[^\s]+|[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/[^\s]*)",
+        @"([a-z][a-z0-9+\-.]*://[^\s\x1C-\x1F]+|www\.[^\s\x1C-\x1F]+|[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/[^\s\x1C-\x1F]*)",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     /// <summary>scheme://..., www.host, or bare domain.tld/path.</summary>
@@ -103,9 +105,13 @@ public static partial class Filters
             {
                 int dash = range.IndexOf('-');
                 if (dash < 0) continue;
-                if (!int.TryParse(range[..dash], out int start) || !int.TryParse(range[(dash + 1)..], out int end))
+                // Python's int(): no size limit, so an end past int.MaxValue
+                // still clears to the end of the message.
+                if (!PyNumber.TryInt(range[..dash], out var start) || !PyNumber.TryInt(range[(dash + 1)..], out var end))
                     continue;
-                for (int i = Math.Max(0, start); i < Math.Min(end + 1, chars.Count); i++)
+                int first = (int)BigInteger.Clamp(start, 0, chars.Count);
+                int stop = (int)BigInteger.Clamp(end + 1, 0, chars.Count);
+                for (int i = first; i < stop; i++)
                     chars[i] = "";
             }
         }

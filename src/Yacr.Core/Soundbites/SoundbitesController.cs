@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Yacr.Core.Chat;
 using Yacr.Core.InlineTags;
 using Yacr.Core.Settings;
+using Yacr.Core.Text;
 
 namespace Yacr.Core.Soundbites;
 
@@ -126,7 +127,7 @@ public sealed class SoundbitesController
 
     // ---- Cooldown ---------------------------------------------------------
 
-    private static string Key(string nick) => nick.Trim().ToLowerInvariant();
+    private static string Key(string nick) => nick.PyStrip().ToLowerInvariant();
 
     /// <summary>Whether <paramref name="nick"/> must wait, and for how long.</summary>
     public (bool Blocked, double Remaining) IsOnCooldown(string nick)
@@ -161,7 +162,7 @@ public sealed class SoundbitesController
     public string ResolveName(string name)
     {
         if (string.IsNullOrEmpty(name)) return name;
-        string needle = name.Trim().ToLowerInvariant();
+        string needle = name.PyStrip().ToLowerInvariant();
         if (Entries.Any(e => e.Name.ToLowerInvariant() == needle)) return name;
         foreach (var (alias, target) in Aliases)
         {
@@ -175,7 +176,7 @@ public sealed class SoundbitesController
     public string? FindPath(string name)
     {
         if (string.IsNullOrEmpty(name)) return null;
-        string needle = ResolveName(name).Trim().ToLowerInvariant();
+        string needle = ResolveName(name).PyStrip().ToLowerInvariant();
         if (needle.Length == 0) return null;
 
         var pool = new List<(string Path, int Weight)>();

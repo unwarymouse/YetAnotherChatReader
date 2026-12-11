@@ -16,6 +16,14 @@ public static class PyText
     public static string[] Split(string s) =>
         s.Split(SpaceChars, StringSplitOptions.RemoveEmptyEntries);
 
+    /// <summary><c>s.split(maxsplit=n)</c> as parts: at most
+    /// <paramref name="maxParts"/>, the last one holding the rest.</summary>
+    public static string[] Split(string s, int maxParts) =>
+        s.Split(SpaceChars, maxParts, StringSplitOptions.RemoveEmptyEntries);
+
+    /// <summary><c>s.strip()</c>: Python's whitespace, not .NET's.</summary>
+    public static string PyStrip(this string s) => s.Trim(SpaceChars);
+
     /// <summary><c>" ".join(s.split())</c></summary>
     public static string CollapseWhitespace(string s) => string.Join(" ", Split(s));
 

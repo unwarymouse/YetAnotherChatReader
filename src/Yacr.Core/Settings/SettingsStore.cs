@@ -1,6 +1,8 @@
 using System.Globalization;
+using System.Numerics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Yacr.Core.Text;
 
 namespace Yacr.Core.Settings;
 
@@ -149,23 +151,27 @@ public sealed class SettingsStore
         }
     }
 
-    private static bool TryNumber(JsonNode? node, out double value)
+    /// <summary>Python's <c>int(value)</c>: a whole JSON number, true/false,
+    /// or a string <c>int()</c> accepts ("1.0", "nan" and "0.5" do not).</summary>
+    private static bool TryInteger(JsonNode? node, out BigInteger value)
     {
-        value = 0;
+        value = default;
         if (node is not JsonValue) return false;
         switch (node.GetValueKind())
         {
             case JsonValueKind.Number:
-                return double.TryParse(node.ToJsonString(), NumberStyles.Float,
-                    CultureInfo.InvariantCulture, out value);
+                if (!double.TryParse(node.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var d)
+                    || !double.IsFinite(d) || d != Math.Floor(d))
+                    return false;
+                value = new BigInteger(d);
+                return true;
             case JsonValueKind.String:
-                return double.TryParse(Yacr.Core.Chat.JsonText.GetString(node), NumberStyles.Float,
-                    CultureInfo.InvariantCulture, out value);
+                return PyNumber.TryInt(Yacr.Core.Chat.JsonText.GetString(node), out value);
             case JsonValueKind.True:
-                value = 1;
+                value = BigInteger.One;
                 return true;
             case JsonValueKind.False:
-                value = 0;
+                value = BigInteger.Zero;
                 return true;
             default:
                 return false;
@@ -176,19 +182,20 @@ public sealed class SettingsStore
     {
         lock (_gate)
         {
-            if (_data.TryGetPropertyValue(key, out var node) && TryNumber(node, out var d)
-                && d == Math.Floor(d) && d is >= int.MinValue and <= int.MaxValue)
-                return (int)d;
+            if (_data.TryGetPropertyValue(key, out var node) && TryInteger(node, out var n)
+                && n >= int.MinValue && n <= int.MaxValue)
+                return (int)n;
             return defaultValue;
         }
     }
 
+    /// <summary>Python's <c>bool(int(value))</c>; the default where <c>int()</c> fails.</summary>
     public bool GetBool(string key, bool defaultValue)
     {
         lock (_gate)
         {
-            if (_data.TryGetPropertyValue(key, out var node) && TryNumber(node, out var d))
-                return d != 0;
+            if (_data.TryGetPropertyValue(key, out var node) && TryInteger(node, out var n))
+                return !n.IsZero;
             return defaultValue;
         }
     }

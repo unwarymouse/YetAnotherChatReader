@@ -38,7 +38,29 @@ public sealed class ChatFilterPipeline
         _settings = settings;
         _now = now ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() / 1000.0);
         ReloadFromSettings();
+        WarmUpTextRegexes();
     }
+
+    private static readonly Lazy<Task> TextWarmUp = new(() => Task.Run(() =>
+    {
+        try
+        {
+            // Builds and compiles the Python-semantics regexes (PyRegex)
+            // so the first chat message is not held up by it.
+            Filters.UrlRegex().IsMatch("x");
+            Filters.NormalizeForDedup("x");
+            TextNormalizer.Normalize("Gta V 1st 1,000 gg");
+            Autocorrect.Apply("teh");
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn($"Text filter warm-up failed: {ex.Message}");
+        }
+    }));
+
+    /// <summary>Start (once per process) building the text regexes on a
+    /// worker thread; the returned task ends when they are ready.</summary>
+    public static Task WarmUpTextRegexes() => TextWarmUp.Value;
 
     // ---- Flags ------------------------------------------------------------
 

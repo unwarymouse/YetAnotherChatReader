@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Yacr.Core.Chat;
 using Yacr.Core.Settings;
+using Yacr.Core.Text;
 
 namespace Yacr.Core.InlineTags;
 
@@ -42,7 +43,7 @@ public sealed partial class PresetsController
         !string.IsNullOrEmpty(name) && NameRegex().IsMatch(name);
 
     public static bool ValidateBody(string? body) =>
-        !string.IsNullOrWhiteSpace(body) && body.IndexOfAny(['*', '\r', '\n']) < 0 && Text.PyText.Length(body) <= BodyMaxLength;
+        !string.IsNullOrEmpty(body) && body.PyStrip().Length > 0 && body.IndexOfAny(['*', '\r', '\n']) < 0 && Text.PyText.Length(body) <= BodyMaxLength;
 
     public bool Add(string name, string body)
     {
@@ -94,7 +95,7 @@ public sealed partial class PresetsController
         if (Presets.Count == 0 || string.IsNullOrEmpty(text)) return text;
         return PresetTagRegex().Replace(text, m =>
         {
-            string name = m.Groups[1].Value.Trim().ToLowerInvariant();
+            string name = m.Groups[1].Value.PyStrip().ToLowerInvariant();
             return Presets.TryGetValue(name, out var body) && ValidateBody(body) ? $"*{body}*" : m.Value;
         });
     }

@@ -1,4 +1,5 @@
 using Yacr.Core.Voices;
+using Yacr.Core.Text;
 
 namespace Yacr.Core.InlineTags;
 
@@ -120,7 +121,7 @@ public sealed class CursorState
             _effectTied = false;
             return;
         }
-        string? lower = name?.Trim().ToLowerInvariant();
+        string? lower = name?.PyStrip().ToLowerInvariant();
         if (lower is null || lower == "effect")
         {
             _curEffects = new List<string>();

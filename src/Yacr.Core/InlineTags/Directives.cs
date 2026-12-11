@@ -58,13 +58,13 @@ public static class Directives
         var handlers = new Dictionary<string, Func<string, DirectiveAction?>>(StringComparer.Ordinal)
         {
             ["pause"] = Pause,
-            ["voice"] = v => v.Trim() is { Length: > 0 } name ? new SetVoiceAction(name) : null,
+            ["voice"] = v => v.PyStrip() is { Length: > 0 } name ? new SetVoiceAction(name) : null,
             ["slow"] = _ => new SetSpeedAction("slow"),
             ["fast"] = _ => new SetSpeedAction("fast"),
             ["volume"] = Volume,
             ["pan"] = v => ParsePan(v, emptyIsCenter: false) is { } pan ? new SetPanAction(pan) : null,
             ["wait"] = Wait,
-            ["music"] = v => v.Trim() is { Length: > 0 } name ? new SetMusicAction(name) : null,
+            ["music"] = v => v.PyStrip() is { Length: > 0 } name ? new SetMusicAction(name) : null,
             ["mvolume"] = MusicVolume,
             ["mpan"] = v => ParsePan(v, emptyIsCenter: true) is { } pan ? new SetMusicPanAction(pan) : null,
             ["mpause"] = v => Seconds(v, MusicPauseDefaultSeconds, 60.0) is { } s ? new MusicPauseAction(s) : null,
@@ -79,7 +79,7 @@ public static class Directives
         foreach (var (param, presets) in EffectCatalog.ParamLookup)
         {
             handlers[param] = v =>
-                presets.TryGetValue(v.Trim().ToLowerInvariant(), out var canonical)
+                presets.TryGetValue(v.PyStrip().ToLowerInvariant(), out var canonical)
                     ? new SetEffectAction(canonical)
                     : null;
         }
@@ -89,7 +89,7 @@ public static class Directives
     /// <summary>Action for <c>*name:value*</c>, or null when the name is
     /// unknown or the value is unusable.</summary>
     public static DirectiveAction? Dispatch(string? name, string? value) =>
-        Handlers.TryGetValue((name ?? "").Trim().ToLowerInvariant(), out var handler)
+        Handlers.TryGetValue((name ?? "").PyStrip().ToLowerInvariant(), out var handler)
             ? handler(value ?? "")
             : null;
 
@@ -116,7 +116,7 @@ public static class Directives
 
     private static DirectiveAction? MusicVolume(string value)
     {
-        string v = value.Trim();
+        string v = value.PyStrip();
         if (v.Length == 0) return new SetMusicVolumeAction(MusicVolumeDefault);
         if (!PyNumber.TryFloat(v, out double f)) return null;
         return new SetMusicVolumeAction(PyNumber.Max(0.01, PyNumber.Min(MusicVolumeMax, f)));
@@ -126,14 +126,14 @@ public static class Directives
     /// non-positive or unparseable -> null, otherwise capped.</summary>
     private static double? Seconds(string value, double fallback, double cap)
     {
-        string v = value.Trim();
+        string v = value.PyStrip();
         if (v.Length == 0) return fallback;
         if (!PyNumber.TryFloat(v, out double secs)) return null;
         if (secs <= 0) return null;
         return PyNumber.Min(cap, secs);
     }
 
-    private static DirectiveAction? MusicSpeed(string value) => value.Trim().ToLowerInvariant() switch
+    private static DirectiveAction? MusicSpeed(string value) => value.PyStrip().ToLowerInvariant() switch
     {
         "slow" => new SetMusicSpeedAction(0.7),
         "fast" => new SetMusicSpeedAction(1.3),
@@ -143,7 +143,7 @@ public static class Directives
 
     private static DirectiveAction? MusicPitch(string value)
     {
-        string v = value.Trim().ToLowerInvariant();
+        string v = value.PyStrip().ToLowerInvariant();
         switch (v)
         {
             case "": return null;
@@ -160,7 +160,7 @@ public static class Directives
 
     private static DirectiveAction? MusicDsp(string value)
     {
-        string v = value.Trim().ToLowerInvariant();
+        string v = value.PyStrip().ToLowerInvariant();
         if (v.Length == 0) return new SetMusicDspAction(null);
         return EffectCatalog.Names.Contains(v) ? new SetMusicDspAction(v) : null;
     }
@@ -169,15 +169,15 @@ public static class Directives
     /// <c>center</c>, <c>0.4</c>, or <c>left:0.4</c>.</summary>
     private static double? ParsePan(string value, bool emptyIsCenter)
     {
-        string v = value.Trim().ToLowerInvariant();
+        string v = value.PyStrip().ToLowerInvariant();
         if (v.Length == 0) return emptyIsCenter ? 0.0 : null;
 
         int colon = v.IndexOf(':');
         if (colon >= 0)
         {
-            if (!PyNumber.TryFloat(v[(colon + 1)..].Trim(), out double raw)) return null;
+            if (!PyNumber.TryFloat(v[(colon + 1)..].PyStrip(), out double raw)) return null;
             double intensity = PyNumber.Max(0.0, PyNumber.Min(1.0, Math.Abs(raw)));
-            return v[..colon].Trim() switch
+            return v[..colon].PyStrip() switch
             {
                 "left" or "l" => -intensity,
                 "right" or "r" => intensity,

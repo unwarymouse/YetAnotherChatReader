@@ -20,11 +20,16 @@ public class NinthSweepTextTests
     [InlineData("lol \U0001D4F1\U0001D4EE\U0001D4F5\U0001D4F5\U0001D4F8", "lol \U0001D4F1\U0001D4EE\U0001D4F5\U0001D4F5\U0001D4F8")]
     [InlineData("score \U0001D7CF\U0001D7D0!", "score \U0001D7CF\U0001D7D0")]
     [InlineData("hi \U0001F600 there", "hi there")]   // emoji still go, as in Python
-    [InlineData("a\uD800b", "ab")]                    // a lone surrogate still goes
     [InlineData("cafe\u0301!", "cafe")]               // a combining mark is not \w in Python
     [InlineData("x\u001Fy", "x y")]                   // U+001F is \s in Python
     public void Dedup_keeps_letters_and_digits_outside_the_bmp(string input, string expected) =>
         Assert.Equal(expected, Filters.NormalizeForDedup(input));
+
+    // Lone surrogates cannot go through [InlineData]: attribute strings are
+    // stored as UTF-8 and come back as U+FFFD.
+    [Fact]
+    public void Dedup_drops_a_lone_surrogate() =>
+        Assert.Equal("ab", Filters.NormalizeForDedup("a\uD800b"));
 
     [Fact]
     public void Different_fancy_font_messages_are_not_duplicates()
@@ -201,5 +206,133 @@ public class NinthSweepTextTests
             (pipe.WordLimit, pipe.WordCharLimit, pipe.MinMessageCount, soundbites.PerUserCooldown));
         Assert.Equal(9999, settings.GetInt("chat_word_limit", 0));
         Assert.Equal(3600, settings.GetInt("chat_soundbite_cooldown", 0));
+    }
+
+    // ---- Follow-up fixes ---------------------------------------------------
+
+    // {Nick} and {NICK} are Python's capitalize() and upper(): full case
+    // mappings ("ß" -> "SS", "ﬁ" -> "Fi"), titlecase digraphs ("ǆ" -> "ǅ"),
+    // a first letter outside the BMP, Georgian (titlecase is itself) and
+    // a final sigma. The port cased the first UTF-16 unit one-to-one.
+    [Theory]
+    [InlineData("straße", "Straße", "STRASSE")]
+    [InlineData("ǆemal", "ǅemal", "ǄEMAL")]
+    [InlineData("\U00010428\U0001042F", "\U00010400\U0001042F", "\U00010400\U00010407")]
+    [InlineData("ΟΔΥΣΣΕΥΣ", "Οδυσσευς", "ΟΔΥΣΣΕΥΣ")]
+    [InlineData("ﬁsh", "Fish", "FISH")]
+    [InlineData("ნიკა", "ნიკა", "ᲜᲘᲙᲐ")]
+    [InlineData("Aİ", "Ai̇", "Aİ")]
+    [InlineData("ŉx", "ʼNx", "ʼNX")]
+    [InlineData("@bob", "Bob", "BOB")]
+    public void Tts_stinger_casing_follows_python(string nick, string capitalized, string upper) =>
+        Assert.Equal($"{nick.TrimStart('@')}|{capitalized}|{upper}",
+            IntroStingersController.FormatTtsTemplate("{nick}|{Nick}|{NICK}", nick));
+
+    [Theory]
+    [InlineData("Σ", "σ")]
+    [InlineData("ΑΣ.", "ας.")]
+    [InlineData("ΑΣΑ", "ασα")]
+    public void Lower_handles_a_final_sigma(string input, string expected) =>
+        Assert.Equal(expected, PyCase.Lower(input));
+
+    [Fact]
+    public void Lower_treats_a_lone_surrogate_as_uncased()   // neither cased nor ignorable
+    {
+        Assert.Equal("a\uD800\u03C3", PyCase.Lower("a\uD800\u03A3"));
+        Assert.Equal("\uDC00\uD800", PyCase.Upper("\uDC00\uD800"));
+    }
+
+    // emoji.replace_emoji works on a Python str, where a lone surrogate is
+    // just a character; EnumerateRunes turned it into U+FFFD.
+    [Fact]
+    public void Emoji_strip_keeps_a_lone_surrogate()
+    {
+        Assert.Equal("a\uD800b", EmojiStripper.RemoveEmoji("a\uD800b\U0001F600"));
+        Assert.Equal("\uDC00 hi ", EmojiStripper.RemoveEmoji("\uDC00 hi \u2764\uFE0F"));
+        Assert.Equal("x \uDBFF", Filters.StripEmoji("x \U0001F600 \uDBFF"));
+    }
+
+    // Python reads these with int() and falls back to the default when
+    // it raises: "1.0", "NaN" and 0.5 are not integers; "１２" and a
+    // 20-digit number are.
+    [Fact]
+    public void Settings_ints_and_bools_follow_python_int()
+    {
+        var settings = new SettingsStore(Path.Combine(TestDirs.NewTempDir(), "s.json"));
+        settings.ImportJson("""
+            {"b_nan": "NaN", "b_half": 0.5, "b_half_str": "0.5", "b_big": "99999999999999999999",
+             "b_inf": "inf", "i_float_str": "1.0", "i_exp": "1e3", "i_wide": "１２", "i_under": " 1_000 ",
+             "i_number": 35.0}
+            """);
+        Assert.True(settings.GetBool("b_nan", true));
+        Assert.False(settings.GetBool("b_nan", false));
+        Assert.False(settings.GetBool("b_half", false));
+        Assert.True(settings.GetBool("b_half_str", true));
+        Assert.False(settings.GetBool("b_inf", false));
+        Assert.True(settings.GetBool("b_big", false));
+        Assert.Equal(7, settings.GetInt("i_float_str", 7));
+        Assert.Equal(7, settings.GetInt("i_exp", 7));
+        Assert.Equal(12, settings.GetInt("i_wide", 7));
+        Assert.Equal(1000, settings.GetInt("i_under", 7));
+        Assert.Equal(35, settings.GetInt("i_number", 7));
+    }
+
+    [Fact]
+    public void Custom_voice_numbers_follow_python_int()
+    {
+        var settings = new SettingsStore(Path.Combine(TestDirs.NewTempDir(), "s.json"));
+        settings.ImportJson("""
+            {"chat_custom_voices": {
+                "a": {"voice_name": "piper:x", "speed": "150.0", "volume": "８０"},
+                "b": {"voice_name": "piper:x", "speed": 150.7, "volume": true}}}
+            """);
+        var voices = settings.LoadCustomVoices();
+        Assert.Equal(new CustomVoice("piper:x", 100, 80), voices["a"]);
+        Assert.Equal(new CustomVoice("piper:x", 150, 1), voices["b"]);
+    }
+
+    // Python's int() has no size limit: an emote range ending past
+    // int.MaxValue still clears to the end of the message.
+    [Theory]
+    [InlineData("abc def", "25:4-99999999999", "abc")]
+    [InlineData("abc def", "25:99999999999-99999999999", "abc def")]
+    [InlineData("abc def", "25:0-2,4-1_0", "")]
+    public void Emote_range_numbers_follow_python_int(string message, string tag, string expected) =>
+        Assert.Equal(expected, Filters.StripNativeEmoteRanges(message, tag));
+
+    // str.strip()/split() and \s in Python include U+001C..U+001F.
+    [Fact]
+    public void Tags_commands_and_urls_treat_information_separators_as_whitespace()
+    {
+        var parts = TagParser.SplitMessage("hi *\u001Fslow\u001F* there");
+        Assert.Equal(new TagSegment(new DirectivePart("slow", "")), parts[1]);
+        Assert.Equal(new DelayAction(2), Directives.Dispatch("\u001Fpause", "2\u001F"));
+        Assert.False(PresetsController.ValidateBody("\u001F"));
+        Assert.Equal("http://x.com", Filters.UrlRegex().Match("see http://x.com\u001Fnext").Value);
+
+        var settings = new SettingsStore(Path.Combine(TestDirs.NewTempDir(), "s.json"));
+        settings.SetBool("chat_voice_command_enabled", true);
+        var pipe = new ChatFilterPipeline(settings);
+        string? status = null;
+        var handler = new ChatCommandHandler(pipe,
+            new Yacr.Core.Voices.VoiceController(settings, Array.Empty<Yacr.Core.Voices.ITtsEngine>(), TestDirs.NewTempDir()))
+        {
+            OnStatus = (message, _) => status = message,
+        };
+        Assert.True(handler.Handle("bob", "\u001F!resetvoice\u001F"));
+        Assert.Contains("no custom voice", status);
+    }
+
+    // The Python-semantics regexes take a while to build; constructing a
+    // pipeline starts that on a worker thread so the first message does
+    // not wait for it.
+    [Fact]
+    public async Task Pipeline_construction_warms_up_the_text_regexes()
+    {
+        _ = new ChatFilterPipeline(new SettingsStore(Path.Combine(TestDirs.NewTempDir(), "s.json")));
+        var warmUp = ChatFilterPipeline.WarmUpTextRegexes();
+        await warmUp.WaitAsync(TimeSpan.FromSeconds(30));
+        Assert.True(warmUp.IsCompletedSuccessfully);
+        Assert.Same(warmUp, ChatFilterPipeline.WarmUpTextRegexes());
     }
 }
