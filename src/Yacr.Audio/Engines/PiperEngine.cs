@@ -27,7 +27,17 @@ public sealed class PiperEngine : ITtsEngine
         var voices = new List<VoiceInfo>();
         if (!Directory.Exists(_voicesDir)) return voices;
 
-        var files = Directory.EnumerateFiles(_voicesDir, "*.onnx", SearchOption.AllDirectories)
+        // Skip folders that cannot be read (as Python's rglob does) rather
+        // than lose every voice to one locked sub-folder; still look in
+        // hidden and system folders like SearchOption.AllDirectories did.
+        var options = new EnumerationOptions
+        {
+            RecurseSubdirectories = true,
+            IgnoreInaccessible = true,
+            AttributesToSkip = 0,
+            MatchType = MatchType.Win32,
+        };
+        var files = Directory.EnumerateFiles(_voicesDir, "*.onnx", options)
             .Where(p => p.EndsWith(".onnx", StringComparison.OrdinalIgnoreCase))
             .OrderBy(p => p, StringComparer.OrdinalIgnoreCase);
         foreach (var onnxPath in files)
