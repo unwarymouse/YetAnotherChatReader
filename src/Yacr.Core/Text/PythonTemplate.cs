@@ -55,7 +55,8 @@ public sealed class PythonTemplate
                     return false;
                 }
                 string name = template[(i + 3)..close];
-                if (name != "0")
+                // Python reads ASCII digits as a number, so "00" is group 0 too.
+                if (name.Length == 0 || !name.All(char.IsAsciiDigit) || name.TrimStart('0').Length > 0)
                 {
                     error = $"invalid group reference {name}";
                     return false;

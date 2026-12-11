@@ -97,6 +97,8 @@ public sealed partial class ChatCommandHandler
     /// it saturates, and the caller's clamp brings it into range.</summary>
     private static int? ParseNumber(string token)
     {
+        // int() and float() read any Unicode decimal digit ("\uFF11\uFF15\uFF10").
+        token = PyNumber.ToAsciiDigits(token);
         if (!token.Contains('.'))
         {
             if (!IntegerRegex().IsMatch(token)) return null;

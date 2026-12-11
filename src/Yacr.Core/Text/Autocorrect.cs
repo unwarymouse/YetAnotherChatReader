@@ -9,8 +9,10 @@ public static class Autocorrect
     private static readonly Dictionary<string, string> Typos =
         TextTables.Typos.ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal);
 
+    // Python's \b (see PyRegex).
     private static readonly Regex TypoPattern = new(
-        @"\b(" + string.Join("|", TextTables.Typos.Select(kv => Regex.Escape(kv.Key))) + @")\b",
+        PyRegex.NotAfterWord + "(" + string.Join("|", TextTables.Typos.Select(kv => Regex.Escape(kv.Key))) + ")" +
+        PyRegex.NotBeforeWord,
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     /// <summary>ALL CAPS in gives ALL CAPS out; Title-case gives

@@ -33,8 +33,13 @@ public static partial class TextNormalizer
     private static readonly Dictionary<string, string> WordExpansions =
         TextTables.WordExpansions.ToDictionary(kv => kv.Key, kv => kv.Value, StringComparer.Ordinal);
 
+    // Python's \b, \d and \s throughout (see PyRegex): digits and
+    // letters outside the BMP count, combining marks and ZWJ do not.
+    private static readonly string W0 = PyRegex.NotAfterWord, W1 = PyRegex.NotBeforeWord, D = PyRegex.Digit;
+    private const string S = @"[\s\x1C-\x1F]";
+
     private static readonly Regex WordPattern = new(
-        @"\b(" + string.Join("|", TextTables.WordExpansions.Select(kv => Regex.Escape(kv.Key))) + @")\b",
+        W0 + "(" + string.Join("|", TextTables.WordExpansions.Select(kv => Regex.Escape(kv.Key))) + ")" + W1,
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private static readonly Dictionary<string, int> RomanToInt =
@@ -42,21 +47,22 @@ public static partial class TextNormalizer
 
     // Longest first so "VIII" wins over "VI". Only after a capitalized word.
     private static readonly Regex RomanPattern = new(
-        @"\b([A-Z][A-Za-z]*)\s+(" +
-        string.Join("|", RomanToInt.Keys.OrderByDescending(k => k.Length)) + @")\b",
+        W0 + "([A-Z][A-Za-z]*)" + S + "+(" +
+        string.Join("|", RomanToInt.Keys.OrderByDescending(k => k.Length)) + ")" + W1,
         RegexOptions.Compiled);
 
-    [GeneratedRegex(@"\b(\d+)(st|nd|rd|th)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex OrdinalRegex();
+    private static readonly Regex Ordinal = new(
+        W0 + "(" + D + "+)(st|nd|rd|th)" + W1,
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
-    [GeneratedRegex(@"\d+")]
-    private static partial Regex NumberRegex();
+    private static readonly Regex Number = new(D + "+", RegexOptions.Compiled);
 
     // A number with thousands separators and/or a decimal part. A
     // separator only joins digits: "3.50." and "1,000, 2" still match,
     // "1.2.3" and "1,234,56" do not.
-    [GeneratedRegex(@"(?<!\d[.,]?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?![.,]?\d)")]
-    private static partial Regex SeparatedNumberRegex();
+    private static readonly Regex SeparatedNumber = new(
+        $@"(?<!{D}[.,]?)({D}{{1,3}}(?:,{D}{{3}})+|{D}+)(?:\.({D}+))?(?![.,]?{D})",
+        RegexOptions.Compiled);
 
     private static string IntToRoman(int n)
     {
@@ -136,11 +142,12 @@ public static partial class TextNormalizer
         return head + last;
     }
 
-    /// <summary>Python's <c>int()</c> accepts any Unicode decimal digit.</summary>
+    /// <summary>Python's <c>int()</c> accepts any Unicode decimal digit,
+    /// inside the BMP or not.</summary>
     private static BigInteger ParseDigits(string digits)
     {
         var value = BigInteger.Zero;
-        foreach (char c in digits) value = value * 10 + (int)char.GetNumericValue(c);
+        foreach (var r in digits.EnumerateRunes()) value = value * 10 + (int)Rune.GetNumericValue(r);
         return value;
     }
 
@@ -153,25 +160,26 @@ public static partial class TextNormalizer
         text = RomanPattern.Replace(text,
             m => $"{m.Groups[1].Value} {NumberToWords(RomanToInt[m.Groups[2].Value])}");
         text = WordPattern.Replace(text, m => WordExpansions[m.Value.ToLowerInvariant()]);
-        text = OrdinalRegex().Replace(text, m =>
+        // Run lengths are in code points, like Python's len().
+        text = Ordinal.Replace(text, m =>
         {
             string digits = m.Groups[1].Value;
-            return digits.Length > MaxDigitRun ? m.Value : OrdinalToWords(ParseDigits(digits));
+            return PyText.Length(digits) > MaxDigitRun ? m.Value : OrdinalToWords(ParseDigits(digits));
         });
         // "1,000" is one number; "3.05" is "three point zero five".
-        text = SeparatedNumberRegex().Replace(text, m =>
+        text = SeparatedNumber.Replace(text, m =>
         {
             string whole = m.Groups[1].Value.Replace(",", "");
             var fraction = m.Groups[2];
             if (!fraction.Success && whole.Length == m.Groups[1].Length) return m.Value;   // plain: below
-            if (whole.Length > MaxDigitRun || fraction.Length > MaxDigitRun) return m.Value;
+            if (PyText.Length(whole) > MaxDigitRun || PyText.Length(fraction.Value) > MaxDigitRun) return m.Value;
             string words = NumberToWords(ParseDigits(whole));
             if (fraction.Success)
-                words += " point " + string.Join(" ", fraction.Value.Select(c => NumberToWords((int)char.GetNumericValue(c))));
+                words += " point " + string.Join(" ", fraction.Value.EnumerateRunes().Select(r => NumberToWords((int)Rune.GetNumericValue(r))));
             return " " + words + " ";
         });
-        text = NumberRegex().Replace(text, m =>
-            m.Value.Length > MaxDigitRun ? m.Value : " " + NumberToWords(ParseDigits(m.Value)) + " ");
+        text = Number.Replace(text, m =>
+            PyText.Length(m.Value) > MaxDigitRun ? m.Value : " " + NumberToWords(ParseDigits(m.Value)) + " ");
 
         // Collapse the padding added around numbers.
         return PyText.CollapseWhitespace(text);

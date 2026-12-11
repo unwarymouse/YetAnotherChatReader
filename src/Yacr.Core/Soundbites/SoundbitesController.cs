@@ -26,6 +26,9 @@ public sealed class SoundbitesController
     /// <summary>Highest <c>*mvolume:N*</c> cap, in percent.</summary>
     public const int MvolumeCeilingPct = 200;
 
+    /// <summary>Longest per-user cooldown, in seconds (the Soundbite Control page's range).</summary>
+    public const int CooldownMaxSeconds = 3600;
+
     private readonly SettingsStore _settings;
     private readonly Func<double> _clock;
     private readonly Random _random;
@@ -63,9 +66,9 @@ public sealed class SoundbitesController
         Enabled = s.GetBool("chat_soundbites_enabled", false);
         Entries = s.LoadSoundbites();
         Aliases = s.LoadPairs("chat_soundbite_aliases", requireNonEmpty: true);
-        PerUserCooldown = Math.Max(0, s.GetInt("chat_soundbite_cooldown", 0));
-        // Kept to the ranges the Other tab allows (a hand-edited or
+        // Kept to the ranges the settings pages allow (a hand-edited or
         // imported file must not lift the documented ceilings).
+        PerUserCooldown = Math.Clamp(s.GetInt("chat_soundbite_cooldown", 0), 0, CooldownMaxSeconds);
         PauseMaxSeconds = Math.Clamp(s.GetInt("chat_soundbite_pause_max", Directives.DefaultPauseMaxSeconds), 1, LimitMaxSeconds);
         WaitMaxSeconds = Math.Clamp(s.GetInt("chat_soundbite_wait_max", Directives.DefaultWaitMaxSeconds), 1, LimitMaxSeconds);
         VolumeMaxPct = Math.Clamp(s.GetInt("chat_soundbite_volume_max_pct", Directives.DefaultVolumeMaxPct), 1, VolumeCeilingPct);
@@ -83,7 +86,7 @@ public sealed class SoundbitesController
 
     public void SetPerUserCooldown(int seconds)
     {
-        PerUserCooldown = Math.Max(0, seconds);
+        PerUserCooldown = Math.Clamp(seconds, 0, CooldownMaxSeconds);
         _settings.SetInt("chat_soundbite_cooldown", PerUserCooldown);
     }
 

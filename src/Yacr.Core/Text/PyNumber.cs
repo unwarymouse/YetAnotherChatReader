@@ -11,12 +11,37 @@ public static partial class PyNumber
     [GeneratedRegex(@"^[+-]?(?:[0-9](?:_?[0-9])*\.?(?:[0-9](?:_?[0-9])*)?|\.[0-9](?:_?[0-9])*)(?:[eE][+-]?[0-9](?:_?[0-9])*)?$")]
     private static partial Regex FloatRegex();
 
+    /// <summary>What Python's <c>int()</c> and <c>float()</c> do to their
+    /// input first: any Unicode decimal digit ("\uFF12", "\U0001D7D0")
+    /// becomes its ASCII digit and any whitespace a space. Other text is
+    /// left for the parser to reject.</summary>
+    public static string ToAsciiDigits(string text)
+    {
+        bool plain = true;
+        foreach (char c in text)
+        {
+            if (c >= 0x7F || PyText.IsSpace(c)) { plain = false; break; }
+        }
+        if (plain) return text;
+        var sb = new System.Text.StringBuilder(text.Length);
+        foreach (var r in text.EnumerateRunes())
+        {
+            if (System.Text.Rune.GetUnicodeCategory(r) == UnicodeCategory.DecimalDigitNumber)
+                sb.Append((char)('0' + (int)System.Text.Rune.GetNumericValue(r)));
+            else if (r.IsBmp && PyText.IsSpace((char)r.Value))
+                sb.Append(' ');
+            else
+                sb.Append(r.ToString());
+        }
+        return sb.ToString();
+    }
+
     /// <summary><c>float(text)</c>; false where Python raises ValueError.</summary>
     public static bool TryFloat(string? text, out double value)
     {
         value = 0;
         if (text is null) return false;
-        string s = text.Trim();
+        string s = ToAsciiDigits(text).Trim();
         if (s.Length == 0) return false;
 
         string unsigned = s.TrimStart('+', '-');
