@@ -147,4 +147,95 @@ public class NinthSweepPlaybackTests
         lock (spoken) Assert.Equal(new[] { "keep", "new" }, spoken);
         Assert.Equal(0, Volatile.Read(ref dropped));
     }
+
+    // ---- Follow-up: queue overflow, music controls, NaN at low volume ----
+
+    [Fact]
+    public void After_the_sticky_speakers_message_is_dropped_by_a_full_queue_their_next_message_names_them()
+    {
+        using var rig = new ChatRig();
+        rig.Worker.ReadAudioFile = _ => new AudioClip(new[] { 0.5f }, 22050);
+        rig.Output.Gate.Reset();                           // bob's message holds playback
+        rig.Say("bob", "first", "b1");
+        Assert.True(TestDirs.WaitFor(() => Volatile.Read(ref rig.Output.Plays) == 1));
+        rig.Say("alice", "hello", "a1");                   // queued as "alice says hello"
+        for (int i = 0; i < SpeakWorker.MaxQueueSize; i++)
+            rig.Worker.EnqueueAudio("airhorn.wav", 1.0);  // e.g. soundbite commands: alice's item is dropped
+
+        rig.Output.Gate.Set();
+        Assert.True(TestDirs.WaitFor(() => rig.Worker.IsIdle));
+        lock (rig.Synthesized) Assert.DoesNotContain("alice says hello", rig.Synthesized);
+
+        rig.Say("alice", "sorry", "a2");
+
+        Assert.Equal("alice says sorry", rig.LastSynthesized());
+    }
+
+    [Fact]
+    public void A_message_dropped_because_only_music_controls_are_queued_does_not_make_its_chatter_sticky()
+    {
+        using var rig = new ChatRig();
+        rig.Output.Gate.Reset();                           // bob's message holds playback
+        rig.Say("bob", "first", "b1");
+        Assert.True(TestDirs.WaitFor(() => Volatile.Read(ref rig.Output.Plays) == 1));
+        for (int i = 0; i < SpeakWorker.MaxQueueSize; i++) rig.Worker.EnqueueMusicClear();
+        rig.Say("alice", "hello", "a1");                   // does not fit: dropped
+
+        rig.Output.Gate.Set();
+        Assert.True(TestDirs.WaitFor(() => rig.Worker.IsIdle));
+        rig.Say("alice", "again", "a2");
+
+        Assert.Equal("alice says again", rig.LastSynthesized());
+    }
+
+    private sealed class RecordingMixer : IMusicMixer
+    {
+        public int Clears;
+        public void SetMusic(AudioClip music, double gain) { }
+        public void ClearMusic(bool force = false) => Interlocked.Increment(ref Clears);
+        public void UpdateState(MusicStateChange change) { }
+    }
+
+    [Fact]
+    public void A_full_queue_of_music_controls_drops_the_new_speech_instead_of_running_a_clear_early()
+    {
+        var engine = new FakeEngine("fake", "[Fake]");
+        var output = new GatedOutput();
+        var mixer = new RecordingMixer();
+        using var worker = new SpeakWorker(_ => engine, output)
+        {
+            ReadAudioFile = _ => new AudioClip(new[] { 0.5f }, 22050),
+            MusicMixer = mixer,
+        };
+        var droppedSeqs = new List<int>();
+        worker.ItemDropped += seq => { lock (droppedSeqs) droppedSeqs.Add(seq); };
+        var voice = new VoiceInfo("fake", "v1", "[Fake] v1");
+        worker.Start();
+
+        output.Gate.Reset();
+        worker.EnqueueAudio("playing.wav", 1.0);            // speech with music under it, still playing
+        Assert.True(TestDirs.WaitFor(() => Volatile.Read(ref output.Plays) == 1));
+        for (int i = 0; i < SpeakWorker.MaxQueueSize; i++) worker.EnqueueMusicClear();
+
+        int late = worker.Enqueue("late", voice, 100, 1.0);
+
+        Assert.Equal(0, Volatile.Read(ref mixer.Clears));   // the music under the playing item is not cut
+        lock (droppedSeqs) Assert.Equal(new[] { late }, droppedSeqs);
+        output.Gate.Set();
+        Assert.True(TestDirs.WaitFor(() => worker.IsIdle));
+        Assert.Equal(SpeakWorker.MaxQueueSize, Volatile.Read(ref mixer.Clears));
+        Assert.Equal(0, Volatile.Read(ref engine.SynthCalls));
+    }
+
+    [Theory]
+    [InlineData(0.5f)]
+    [InlineData(1.0f)]
+    public void Scaling_at_or_below_full_volume_turns_a_nan_sample_into_silence(float gain)
+    {
+        var clip = new AudioClip(new[] { 0.5f, float.NaN, -0.5f }, 22050);
+
+        var scaled = SpeakWorker.Scale(clip, gain);
+
+        Assert.Equal(new[] { 0.5f * gain, 0f, -0.5f * gain }, scaled.Samples);
+    }
 }

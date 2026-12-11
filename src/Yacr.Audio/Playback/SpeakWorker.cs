@@ -56,6 +56,10 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
     /// <summary>Number of pending items evicted because the queue was full.</summary>
     public event Action<int>? Dropped;
 
+    /// <summary>Sequence number of each item counted by <see cref="Dropped"/>,
+    /// raised before its <see cref="ItemDone"/>.</summary>
+    public event Action<int>? ItemDropped;
+
     public int NextSeq
     {
         get { lock (_gate) return _nextSeq; }
@@ -78,6 +82,8 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
         lock (_gate)
         {
             seq = _nextSeq++;
+            var item = make(seq);
+            bool add = true;
             if (_queue.Count >= MaxQueueSize)
             {
                 static bool IsMusicControl(SpeakItem item) => item is MusicSetItem or MusicClearItem or MusicStateItem;
@@ -89,23 +95,38 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
                     node = node.Next;
                 wasCancelled = node != null;
                 // Otherwise drop the oldest speech or sound. Music controls
-                // are kept: they are cheap, and dropping a clear would cut
-                // the music under the rest of its message.
+                // are never dropped: they are cheap, and a dropped clear
+                // would cut the music now, under speech still playing.
                 if (node is null)
                 {
                     node = _queue.First;
                     while (node != null && IsMusicControl(node.Value)) node = node.Next;
-                    node ??= _queue.First!;
                 }
-                evicted = node.Value;
-                _queue.Remove(node);
+                if (node != null)
+                {
+                    evicted = node.Value;
+                    _queue.Remove(node);
+                }
+                else if (!IsMusicControl(item))
+                {
+                    // Only music controls are waiting: the new item is the one that does not fit.
+                    evicted = item;
+                    add = false;
+                }
             }
-            _queue.AddLast(make(seq));
-            Monitor.PulseAll(_gate);
+            if (add)
+            {
+                _queue.AddLast(item);
+                Monitor.PulseAll(_gate);
+            }
         }
         if (evicted != null)
         {
-            if (!wasCancelled) Dropped?.Invoke(1);
+            if (!wasCancelled)
+            {
+                Dropped?.Invoke(1);
+                ItemDropped?.Invoke(evicted.Seq);
+            }
             FinishSkipped(evicted, clearCurrent: false);
         }
         return seq;
@@ -364,17 +385,26 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
     /// harshly; at or below 1 the samples are simply scaled.</summary>
     internal static AudioClip Scale(AudioClip clip, float gain)
     {
-        if (gain == 1f) return clip;
+        if (gain == 1f && !HasNaN(clip.Samples)) return clip;
         var scaled = new float[clip.Samples.Length];
         if (gain <= 1f)
         {
-            for (int i = 0; i < scaled.Length; i++) scaled[i] = clip.Samples[i] * gain;
+            // A NaN sample (a damaged float WAV) becomes silence, as in SoftLimit.
+            for (int i = 0; i < scaled.Length; i++)
+                scaled[i] = float.IsNaN(clip.Samples[i]) ? 0f : clip.Samples[i] * gain;
         }
         else
         {
             for (int i = 0; i < scaled.Length; i++) scaled[i] = SoftLimit(clip.Samples[i] * gain);
         }
         return clip with { Samples = scaled };
+    }
+
+    private static bool HasNaN(float[] samples)
+    {
+        foreach (float s in samples)
+            if (float.IsNaN(s)) return true;
+        return false;
     }
 
     private const float LimiterKnee = 0.8f;

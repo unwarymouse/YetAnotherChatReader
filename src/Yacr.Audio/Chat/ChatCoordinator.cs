@@ -35,6 +35,7 @@ public sealed class ChatCoordinator
         _worker = worker;
         LoadSwitches();
         _worker.ItemDone += OnItemDone;
+        _worker.ItemDropped += OnItemDropped;
     }
 
     private void LoadSwitches()
@@ -199,6 +200,29 @@ public sealed class ChatCoordinator
         }
     }
 
+    /// <summary>A full queue dropped an item. If it was the sticky
+    /// speaker's, their name may never be heard: their next message must
+    /// name them again (as when their message is cancelled).</summary>
+    private void OnItemDropped(int seq)
+    {
+        bool stickyDropped = false;
+        lock (_spokenGate)
+        {
+            if (seq >= _actingFromSeq)
+            {
+                _droppedWhileActing = true;     // settled when Act finishes
+                return;
+            }
+            foreach (var spoken in _spoken)
+            {
+                if (spoken.Pending.Contains(seq) && spoken.Source == _lastSpokenSource
+                    && spoken.Nick == _twitch.LastSpokenNick)
+                    stickyDropped = true;
+            }
+        }
+        if (stickyDropped) _twitch.LastSpokenNick = null;
+    }
+
     /// <summary>Cancel the queued speech of the matching messages. Returns
     /// how many messages were stopped.</summary>
     private int CancelSpoken(Func<SpokenMessage, bool> match)
@@ -282,6 +306,7 @@ public sealed class ChatCoordinator
         {
             firstSeq = _worker.NextSeq;
             _actingFromSeq = firstSeq;
+            _droppedWhileActing = false;
         }
         try
         {
@@ -290,8 +315,11 @@ public sealed class ChatCoordinator
         finally
         {
             int endSeq = _worker.NextSeq;
+            bool dropped;
             lock (_spokenGate)
             {
+                dropped = _droppedWhileActing;
+                _droppedWhileActing = false;
                 // Items can finish on the worker before this message is
                 // tracked; those are not pending any more.
                 var pending = Enumerable.Range(firstSeq, endSeq - firstSeq).ToHashSet();
@@ -304,13 +332,19 @@ public sealed class ChatCoordinator
                     while (_spoken.Count > MaxTracked) _spoken.RemoveFirst();
                 }
             }
+            // A full queue dropped part of this message: if it just made
+            // its chatter the sticky speaker, their name may not be heard.
+            if (dropped && _lastSpokenSource == sourceTag && _twitch.LastSpokenNick == message.Nick)
+                _twitch.LastSpokenNick = null;
         }
     }
 
     /// <summary>While <see cref="Act"/> runs: the first sequence number it
-    /// may queue, and those of its items that already finished.</summary>
+    /// may queue, those of its items that already finished, and whether a
+    /// full queue dropped one of them.</summary>
     private int _actingFromSeq = int.MaxValue;
     private readonly HashSet<int> _doneWhileActing = new();
+    private bool _droppedWhileActing;
 
     private void ActCore(IrcChatMessage message, string sourceTag)
     {
