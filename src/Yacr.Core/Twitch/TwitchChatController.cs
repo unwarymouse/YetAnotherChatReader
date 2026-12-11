@@ -30,7 +30,7 @@ public sealed class TwitchChatController : ChatSourceController
 
     public event Action<EmoteFetchResult>? EmotesUpdated;
 
-    protected override string Normalize(string channel) => channel.Trim().TrimStart('#').ToLowerInvariant();
+    protected override string Normalize(string channel) => channel.Trim().TrimStart('#').Trim().ToLowerInvariant();
 
     protected override string Describe(string channel) => "#" + channel;
 

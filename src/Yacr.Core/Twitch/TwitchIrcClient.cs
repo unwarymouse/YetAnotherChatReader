@@ -31,7 +31,7 @@ public sealed class TwitchIrcClient : IChatConnection
     /// router) would sit there forever.</summary>
     private static readonly TimeSpan DeadAfter = TimeSpan.FromSeconds(120);
 
-    public TwitchIrcClient(string channel) => Channel = channel.Trim().ToLowerInvariant().TrimStart('#');
+    public TwitchIrcClient(string channel) => Channel = channel.Trim().TrimStart('#').Trim().ToLowerInvariant();
 
     public string Channel { get; }
     public bool IsRunning => _thread is { IsAlive: true };
