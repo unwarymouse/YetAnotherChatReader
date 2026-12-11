@@ -282,13 +282,17 @@ public partial class MainWindow : Window
         var nums = new double[4];
         for (int i = 0; i < 4; i++)
         {
-            if (!double.TryParse(parts[i], NumberStyles.Float, CultureInfo.InvariantCulture, out nums[i]))
+            if (!double.TryParse(parts[i], NumberStyles.Float, CultureInfo.InvariantCulture, out nums[i])
+                || !double.IsFinite(nums[i]))
                 return;
         }
+        // Checked before building the Rect: its constructor throws on a
+        // negative size, which would stop the app from starting at all.
+        if (nums[2] < MinWidth || nums[3] < MinHeight) return;
         var bounds = new Rect(nums[0], nums[1], nums[2], nums[3]);
         var screen = new Rect(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop,
             SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight);
-        if (bounds.Width < MinWidth || bounds.Height < MinHeight || !screen.IntersectsWith(bounds)) return;
+        if (!screen.IntersectsWith(bounds)) return;
 
         // A monitor that was removed or made smaller can leave the saved
         // window mostly off screen (only a sliver, or no title bar, to grab):
@@ -380,6 +384,22 @@ public partial class MainWindow : Window
         encoder.Save(stream);
     }
 
+    /// <summary>Render to a PNG for the screenshot switches. A failure is
+    /// logged, not thrown: the caller must still close the window, or the
+    /// automation run would hang with no window to close.</summary>
+    private static void TryRenderWindow(Window window, string path)
+    {
+        try
+        {
+            RenderWindow(window, path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException
+                                       or NotSupportedException)
+        {
+            AppLog.Error($"Screenshot could not be written to {path}", ex);
+        }
+    }
+
     /// <summary>Dev helper for screenshots: sample chat lines and a neutral status bar.</summary>
     public void ShowDemo()
     {
@@ -408,7 +428,7 @@ public partial class MainWindow : Window
         Tabs.SelectedIndex = Math.Clamp(tab, 0, Tabs.Items.Count - 1);
         Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () =>
         {
-            RenderWindow(this, path);
+            TryRenderWindow(this, path);
             Close();
         });
     }
@@ -423,7 +443,7 @@ public partial class MainWindow : Window
             dialog.SelectPage(page);
             dialog.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () =>
             {
-                RenderWindow(dialog, path);
+                TryRenderWindow(dialog, path);
                 dialog.Close();
                 Close();
             });
@@ -461,7 +481,7 @@ public partial class MainWindow : Window
             dialog.Show();
             dialog.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () =>
             {
-                RenderWindow(dialog, path);
+                TryRenderWindow(dialog, path);
                 dialog.Close();
                 Close();
             });

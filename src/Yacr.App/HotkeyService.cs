@@ -48,7 +48,11 @@ internal static class HotkeyText
                 default: return false;
             }
         }
-        return Enum.TryParse(parts[^1], ignoreCase: true, out key) && key != Key.None && !IsModifierKey(key);
+        // Only a key name: Enum.TryParse also takes numbers ("Ctrl+1" would
+        // be Key value 1, i.e. Cancel / Ctrl+Break) and "A,B" flag lists.
+        string name = parts[^1];
+        if (!char.IsAsciiLetter(name[0]) || !name.All(char.IsAsciiLetterOrDigit)) return false;
+        return Enum.TryParse(name, ignoreCase: true, out key) && key != Key.None && !IsModifierKey(key);
     }
 }
 

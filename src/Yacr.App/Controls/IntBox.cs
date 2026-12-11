@@ -114,8 +114,11 @@ public sealed class IntBox : UserControl
     /// not a number puts the current value back.</summary>
     private void CommitTyped()
     {
-        if (long.TryParse(_text.Text, NumberStyles.None, CultureInfo.InvariantCulture, out long n))
+        string typed = _text.Text;
+        if (long.TryParse(typed, NumberStyles.None, CultureInfo.InvariantCulture, out long n))
             Commit((int)Math.Clamp(n, _minimum, _maximum), rewriteText: true);
+        else if (typed.Length > 0 && typed.All(char.IsAsciiDigit))
+            Commit(_maximum, rewriteText: true);    // too many digits even for a long: far above the range
         else
             Commit(_value, rewriteText: true);
     }

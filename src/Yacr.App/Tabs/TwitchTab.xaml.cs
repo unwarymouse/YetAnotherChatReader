@@ -54,8 +54,8 @@ public partial class TwitchTab : UserControl
 
         _twitch = new Source(ChatConnections.Twitch, "", "", services.Twitch, TwitchRow, TwitchStatusRow,
             ChannelBox, ConnectButton, DisconnectButton, StatusLabel, "Enter a Twitch channel name.",
-            text => text.Trim().TrimStart('#').Length > 0,
-            text => "#" + text.Trim().TrimStart('#').ToLowerInvariant());
+            text => text.Trim().TrimStart('#').Trim().Length > 0,
+            text => "#" + text.Trim().TrimStart('#').Trim().ToLowerInvariant());
         _youTube = new Source(ChatConnections.YouTube, "YouTube ", ChatLog.YouTubeTag, services.YouTube,
             YouTubeRow, YouTubeStatusRow, YouTubeBox, YouTubeConnectButton, YouTubeDisconnectButton, YouTubeStatusLabel,
             "Enter a YouTube channel handle such as @name, or paste a channel or video link.",
