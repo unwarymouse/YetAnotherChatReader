@@ -427,8 +427,14 @@ public partial class TwitchTab : UserControl
             : new AddCustomVoiceDialog(_services, speed, volume, key);
         if (Ask(dialog) != true) return;
         var v = dialog.Values;
-        if (v.VoiceName.Length == 0) return;
-        cf.CustomVoices[key] = new CustomVoice(v.VoiceName, v.Speed, v.Volume);
+        // A new entry's name box is editable: save under the name the user
+        // left there (as Chat Settings > Add does), not the clicked nick.
+        if (v.Nick.Length == 0 || v.VoiceName.Length == 0) return;
+        if (v.Nick != key && cf.CustomVoices.ContainsKey(v.Nick) && MessageBox.Show(Window.GetWindow(this),
+                $"{v.Nick} already has a custom voice. Replace it?", "Replace custom voice",
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            return;
+        cf.CustomVoices[v.Nick] = new CustomVoice(v.VoiceName, v.Speed, v.Volume);
         cf.SaveCustomVoices();
         _main.OpenChatSettingsDialog?.RefreshCustomVoices();
     }
