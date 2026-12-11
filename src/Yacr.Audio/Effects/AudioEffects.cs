@@ -227,7 +227,9 @@ public static class AudioEffects
             var y = (float[])x.Clone();
             foreach (var (ms, decay) in taps)
             {
-                int n = (int)(sr * ms / 1000.0);
+                // In double: at pitch-stacked rates (~1.3 MHz) sr * 1900
+                // overflows int and the tap would be silently dropped.
+                int n = (int)((double)sr * ms / 1000.0);
                 if (n <= 0 || n >= y.Length) continue;
                 for (int i = 0; i + n < y.Length; i++) y[i + n] += x[i] * decay;
             }
