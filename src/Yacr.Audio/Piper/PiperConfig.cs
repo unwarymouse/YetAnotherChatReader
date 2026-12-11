@@ -84,7 +84,7 @@ public sealed class PiperConfig
             using var doc = JsonDocument.Parse(File.ReadAllText(jsonPath));
             return doc.RootElement.ValueKind == JsonValueKind.Object ? ReadLanguageName(doc.RootElement) : null;
         }
-        catch (Exception ex) when (ex is JsonException or IOException)
+        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {
             return null;
         }
