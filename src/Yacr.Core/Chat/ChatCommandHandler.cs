@@ -46,17 +46,17 @@ public sealed partial class ChatCommandHandler
     /// this handler acted on (or deliberately swallowed).</summary>
     public bool Handle(string nick, string? text)
     {
-        string stripped = (text ?? "").Trim();
+        string stripped = (text ?? "").PyStrip();
         if (stripped.Length == 0 || !stripped.StartsWith('!')) return false;
 
-        var parts = stripped.Split((char[]?)null, 2, StringSplitOptions.RemoveEmptyEntries);
+        var parts = PyText.Split(stripped, 2);
         string cmd = parts[0].ToLowerInvariant();
 
         if (_filter.VoiceCommandEnabled)
         {
             if (cmd == "!setvoice")
             {
-                HandleSetVoice(nick, parts.Length > 1 ? parts[1].Trim() : "");
+                HandleSetVoice(nick, parts.Length > 1 ? parts[1].PyStrip() : "");
                 return true;
             }
             if (cmd == "!resetvoice")
@@ -97,6 +97,8 @@ public sealed partial class ChatCommandHandler
     /// it saturates, and the caller's clamp brings it into range.</summary>
     private static int? ParseNumber(string token)
     {
+        // int() and float() read any Unicode decimal digit ("\uFF11\uFF15\uFF10").
+        token = PyNumber.ToAsciiDigits(token);
         if (!token.Contains('.'))
         {
             if (!IntegerRegex().IsMatch(token)) return null;
@@ -144,12 +146,12 @@ public sealed partial class ChatCommandHandler
                 tokens.Clear();
             }
         }
-        return (string.Join(" ", tokens).Trim(), speed, volume);
+        return (string.Join(" ", tokens).PyStrip(), speed, volume);
     }
 
     private void HandleSetVoice(string nick, string arg)
     {
-        string key = nick.Trim().ToLowerInvariant();
+        string key = nick.PyStrip().ToLowerInvariant();
         var (name, speed, volume) = ParseSetVoiceArgs(arg);
         if (name.Length == 0)
         {
@@ -201,7 +203,7 @@ public sealed partial class ChatCommandHandler
 
     private void HandleResetVoice(string nick)
     {
-        string key = nick.Trim().ToLowerInvariant();
+        string key = nick.PyStrip().ToLowerInvariant();
         if (!_filter.CustomVoices.Remove(key))
         {
             OnStatus?.Invoke($"!resetvoice from {nick}: no custom voice to remove.", 4000);

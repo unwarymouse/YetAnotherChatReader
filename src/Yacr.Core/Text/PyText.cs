@@ -5,9 +5,24 @@ namespace Yacr.Core.Text;
 /// <c>len()</c> exactly.</summary>
 public static class PyText
 {
+    /// <summary>Python's <c>str.isspace()</c> for one char: .NET's
+    /// whitespace plus the information separators U+001C..U+001F.</summary>
+    public static bool IsSpace(char c) => char.IsWhiteSpace(c) || c is >= '\u001C' and <= '\u001F';
+
+    private static readonly char[] SpaceChars =
+        Enumerable.Range(0, 0x10000).Select(i => (char)i).Where(IsSpace).ToArray();
+
     /// <summary><c>s.split()</c>: split on runs of whitespace, no empties.</summary>
     public static string[] Split(string s) =>
-        s.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        s.Split(SpaceChars, StringSplitOptions.RemoveEmptyEntries);
+
+    /// <summary><c>s.split(maxsplit=n)</c> as parts: at most
+    /// <paramref name="maxParts"/>, the last one holding the rest.</summary>
+    public static string[] Split(string s, int maxParts) =>
+        s.Split(SpaceChars, maxParts, StringSplitOptions.RemoveEmptyEntries);
+
+    /// <summary><c>s.strip()</c>: Python's whitespace, not .NET's.</summary>
+    public static string PyStrip(this string s) => s.Trim(SpaceChars);
 
     /// <summary><c>" ".join(s.split())</c></summary>
     public static string CollapseWhitespace(string s) => string.Join(" ", Split(s));

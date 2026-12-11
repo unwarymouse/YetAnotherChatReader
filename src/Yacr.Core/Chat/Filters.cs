@@ -1,3 +1,5 @@
+using System.Buffers;
+using System.Numerics;
 using System.Text;
 using System.Text.RegularExpressions;
 using Yacr.Core.Text;
@@ -14,14 +16,17 @@ public static partial class Filters
 
     public static readonly char[] EmotePunctChars = EmotePunct.ToCharArray();
 
-    /// <summary>scheme://..., www.host, or bare domain.tld/path.</summary>
-    [GeneratedRegex(
-        @"\b([a-z][a-z0-9+\-.]*://[^\s]+|www\.[^\s]+|[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/[^\s]*)",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    public static partial Regex UrlRegex();
+    // Python's \b, not .NET's: a link typed straight after an emoji's
+    // variation selector or a ZWJ still starts at a word boundary, and
+    // one glued to a fancy-font letter does not. Python's \s also takes
+    // U+001C..U+001F.
+    private static readonly Regex Url = new(
+        PyRegex.NotAfterWord +
+        @"([a-z][a-z0-9+\-.]*://[^\s\x1C-\x1F]+|www\.[^\s\x1C-\x1F]+|[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/[^\s\x1C-\x1F]*)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
-    [GeneratedRegex(@"[^\w\s]")]
-    private static partial Regex NonWordRegex();
+    /// <summary>scheme://..., www.host, or bare domain.tld/path.</summary>
+    public static Regex UrlRegex() => Url;
 
     /// <summary>Built-in profanity list (lowercase).</summary>
     public static readonly HashSet<string> Swears = new(TextTables.Swears, StringComparer.Ordinal);
@@ -32,8 +37,25 @@ public static partial class Filters
 
     /// <summary>Lowercase, drop non-word characters, collapse whitespace:
     /// "Hi!", "hi!!" and "HI " all become "hi".</summary>
-    public static string NormalizeForDedup(string s) =>
-        PyText.CollapseWhitespace(NonWordRegex().Replace(s.ToLowerInvariant(), ""));
+    public static string NormalizeForDedup(string s)
+    {
+        // Python's [^\w\s] by code point: a letter or digit outside the
+        // BMP stays, a combining mark or a lone surrogate goes.
+        string lower = s.ToLowerInvariant();
+        var kept = new StringBuilder(lower.Length);
+        for (int i = 0; i < lower.Length;)
+        {
+            if (Rune.DecodeFromUtf16(lower.AsSpan(i), out var rune, out int used) != OperationStatus.Done)
+            {
+                i += Math.Max(1, used);
+                continue;
+            }
+            if (PyRegex.IsWord(rune) || (rune.IsBmp && PyText.IsSpace((char)rune.Value)))
+                kept.Append(lower, i, used);
+            i += used;
+        }
+        return PyText.CollapseWhitespace(kept.ToString());
+    }
 
     /// <summary>True when any word repeats <paramref name="threshold"/>+
     /// times in a row (case-insensitive, edge punctuation ignored).</summary>
@@ -83,9 +105,13 @@ public static partial class Filters
             {
                 int dash = range.IndexOf('-');
                 if (dash < 0) continue;
-                if (!int.TryParse(range[..dash], out int start) || !int.TryParse(range[(dash + 1)..], out int end))
+                // Python's int(): no size limit, so an end past int.MaxValue
+                // still clears to the end of the message.
+                if (!PyNumber.TryInt(range[..dash], out var start) || !PyNumber.TryInt(range[(dash + 1)..], out var end))
                     continue;
-                for (int i = Math.Max(0, start); i < Math.Min(end + 1, chars.Count); i++)
+                int first = (int)BigInteger.Clamp(start, 0, chars.Count);
+                int stop = (int)BigInteger.Clamp(end + 1, 0, chars.Count);
+                for (int i = first; i < stop; i++)
                     chars[i] = "";
             }
         }

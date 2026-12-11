@@ -1,4 +1,5 @@
 using Yacr.Core.Settings;
+using Yacr.Core.Text;
 
 namespace Yacr.Core.Chat;
 
@@ -57,19 +58,17 @@ public sealed class IntroStingersController
         if (!string.IsNullOrEmpty(nick)) _seen.Add(nick.Trim().ToLowerInvariant());
     }
 
-    /// <summary>Fill <c>{nick}</c> (as typed), <c>{Nick}</c> (first
-    /// letter capital, rest lower) and <c>{NICK}</c> (upper case).</summary>
+    /// <summary>Fill <c>{nick}</c> (as typed), <c>{Nick}</c> (Python's
+    /// <c>capitalize()</c>: first letter titlecase, rest lower) and
+    /// <c>{NICK}</c> (Python's <c>upper()</c>).</summary>
     public static string FormatTtsTemplate(string? template, string nick)
     {
         if (string.IsNullOrEmpty(template)) return "";
         nick = nick.TrimStart('@');                   // a YouTube "@handle" is said without the "@"
-        string capitalized = nick.Length == 0
-            ? nick
-            : char.ToUpperInvariant(nick[0]) + nick[1..].ToLowerInvariant();
         return template
             .Replace("{nick}", nick)
-            .Replace("{Nick}", capitalized)
-            .Replace("{NICK}", nick.ToUpperInvariant());
+            .Replace("{Nick}", PyCase.Capitalize(nick))
+            .Replace("{NICK}", PyCase.Upper(nick));
     }
 
     /// <summary>Add an entry; false for a bad kind, blank fields or a

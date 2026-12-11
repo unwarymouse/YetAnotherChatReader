@@ -64,8 +64,18 @@ public static class EmojiStripper
         if (text.Length == 0) return text;
         var table = Data.Value;
 
+        // Code points as Python sees them: a lone surrogate stays itself
+        // (EnumerateRunes would turn it into U+FFFD).
         var s = new List<int>(text.Length);
-        foreach (var rune in text.EnumerateRunes()) s.Add(rune.Value);
+        for (int k = 0; k < text.Length; k++)
+        {
+            if (char.IsHighSurrogate(text[k]) && k + 1 < text.Length && char.IsLowSurrogate(text[k + 1]))
+            {
+                s.Add(char.ConvertToUtf32(text[k], text[k + 1]));
+                k++;
+            }
+            else s.Add(text[k]);
+        }
         int length = s.Count;
 
         var output = new StringBuilder(text.Length);
@@ -76,7 +86,12 @@ public static class EmojiStripper
         string TokenText((int Start, int Len, bool IsEmoji) token)
         {
             var sb = new StringBuilder(token.Len * 2);
-            for (int k = 0; k < token.Len; k++) sb.Append(char.ConvertFromUtf32(s[token.Start + k]));
+            for (int k = 0; k < token.Len; k++)
+            {
+                int cp = s[token.Start + k];
+                if (cp is >= 0xD800 and <= 0xDFFF) sb.Append((char)cp);
+                else sb.Append(char.ConvertFromUtf32(cp));
+            }
             return sb.ToString();
         }
 

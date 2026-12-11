@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Yacr.Core.Settings;
 using Yacr.Core.Soundbites;
+using Yacr.Core.Text;
 
 namespace Yacr.Core.Chat;
 
@@ -91,21 +92,29 @@ public static class ChatSettingsIo
     private static string? AsString(JsonNode? node) =>
         node is JsonValue && node.GetValueKind() == JsonValueKind.String ? JsonText.GetString(node) : null;
 
-    /// <summary>Python's <c>int(x)</c> for a JSON number or numeric string.</summary>
+    /// <summary>Python's <c>int(x)</c> for a JSON number (truncated), a
+    /// string <c>int()</c> accepts ("1.0" is not one) or true/false.</summary>
     private static int AsInt(JsonNode? node, int fallback)
     {
         if (node is not JsonValue) return fallback;
-        string raw = node.GetValueKind() switch
+        switch (node.GetValueKind())
         {
-            JsonValueKind.Number => node.ToJsonString(),
-            JsonValueKind.String => JsonText.GetString(node).Trim(),
-            _ => "",
-        };
-        if (double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var d)
-            && (node.GetValueKind() == JsonValueKind.Number || d == Math.Floor(d))
-            && d is >= int.MinValue and <= int.MaxValue)
-            return (int)d;
-        return fallback;
+            case JsonValueKind.Number:
+                if (double.TryParse(node.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var d)
+                    && d is >= int.MinValue and <= int.MaxValue)
+                    return (int)d;
+                return fallback;
+            case JsonValueKind.String:
+                return PyNumber.TryInt(JsonText.GetString(node), out var n) && n >= int.MinValue && n <= int.MaxValue
+                    ? (int)n
+                    : fallback;
+            case JsonValueKind.True:
+                return 1;
+            case JsonValueKind.False:
+                return 0;
+            default:
+                return fallback;
+        }
     }
 
     public static List<string> LoadStringList(this SettingsStore settings, string key)

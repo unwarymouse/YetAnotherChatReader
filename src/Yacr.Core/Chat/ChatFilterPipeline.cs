@@ -18,6 +18,15 @@ public sealed class ChatFilterPipeline
 {
     private const int RecentCapacity = 20;
 
+    /// <summary>Highest word limit (the Filters page's range).</summary>
+    public const int WordLimitMax = 9999;
+
+    /// <summary>Highest word character limit (the Filters page's range).</summary>
+    public const int WordCharLimitMax = 999;
+
+    /// <summary>Highest first-time-chatter message count (the Other page's range).</summary>
+    public const int MinMessageCountMax = 9999;
+
     private readonly SettingsStore _settings;
     private readonly Func<double> _now;
     private readonly Queue<string> _recentSpoken = new();
@@ -29,7 +38,29 @@ public sealed class ChatFilterPipeline
         _settings = settings;
         _now = now ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() / 1000.0);
         ReloadFromSettings();
+        WarmUpTextRegexes();
     }
+
+    private static readonly Lazy<Task> TextWarmUp = new(() => Task.Run(() =>
+    {
+        try
+        {
+            // Builds and compiles the Python-semantics regexes (PyRegex)
+            // so the first chat message is not held up by it.
+            Filters.UrlRegex().IsMatch("x");
+            Filters.NormalizeForDedup("x");
+            TextNormalizer.Normalize("Gta V 1st 1,000 gg");
+            Autocorrect.Apply("teh");
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn($"Text filter warm-up failed: {ex.Message}");
+        }
+    }));
+
+    /// <summary>Start (once per process) building the text regexes on a
+    /// worker thread; the returned task ends when they are ready.</summary>
+    public static Task WarmUpTextRegexes() => TextWarmUp.Value;
 
     // ---- Flags ------------------------------------------------------------
 
@@ -101,9 +132,11 @@ public sealed class ChatFilterPipeline
         InferVoiceMood = s.GetBool("chat_infer_voice_mood", false);
         VoiceCommandEnabled = s.GetBool("chat_voice_command_enabled", false);
 
-        WordLimit = Math.Max(1, s.GetInt("chat_word_limit", 35));
-        WordCharLimit = Math.Max(0, s.GetInt("chat_word_char_limit", 15));
-        MinMessageCount = Math.Max(0, s.GetInt("chat_min_message_count", 0));
+        // Kept to the ranges the settings pages allow, so a hand-edited or
+        // imported value is not used while the page shows its cap.
+        WordLimit = Math.Clamp(s.GetInt("chat_word_limit", 35), 1, WordLimitMax);
+        WordCharLimit = Math.Clamp(s.GetInt("chat_word_char_limit", 15), 0, WordCharLimitMax);
+        MinMessageCount = Math.Clamp(s.GetInt("chat_min_message_count", 0), 0, MinMessageCountMax);
 
         BlockedWords = s.LoadStringList("chat_blocked_words");
         Replacements = s.LoadPairs("chat_replacements");
@@ -145,19 +178,19 @@ public sealed class ChatFilterPipeline
 
     public void SetWordLimit(int n)
     {
-        WordLimit = Math.Max(1, n);
+        WordLimit = Math.Clamp(n, 1, WordLimitMax);
         _settings.SetInt("chat_word_limit", WordLimit);
     }
 
     public void SetWordCharLimit(int n)
     {
-        WordCharLimit = Math.Max(0, n);
+        WordCharLimit = Math.Clamp(n, 0, WordCharLimitMax);
         _settings.SetInt("chat_word_char_limit", WordCharLimit);
     }
 
     public void SetMinMessageCount(int n)
     {
-        MinMessageCount = Math.Max(0, n);
+        MinMessageCount = Math.Clamp(n, 0, MinMessageCountMax);
         _settings.SetInt("chat_min_message_count", MinMessageCount);
     }
 

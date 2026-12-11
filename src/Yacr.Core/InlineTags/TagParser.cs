@@ -1,3 +1,5 @@
+using Yacr.Core.Text;
+
 namespace Yacr.Core.InlineTags;
 
 /// <summary>Splits a chat message into text and tag segments (port of
@@ -16,12 +18,12 @@ public static class TagParser
     {
         if (captured.StartsWith('/'))
         {
-            string name = captured[1..].Trim();
+            string name = captured[1..].PyStrip();
             if (name.Length == 0) return null;
             int colon = name.IndexOf(':');
             if (colon >= 0)
             {
-                name = name[..colon].Trim();
+                name = name[..colon].PyStrip();
                 if (name.Length == 0) return null;
             }
             return new ClosePart(name);
@@ -30,8 +32,8 @@ public static class TagParser
         int sep = captured.IndexOf(':');
         if (sep >= 0)
         {
-            string name = captured[..sep].Trim();
-            string value = captured[(sep + 1)..].Trim();
+            string name = captured[..sep].PyStrip();
+            string value = captured[(sep + 1)..].PyStrip();
             return name.Length == 0 ? null : new DirectivePart(name, value);
         }
 
@@ -51,7 +53,7 @@ public static class TagParser
         foreach (var raw in captured.Split(','))
         {
             if (parts.Count >= MaxSubDirectivesPerTag) break;
-            string piece = raw.Trim();
+            string piece = raw.PyStrip();
             if (piece.Length == 0) continue;
             if (ClassifySingle(piece) is { } part) parts.Add(part);
         }
@@ -81,7 +83,7 @@ public static class TagParser
                 capHit = true;
                 break;
             }
-            string captured = m.Groups[1].Value.Trim();
+            string captured = m.Groups[1].Value.PyStrip();
             if (captured.Length == 0) continue;
             var subTags = ClassifyTag(captured);
             if (subTags.Count == 0) continue;
