@@ -270,7 +270,7 @@ public partial class MainWindow : Window
     {
         if (_statusLog is { IsVisible: true })
         {
-            _statusLog.Activate();
+            _statusLog.BringToFront();
             return;
         }
         _statusLog = new StatusLogDialog(_services.StatusHistory) { Owner = this };

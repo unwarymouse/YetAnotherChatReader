@@ -95,8 +95,23 @@ public sealed class MarkdownRenderer
             Margin = new Thickness(0, 8, 0, 8),
         }),
         MdTable table => TableOf(table),
+        HtmlBlock { Type: HtmlBlockType.Comment } => null,
+        // Raw HTML is not rendered: show it as typed, like inline HTML, so
+        // the text of e.g. a <details> block does not silently vanish.
+        HtmlBlock html => Typed(html),
         _ => null,
     };
+
+    private Paragraph Typed(HtmlBlock block)
+    {
+        var paragraph = new Paragraph { Margin = new Thickness(0, 0, 0, _tight > 0 ? 3 : 10) };
+        for (int i = 0; i < block.Lines.Count; i++)
+        {
+            if (i > 0) paragraph.Inlines.Add(new LineBreak());
+            paragraph.Inlines.Add(new Run(block.Lines.Lines[i].Slice.ToString()));
+        }
+        return paragraph;
+    }
 
     private Paragraph Heading(HeadingBlock heading)
     {

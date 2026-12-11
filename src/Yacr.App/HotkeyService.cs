@@ -20,6 +20,12 @@ internal static class HotkeyText
             or Key.Pause or Key.Scroll
             or Key.MediaNextTrack or Key.MediaPreviousTrack or Key.MediaPlayPause or Key.MediaStop;
 
+    /// <summary>The rule the capture box applies: a key that types
+    /// something needs Ctrl, Alt or Win, or it could no longer be typed
+    /// anywhere. Only standalone keys may go without (or with just Shift).</summary>
+    public static bool IsAllowedCombination(ModifierKeys modifiers, Key key) =>
+        (modifiers & ~ModifierKeys.Shift) != ModifierKeys.None || IsStandaloneKey(key);
+
     public static string Format(ModifierKeys modifiers, Key key)
     {
         var parts = new List<string>();
@@ -52,7 +58,10 @@ internal static class HotkeyText
         // be Key value 1, i.e. Cancel / Ctrl+Break) and "A,B" flag lists.
         string name = parts[^1];
         if (!char.IsAsciiLetter(name[0]) || !name.All(char.IsAsciiLetterOrDigit)) return false;
-        return Enum.TryParse(name, ignoreCase: true, out key) && key != Key.None && !IsModifierKey(key);
+        // Imported or hand-edited settings get the capture box's rule too:
+        // a bare "A" would take that letter from every program.
+        return Enum.TryParse(name, ignoreCase: true, out key) && key != Key.None && !IsModifierKey(key)
+            && IsAllowedCombination(modifiers, key);
     }
 }
 
@@ -107,7 +116,7 @@ internal sealed class HotkeyService : IDisposable
         }
         if (!HotkeyText.TryParse(text, out var modifiers, out var key))
         {
-            error = "unrecognized key";
+            error = "unrecognized key, or a key that types text without Ctrl, Alt or Win";
             return false;
         }
         uint mods = ModNoRepeat;

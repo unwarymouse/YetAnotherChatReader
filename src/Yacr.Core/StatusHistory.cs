@@ -21,13 +21,29 @@ public sealed class StatusHistory
     {
         if (string.IsNullOrEmpty(message)) return;
         var ts = DateTime.Now.ToString("HH':'mm':'ss");
+        Action<string, string>? handlers;
         lock (_gate)
         {
             _items.Add((ts, message));
             if (_items.Count > MaxHistory)
                 _items.RemoveRange(0, _items.Count - MaxHistory);
+            // Taken with the item, so a Subscribe either sees the item in
+            // its snapshot or gets this notification, never both or neither.
+            handlers = NewMessage;
         }
-        NewMessage?.Invoke(ts, message);
+        handlers?.Invoke(ts, message);
+    }
+
+    /// <summary>Subscribe <paramref name="handler"/> to <see cref="NewMessage"/>
+    /// and return the items so far, as one step: each message is either in
+    /// the returned list or passed to the handler, exactly once.</summary>
+    public IReadOnlyList<(string Timestamp, string Message)> Subscribe(Action<string, string> handler)
+    {
+        lock (_gate)
+        {
+            NewMessage += handler;
+            return _items.ToList();
+        }
     }
 
     public void Clear()

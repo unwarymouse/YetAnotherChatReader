@@ -48,7 +48,7 @@ public sealed class HotkeyBox : TextBox
         }
         // A key that types something needs Ctrl, Alt or Win, or it could no
         // longer be typed anywhere.
-        if ((modifiers & ~ModifierKeys.Shift) == ModifierKeys.None && !Yacr.App.HotkeyText.IsStandaloneKey(key))
+        if (!Yacr.App.HotkeyText.IsAllowedCombination(modifiers, key))
             return;
         string text = Yacr.App.HotkeyText.Format(modifiers, key);
         if (text == Text) return;
