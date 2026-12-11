@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using Yacr.Core.Chat;
 
 namespace Yacr.Core.YouTube;
 
@@ -73,7 +74,7 @@ public static class YouTubeChatParser
     private static string Str(JsonElement owner, string name) =>
         owner.ValueKind == JsonValueKind.Object && owner.TryGetProperty(name, out var value)
         && value.ValueKind == JsonValueKind.String
-            ? value.GetString() ?? ""
+            ? JsonText.GetString(value)
             : "";
 
     /// <summary>The token for the next request, from
@@ -112,7 +113,7 @@ public static class YouTubeChatParser
         if (all.TryGetProperty("selected", out var selected) && selected.ValueKind == JsonValueKind.True) return null;
         return TryGet(all, out var token, "continuation", "reloadContinuationData", "continuation")
                && token.ValueKind == JsonValueKind.String
-            ? token.GetString()
+            ? JsonText.GetString(token)
             : null;
     }
 
@@ -178,7 +179,7 @@ public static class YouTubeChatParser
 
             if (run.TryGetProperty("text", out var t) && t.ValueKind == JsonValueKind.String)
             {
-                string s = t.GetString() ?? "";
+                string s = JsonText.GetString(t);
                 if (s.Length == 0) continue;
                 if (afterEmoji && !char.IsWhiteSpace(s[0])) Append(" ");
                 Append(s);
@@ -198,7 +199,7 @@ public static class YouTubeChatParser
             string shortcut = emoji.TryGetProperty("shortcuts", out var shortcuts)
                               && shortcuts.ValueKind == JsonValueKind.Array && shortcuts.GetArrayLength() > 0
                               && shortcuts[0].ValueKind == JsonValueKind.String
-                ? shortcuts[0].GetString() ?? ""
+                ? JsonText.GetString(shortcuts[0])
                 : "";
             if (shortcut.Length == 0) continue;
 

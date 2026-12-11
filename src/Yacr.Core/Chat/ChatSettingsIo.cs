@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Yacr.Core.Settings;
@@ -7,8 +8,80 @@ using Yacr.Core.Soundbites;
 namespace Yacr.Core.Chat;
 
 /// <summary>A chatter's own voice. <see cref="VoiceName"/> is a
-/// <c>kind:id</c> voice id; speed is the 50-200 slider value, volume 1-100.</summary>
+/// <c>kind:id</c> voice id; speed is the 50-200 slider value, volume 1-200
+/// (the editor's range; chatters' own !setvoice stops at 100).</summary>
 public sealed record CustomVoice(string VoiceName, int Speed, int Volume);
+
+/// <summary>Reads JSON strings that System.Text.Json refuses to turn
+/// into .NET strings. An escaped lone surrogate (<c>"\ud83d"</c> with no
+/// partner) is valid JSON, and Python reads it, but
+/// <see cref="JsonElement.GetString"/> throws InvalidOperationException
+/// on it, which is not the JsonException callers expect from bad input.</summary>
+internal static class JsonText
+{
+    /// <summary>The string value of <paramref name="element"/> (which must
+    /// be a JSON string), with any lone surrogate replaced by U+FFFD, as
+    /// a UTF-8 decoder and the settings writer both do.</summary>
+    public static string GetString(JsonElement element)
+    {
+        try
+        {
+            return element.GetString() ?? "";
+        }
+        catch (InvalidOperationException) when (element.ValueKind == JsonValueKind.String)
+        {
+            return Unescape(element.GetRawText());
+        }
+    }
+
+    /// <summary>The string value of a <see cref="JsonValue"/> holding a string.</summary>
+    public static string GetString(JsonNode node)
+    {
+        try
+        {
+            return node.GetValue<string>();
+        }
+        catch (InvalidOperationException) when (node is JsonValue value && value.TryGetValue(out JsonElement element))
+        {
+            return GetString(element);
+        }
+    }
+
+    /// <summary>Decode an already-validated JSON string token (quotes included).</summary>
+    private static string Unescape(string raw)
+    {
+        var sb = new StringBuilder(raw.Length);
+        for (int i = 1; i < raw.Length - 1; i++)
+        {
+            char c = raw[i];
+            if (c != '\\')
+            {
+                sb.Append(c);
+                continue;
+            }
+            char e = raw[++i];
+            switch (e)
+            {
+                case 'b': sb.Append('\b'); break;
+                case 'f': sb.Append('\f'); break;
+                case 'n': sb.Append('\n'); break;
+                case 'r': sb.Append('\r'); break;
+                case 't': sb.Append('\t'); break;
+                case 'u':
+                    sb.Append((char)int.Parse(raw.AsSpan(i + 1, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture));
+                    i += 4;
+                    break;
+                default: sb.Append(e); break;   // \" \\ \/
+            }
+        }
+        for (int i = 0; i < sb.Length; i++)
+        {
+            if (char.IsHighSurrogate(sb[i]) && i + 1 < sb.Length && char.IsLowSurrogate(sb[i + 1])) i++;
+            else if (char.IsSurrogate(sb[i])) sb[i] = '�';
+        }
+        return sb.ToString();
+    }
+}
 
 /// <summary>Typed readers/writers for the chat lists kept in settings.
 /// Readers drop malformed entries instead of failing, so a partly
@@ -16,7 +89,7 @@ public sealed record CustomVoice(string VoiceName, int Speed, int Volume);
 public static class ChatSettingsIo
 {
     private static string? AsString(JsonNode? node) =>
-        node is JsonValue && node.GetValueKind() == JsonValueKind.String ? node.GetValue<string>() : null;
+        node is JsonValue && node.GetValueKind() == JsonValueKind.String ? JsonText.GetString(node) : null;
 
     /// <summary>Python's <c>int(x)</c> for a JSON number or numeric string.</summary>
     private static int AsInt(JsonNode? node, int fallback)
@@ -25,7 +98,7 @@ public static class ChatSettingsIo
         string raw = node.GetValueKind() switch
         {
             JsonValueKind.Number => node.ToJsonString(),
-            JsonValueKind.String => node.GetValue<string>().Trim(),
+            JsonValueKind.String => JsonText.GetString(node).Trim(),
             _ => "",
         };
         if (double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var d)
@@ -129,7 +202,7 @@ public static class ChatSettingsIo
                 string raw = value.GetValueKind() switch
                 {
                     JsonValueKind.Number => value.ToJsonString(),
-                    JsonValueKind.String => value.GetValue<string>(),
+                    JsonValueKind.String => JsonText.GetString(value),
                     _ => "",
                 };
                 if (double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out var expiry)
