@@ -114,9 +114,13 @@ foreach ($folder in 'voices', 'soundbites', 'music') {
     Copy-Item (Join-Path $root "$folder\README.txt") (Join-Path $stage $folder)
 }
 if ($WithVoices -and -not $NoVoices) {
-    foreach ($onnx in Get-ChildItem (Join-Path $root 'voices') -Filter '*.onnx' -File) {
+    # The app finds voices in subfolders of voices\ too: keep the layout.
+    $voicesRoot = Join-Path $root 'voices'
+    foreach ($onnx in Get-ChildItem -LiteralPath $voicesRoot -Filter '*.onnx' -File -Recurse) {
+        $target = Join-Path (Join-Path $stage 'voices') $onnx.DirectoryName.Substring($voicesRoot.Length).TrimStart('\')
+        New-Item -ItemType Directory -Force $target | Out-Null
         foreach ($file in $onnx.FullName, "$($onnx.FullName).json", ($onnx.FullName -replace '\.onnx$', '.MODEL_CARD')) {
-            if (Test-Path $file) { Copy-Item $file (Join-Path $stage 'voices') }
+            if (Test-Path -LiteralPath $file) { Copy-Item -LiteralPath $file $target }
         }
     }
 }

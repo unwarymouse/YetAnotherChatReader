@@ -150,6 +150,11 @@ public partial class MainWindow : Window
     /// saying why) when the file cannot be read.</summary>
     public bool ImportSettingsFile(string path, bool showErrors = true)
     {
+        // The sliders are only written on save, close or a timer, and the
+        // reload below puts every slider back to the stored value: a file
+        // without "speed" (keys not in it are left alone) would otherwise
+        // undo the user's unsaved slider moves.
+        SaveAll(announce: false);
         try
         {
             _services.Settings.ImportJson(File.ReadAllText(path));

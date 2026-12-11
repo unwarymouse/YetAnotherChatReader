@@ -55,6 +55,22 @@ public sealed class ChatSettingsDialog : Window
         _pages.Add(ChatSettingsPages.Mute(this));
         _pages.Add(ChatSettingsPages.Other(this));
 
+        // The form pages do not fit a smaller window (Other is over 500
+        // pixels tall; the minimum size leaves about 300, and its longest
+        // rows are wider than the minimum width): let them scroll instead
+        // of cutting off their last rows, the skip hotkey among them. The
+        // list pages already shrink their lists.
+        for (int i = 0; i < _pages.Count; i++)
+        {
+            if (_pages[i] is StackPanel form)
+                _pages[i] = new ScrollViewer
+                {
+                    Content = form,
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                };
+        }
+
         foreach (var name in SectionNames)
             _sidebar.Items.Add(new ListBoxItem { Content = name, Padding = new Thickness(12, 8, 12, 8) });
         _sidebar.SelectionChanged += (_, _) =>
