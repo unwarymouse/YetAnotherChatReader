@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,6 +19,7 @@ public sealed class IntBox : UserControl
     private int _value;
     private bool _updating;
     private readonly TextBox _text = new();
+    private Window? _window;
 
     public IntBox(int minimum, int maximum, int value)
     {
@@ -62,6 +64,16 @@ public sealed class IntBox : UserControl
                 Commit(n, rewriteText: false);
         };
         _text.LostFocus += (_, _) => CommitTyped();
+        // Closing the window (Esc, OK by keyboard, the X) does not move
+        // focus, so LostFocus never runs: without this a half-typed "50" in
+        // a 1-30 box would stay at the "5" applied on the way.
+        Loaded += (_, _) =>
+        {
+            DetachWindow();
+            _window = Window.GetWindow(this);
+            if (_window != null) _window.Closing += OnWindowClosing;
+        };
+        Unloaded += (_, _) => DetachWindow();
         _text.PreviewKeyDown += (_, e) =>
         {
             if (e.Key == Key.Up) { Step(+1); e.Handled = true; }
@@ -75,6 +87,14 @@ public sealed class IntBox : UserControl
             Step(e.Delta > 0 ? +1 : -1);
             e.Handled = true;
         };
+    }
+
+    private void OnWindowClosing(object? sender, CancelEventArgs e) => CommitTyped();
+
+    private void DetachWindow()
+    {
+        if (_window != null) _window.Closing -= OnWindowClosing;
+        _window = null;
     }
 
     private RepeatButton Arrow(string glyph, string tip, int direction)
@@ -114,8 +134,11 @@ public sealed class IntBox : UserControl
     /// not a number puts the current value back.</summary>
     private void CommitTyped()
     {
-        if (long.TryParse(_text.Text, NumberStyles.None, CultureInfo.InvariantCulture, out long n))
+        string typed = _text.Text;
+        if (long.TryParse(typed, NumberStyles.None, CultureInfo.InvariantCulture, out long n))
             Commit((int)Math.Clamp(n, _minimum, _maximum), rewriteText: true);
+        else if (typed.Length > 0 && typed.All(char.IsAsciiDigit))
+            Commit(_maximum, rewriteText: true);    // too many digits even for a long: far above the range
         else
             Commit(_value, rewriteText: true);
     }
