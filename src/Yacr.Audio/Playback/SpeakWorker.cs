@@ -367,9 +367,12 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
 
     private const float LimiterKnee = 0.8f;
 
-    /// <summary>Linear up to the knee, then eased towards (never past) full scale.</summary>
+    /// <summary>Linear up to the knee, then eased towards (never past) full
+    /// scale. A NaN sample (a damaged float WAV) becomes silence:
+    /// <see cref="Math.Sign(float)"/> throws on NaN and would fail the item.</summary>
     internal static float SoftLimit(float x)
     {
+        if (float.IsNaN(x)) return 0f;
         float a = Math.Abs(x);
         if (a <= LimiterKnee) return x;
         float over = (a - LimiterKnee) / (1f - LimiterKnee);
