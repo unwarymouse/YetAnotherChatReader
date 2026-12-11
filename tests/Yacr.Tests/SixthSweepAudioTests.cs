@@ -43,9 +43,11 @@ public class SixthSweepAudioTests
         renderer.Start();
 
         mixer.SetMusic(new AudioClip(music, MusicMixer.TargetSampleRate), 1.0);
-        // A few blocks after SetMusic returned, too.
+        // A few blocks after SetMusic returned, too (waited for, not slept
+        // for: a busy run can keep the renderer off the CPU for 50 ms).
         var after = new float[MusicMixer.BlockSize * 2];
-        Thread.Sleep(50);
+        int atReturn = Volatile.Read(ref blocksWithMusic);
+        Assert.True(TestDirs.WaitFor(() => Volatile.Read(ref blocksWithMusic) >= atReturn + 3, 10_000));
         done.Set();
         renderer.Join();
         mixer.Render(after, MusicMixer.BlockSize);

@@ -5,8 +5,9 @@ namespace Yacr.Tests;
 
 public class SettingsStoreTests
 {
+    // The settings file's folder does not exist yet: saving creates it.
     private static string NewPath() =>
-        Path.Combine(Path.GetTempPath(), "yacr_" + Guid.NewGuid().ToString("N"), "settings.json");
+        Path.Combine(TestDirs.NewTempDir(), "sub", "settings.json");
 
     [Fact]
     public void Missing_file_returns_defaults()

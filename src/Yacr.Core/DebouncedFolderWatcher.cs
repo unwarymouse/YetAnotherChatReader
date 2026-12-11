@@ -12,6 +12,8 @@ public sealed class DebouncedFolderWatcher : IDisposable
     private readonly object _gate = new();
     private readonly Timer _timer;
     private readonly HashSet<FileSystemWatcher> _rearming = new();   // one retry loop each
+    private readonly HashSet<FileSystemWatcher> _enabling = new();   // inside TryEnable
+    private readonly HashSet<FileSystemWatcher> _enableFailed = new();
     private bool _disposed;
 
     public DebouncedFolderWatcher(int debounceMs = 500)
@@ -44,11 +46,22 @@ public sealed class DebouncedFolderWatcher : IDisposable
         // missed, so report one, and start watching again.
         watcher.Error += (_, e) =>
         {
+            lock (_gate)
+            {
+                // Raised from inside our own EnableRaisingEvents = true (a
+                // drive that cannot report changes fails at once, on this
+                // thread): TryEnable reports it. Turning the watcher back on
+                // from here would fail again and recurse without end.
+                if (_enabling.Contains(watcher))
+                {
+                    _enableFailed.Add(watcher);
+                    return;
+                }
+            }
             AppLog.Warn($"Folder watch interrupted for {dir}: {e.GetException().Message}");
             Touch(dir);
             Rearm(watcher, dir);
         };
-        watcher.EnableRaisingEvents = true;
         lock (_gate)
         {
             if (_disposed)
@@ -56,12 +69,44 @@ public sealed class DebouncedFolderWatcher : IDisposable
                 watcher.Dispose();
                 return;
             }
+            bool enabled;
+            try
+            {
+                enabled = TryEnable(watcher);
+            }
+            catch
+            {
+                watcher.Dispose();
+                throw;
+            }
             _watchers.Add(watcher);
+            if (enabled) return;
+            AppLog.Warn($"Folder {dir} cannot be watched for changes; trying again every few seconds.");
+            _rearming.Add(watcher);
         }
+        ScheduleRearm(watcher, dir);
+    }
+
+    /// <summary>Turn <paramref name="watcher"/> on; false (and left off)
+    /// when its Error event fired inside the call. Call under the gate.</summary>
+    private bool TryEnable(FileSystemWatcher watcher)
+    {
+        _enabling.Add(watcher);
+        try
+        {
+            watcher.EnableRaisingEvents = true;
+        }
+        finally
+        {
+            _enabling.Remove(watcher);
+        }
+        if (!_enableFailed.Remove(watcher)) return true;
+        watcher.EnableRaisingEvents = false;
+        return false;
     }
 
     /// <summary>Turn a failed watcher back on, trying again every few
-    /// seconds while its folder is missing. The folder is reported changed
+    /// seconds while its folder is missing or cannot be watched. The folder is reported changed
     /// once more when it comes back.</summary>
     private void Rearm(FileSystemWatcher watcher, string dir, bool retrying = false)
     {
@@ -72,9 +117,8 @@ public sealed class DebouncedFolderWatcher : IDisposable
             try
             {
                 watcher.EnableRaisingEvents = false;
-                if (Directory.Exists(dir))
+                if (Directory.Exists(dir) && TryEnable(watcher))
                 {
-                    watcher.EnableRaisingEvents = true;
                     _rearming.Remove(watcher);
                     if (retrying) Touch(dir);
                     return;
@@ -86,8 +130,11 @@ public sealed class DebouncedFolderWatcher : IDisposable
             }
             _rearming.Add(watcher);
         }
-        _ = Task.Delay(RearmRetryMs).ContinueWith(_ => Rearm(watcher, dir, retrying: true), TaskScheduler.Default);
+        ScheduleRearm(watcher, dir);
     }
+
+    private void ScheduleRearm(FileSystemWatcher watcher, string dir) =>
+        _ = Task.Delay(RearmRetryMs).ContinueWith(_ => Rearm(watcher, dir, retrying: true), TaskScheduler.Default);
 
     private const int RearmRetryMs = 5000;
 
