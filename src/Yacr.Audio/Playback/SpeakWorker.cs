@@ -74,17 +74,29 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
     {
         int seq;
         SpeakItem? evicted = null;
+        bool wasCancelled = false;
         lock (_gate)
         {
             seq = _nextSeq++;
             if (_queue.Count >= MaxQueueSize)
             {
-                // Drop the oldest speech or sound. Music controls are kept:
-                // they are cheap, and dropping a clear would cut the music
-                // under the rest of its message.
+                static bool IsMusicControl(SpeakItem item) => item is MusicSetItem or MusicClearItem or MusicStateItem;
+
+                // A cancelled item waiting to be skipped goes first: nothing
+                // is lost, and a wanted item must not make way for it.
                 var node = _queue.First;
-                while (node != null && node.Value is MusicSetItem or MusicClearItem or MusicStateItem) node = node.Next;
-                node ??= _queue.First!;
+                while (node != null && (IsMusicControl(node.Value) || !_cancelSeqs.Contains(node.Value.Seq)))
+                    node = node.Next;
+                wasCancelled = node != null;
+                // Otherwise drop the oldest speech or sound. Music controls
+                // are kept: they are cheap, and dropping a clear would cut
+                // the music under the rest of its message.
+                if (node is null)
+                {
+                    node = _queue.First;
+                    while (node != null && IsMusicControl(node.Value)) node = node.Next;
+                    node ??= _queue.First!;
+                }
                 evicted = node.Value;
                 _queue.Remove(node);
             }
@@ -93,7 +105,7 @@ public sealed class SpeakWorker : ISpeechQueue, IDisposable
         }
         if (evicted != null)
         {
-            Dropped?.Invoke(1);
+            if (!wasCancelled) Dropped?.Invoke(1);
             FinishSkipped(evicted, clearCurrent: false);
         }
         return seq;

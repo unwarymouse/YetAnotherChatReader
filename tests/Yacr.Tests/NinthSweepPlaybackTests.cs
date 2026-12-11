@@ -1,0 +1,150 @@
+using Xunit;
+using Yacr.Audio.Chat;
+using Yacr.Audio.Playback;
+using Yacr.Core;
+using Yacr.Core.Chat;
+using Yacr.Core.Settings;
+using Yacr.Core.Twitch;
+using Yacr.Core.Voices;
+
+namespace Yacr.Tests;
+
+/// <summary>Regression tests for bugs found in the ninth review sweep
+/// (playback, chat speaking and music).</summary>
+public class NinthSweepPlaybackTests
+{
+    private sealed class GatedOutput : IAudioOutput
+    {
+        public readonly ManualResetEventSlim Gate = new(true);
+        public int Plays;
+
+        public void Play(AudioClip clip, Action? onStarted = null)
+        {
+            Interlocked.Increment(ref Plays);
+            onStarted?.Invoke();
+            Gate.Wait(10_000);
+        }
+
+        public void Stop() => Gate.Set();
+    }
+
+    private sealed class ChatRig : IDisposable
+    {
+        public readonly SettingsStore Settings = new(Path.Combine(TestDirs.NewTempDir(), "settings.json"));
+        public readonly FakeEngine Engine = new("fake", "[Fake]");
+        public readonly GatedOutput Output = new();
+        public readonly List<string> Synthesized = new();
+        public readonly TwitchChatController Twitch;
+        public readonly SpeakWorker Worker;
+        public readonly ChatCoordinator Chat;
+
+        public ChatRig()
+        {
+            Engine.VoicesToReturn.Add(new VoiceInfo("fake", "v1", "[Fake] Voice 1"));
+            Engine.OnSynth = (text, _, _) =>
+            {
+                lock (Synthesized) Synthesized.Add(text);
+                return new AudioClip(new[] { 0.5f }, 22050);
+            };
+            var voices = new VoiceController(Settings, new ITtsEngine[] { Engine }, "voices");
+            voices.Refresh();
+            var filter = new ChatFilterPipeline(Settings);
+            Twitch = new TwitchChatController(Settings);
+            Worker = new SpeakWorker(voices.EngineFor, Output);
+            Worker.Start();
+            var speaker = new ChatSpeaker(voices, filter, Worker, Settings);
+            Chat = new ChatCoordinator(Settings, filter, Twitch, speaker, Worker);
+        }
+
+        public void Say(string nick, string text, string id) =>
+            Chat.HandleMessage(new IrcChatMessage(nick, text, false, "", id));
+
+        public string LastSynthesized()
+        {
+            Assert.True(TestDirs.WaitFor(() => Worker.IsIdle));
+            lock (Synthesized) return Synthesized[^1];
+        }
+
+        public void Dispose()
+        {
+            Worker.Dispose();
+            Twitch.Dispose();
+        }
+    }
+
+    // ---- Sticky speaker: a cancelled message must not leave the next one nameless ----
+
+    [Fact]
+    public void After_the_sticky_speakers_message_is_deleted_unread_their_next_message_names_them()
+    {
+        using var rig = new ChatRig();
+        rig.Output.Gate.Reset();                           // bob's message holds playback
+        rig.Say("bob", "first", "b1");
+        Assert.True(TestDirs.WaitFor(() => Volatile.Read(ref rig.Output.Plays) == 1));
+        rig.Say("alice", "hello", "a1");                   // queued as "alice says hello"
+
+        rig.Chat.HandleModeration(new ChatModeration(ChatModerationKind.DeleteMessage, "a1"));
+        rig.Output.Gate.Set();
+        Assert.True(TestDirs.WaitFor(() => rig.Worker.IsIdle));
+        Assert.Equal(1, Volatile.Read(ref rig.Output.Plays));   // alice's "hello" was never heard
+
+        rig.Say("alice", "sorry", "a2");
+
+        Assert.Equal("alice says sorry", rig.LastSynthesized());
+    }
+
+    [Fact]
+    public void After_chat_speech_is_switched_off_and_on_the_next_message_names_its_chatter()
+    {
+        using var rig = new ChatRig();
+        rig.Output.Gate.Reset();                           // bob's message holds playback
+        rig.Say("bob", "first", "b1");
+        Assert.True(TestDirs.WaitFor(() => Volatile.Read(ref rig.Output.Plays) == 1));
+        rig.Say("alice", "hello", "a1");                   // queued, then cut by the switch
+
+        rig.Chat.SetChatSpeakEnabled(false);
+        Assert.True(TestDirs.WaitFor(() => rig.Worker.IsIdle));
+        rig.Chat.SetChatSpeakEnabled(true);
+        rig.Say("alice", "still there?", "a2");
+
+        Assert.Equal("alice says still there?", rig.LastSynthesized());
+    }
+
+    // ---- Full queue: cancelled items must not push out live ones ----
+
+    [Fact]
+    public void A_full_queue_drops_a_cancelled_item_before_one_that_is_still_wanted()
+    {
+        var engine = new FakeEngine("fake", "[Fake]");
+        var spoken = new List<string>();
+        engine.OnSynth = (text, _, _) =>
+        {
+            lock (spoken) spoken.Add(text);
+            return new AudioClip(new[] { 0.5f }, 22050);
+        };
+        var output = new GatedOutput();
+        using var worker = new SpeakWorker(_ => engine, output)
+        {
+            ReadAudioFile = _ => new AudioClip(new[] { 0.5f }, 22050),
+        };
+        int dropped = 0;
+        worker.Dropped += n => Interlocked.Add(ref dropped, n);
+        var voice = new VoiceInfo("fake", "v1", "[Fake] v1");
+        worker.Start();
+
+        output.Gate.Reset();
+        worker.EnqueueAudio("playing.wav", 1.0);            // holds playback (a soundbite: no prefetch)
+        Assert.True(TestDirs.WaitFor(() => Volatile.Read(ref output.Plays) == 1));
+        worker.Enqueue("keep", voice, 100, 1.0);
+        var spam = Enumerable.Range(0, SpeakWorker.MaxQueueSize - 1)
+            .Select(_ => worker.Enqueue("spam", voice, 100, 1.0)).ToList();
+        worker.CancelItems(spam);                          // e.g. a moderator timed the spammer out
+
+        worker.Enqueue("new", voice, 100, 1.0);           // the queue is full
+        output.Gate.Set();
+        Assert.True(TestDirs.WaitFor(() => worker.IsIdle));
+
+        lock (spoken) Assert.Equal(new[] { "keep", "new" }, spoken);
+        Assert.Equal(0, Volatile.Read(ref dropped));
+    }
+}

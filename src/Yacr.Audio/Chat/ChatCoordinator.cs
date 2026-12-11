@@ -60,7 +60,15 @@ public sealed class ChatCoordinator
         ChatSpeakEnabled = on;
         _settings.SetBool("twitch_speak", on);
         // Turning chat speech off means silence now, not after the backlog.
-        if (!on) _worker.CancelAll();
+        if (!on) StopAllSpeech();
+    }
+
+    /// <summary>Cancel everything queued. What was cut may have included
+    /// the sticky speaker's name, so their next message names them again.</summary>
+    private void StopAllSpeech()
+    {
+        _worker.CancelAll();
+        _twitch.LastSpokenNick = null;
     }
 
     public const string ShareNamesKey = "share_names_across_platforms";
@@ -120,7 +128,7 @@ public sealed class ChatCoordinator
     public void ReloadFromSettings()
     {
         LoadSwitches();
-        if (!ChatSpeakEnabled) _worker.CancelAll();
+        if (!ChatSpeakEnabled) StopAllSpeech();
         ReleaseDue();
     }
 
@@ -197,6 +205,7 @@ public sealed class ChatCoordinator
     {
         var seqs = new List<int>();
         int count = 0;
+        bool stickyStopped = false;
         lock (_spokenGate)
         {
             for (var node = _spoken.First; node != null;)
@@ -207,11 +216,16 @@ public sealed class ChatCoordinator
                     seqs.AddRange(node.Value.Pending);
                     _spoken.Remove(node);
                     count++;
+                    if (node.Value.Source == _lastSpokenSource && node.Value.Nick == _twitch.LastSpokenNick)
+                        stickyStopped = true;
                 }
                 node = next;
             }
         }
         if (seqs.Count > 0) _worker.CancelItems(seqs);
+        // The sticky speaker's name may never have been heard: their next
+        // message must name them again.
+        if (stickyStopped) _twitch.LastSpokenNick = null;
         return count;
     }
 
